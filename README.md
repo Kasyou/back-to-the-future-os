@@ -96,6 +96,8 @@ pinned: false
 
 脚本只使用 Python 3 标准库：校验 frontmatter 字段与分类、按日期倒序排序、统计字数与阅读时长，然后写出 `posts/index.json` 与标准 RSS 2.0 的 `rss.xml`（RSS 的站点标题 / 链接 / 描述来自 `data/profile.js` 的 `site` 区块）。校验失败时不会覆盖现有文件，并以非零状态退出。
 
+> 仓库根目录的 `.nojekyll` 让 GitHub Pages 直接按原样提供 `posts/*.md`、`posts/index.json` 与 `rss.xml`，不经过 Jekyll 转换（否则 `.md` 会被转换成 `.html`，浏览器端就取不到原始 Markdown 了）。
+
 ## 只改一个文件：`data/profile.js`
 
 `data/profile.js` 集中存放机主配置，改这一个文件即可全站更新：
