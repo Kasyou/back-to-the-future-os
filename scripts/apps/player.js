@@ -21,6 +21,7 @@ const RADIO = {
 };
 
 const RADIO_NETEASE_URL = `https://music.163.com/outchain/player?type=0&id=${encodeURIComponent(RADIO.neteaseId)}&auto=0&height=430`;
+const RADIO_NETEASE_PAGE_URL = `https://music.163.com/#/playlist?id=${encodeURIComponent(RADIO.neteaseId)}`;
 const RADIO_BILI_URL = RADIO.bilibiliBvid
   ? `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(RADIO.bilibiliBvid)}&danmaku=0`
   : '';
@@ -318,10 +319,17 @@ export const app = {
           <div class="pl-radio-source" hidden></div>
           <div class="pl-radio-frame-wrap">
             <iframe class="pl-radio-frame" id="pl-radio-frame" title="网易云音乐外链播放器" frameborder="0" allow="autoplay; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="pl-radio-loading" role="status" aria-live="polite">
+              <span class="pl-radio-loading-spinner" aria-hidden="true"></span>
+              <strong class="pl-radio-loading-title">正在连接网易云音乐外链播放器…</strong>
+              <span class="pl-radio-loading-tip">若网络较慢或浏览器拦截了第三方 iframe，可点击下方「网易云原页打开 ↗」直接收听歌单。</span>
+            </div>
           </div>
           <p class="pl-radio-foot">
             <span>更多千禧金曲收藏：</span>
             <a class="pl-radio-qq" target="_blank" rel="noopener noreferrer"></a>
+            <span class="pl-radio-foot-sep" aria-hidden="true">·</span>
+            <a class="pl-radio-netease" href="https://music.163.com/" target="_blank" rel="noopener noreferrer" title="在网易云音乐网页版打开原歌单（第三方 iframe 被拦截时的备用入口）">网易云原页打开 ↗</a>
           </p>
         </section>
 
@@ -375,7 +383,11 @@ export const app = {
     const synthPanel = root.querySelector('#pl-panel-synth');
     const sourceWrap = root.querySelector('.pl-radio-source');
     const iframeEl = root.querySelector('#pl-radio-frame');
+    const radioFrameWrapEl = root.querySelector('.pl-radio-frame-wrap');
+    const radioLoadingTitleEl = root.querySelector('.pl-radio-loading-title');
+    const radioLoadingTipEl = root.querySelector('.pl-radio-loading-tip');
     const qqLink = root.querySelector('.pl-radio-qq');
+    const neteasePageLink = root.querySelector('.pl-radio-netease');
     const lcdTexts = [...root.querySelectorAll('.pl-lcd-text')];
     const spectrumCanvas = root.querySelector('.pl-spectrum-canvas');
     const spectrumLabel = root.querySelector('.pl-spectrum-label');
@@ -399,6 +411,18 @@ export const app = {
     function setRadioSource(source) {
       radioSource = source === 'bili' && RADIO_BILI_URL ? 'bili' : 'netease';
       const useBili = radioSource === 'bili';
+      // 切换 / 首次加载时重新显示「加载中」遮罩，iframe load 后再隐藏
+      radioFrameWrapEl.classList.remove('is-loaded');
+      if (radioLoadingTitleEl) {
+        radioLoadingTitleEl.textContent = useBili
+          ? '正在连接 B 站怀旧电台外链播放器…'
+          : '正在连接网易云音乐外链播放器…';
+      }
+      if (radioLoadingTipEl) {
+        radioLoadingTipEl.textContent = useBili
+          ? '若网络较慢或浏览器拦截了第三方 iframe，可稍候重试，或切换回「网易云歌单」收听。'
+          : '若网络较慢或浏览器拦截了第三方 iframe，可点击下方「网易云原页打开 ↗」直接收听歌单。';
+      }
       iframeEl.src = useBili ? RADIO_BILI_URL : RADIO_NETEASE_URL;
       iframeEl.title = useBili ? 'B 站怀旧电台外链播放器' : '网易云音乐外链播放器';
       sourceWrap.querySelectorAll('.pl-source-btn').forEach((btn) => {
@@ -407,6 +431,11 @@ export const app = {
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     }
+
+    iframeEl.addEventListener('load', () => {
+      if (!alive) return;
+      radioFrameWrapEl.classList.add('is-loaded');
+    });
 
     if (RADIO_BILI_URL) {
       sourceWrap.hidden = false;
@@ -431,7 +460,13 @@ export const app = {
       qqLink.textContent = `${RADIO.qqTitle} ↗`;
     } else {
       qqLink.remove();
+      if (qqLink.previousElementSibling && qqLink.previousElementSibling.classList.contains('pl-radio-foot-sep')) {
+        qqLink.previousElementSibling.remove();
+      }
     }
+    neteasePageLink.href = RADIO_NETEASE_PAGE_URL;
+    neteasePageLink.textContent = '网易云原页打开 ↗';
+    neteasePageLink.title = '在网易云音乐网页版打开原歌单（第三方 iframe 被拦截时的备用入口）';
 
     // ---------- 本地音频元素 & 持久化 ----------
 

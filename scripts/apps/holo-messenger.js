@@ -451,6 +451,18 @@ export const app = {
 
     // ---------- 窗口抖动 Nudge ----------
 
+    /**
+     * 插入「窗口抖动」系统提示消息，并立即写入会话持久化状态（ctx.setState）。
+     * 工具栏「窗口抖动」按钮与自由输入「抖动 / 震动」回抖共用此函数，
+     * 保证系统提示消息与普通聊天记录一起在关闭重开后保留。
+     */
+    function appendNudgeSystemMessage(thread) {
+      if (!thread) return null;
+      const msg = pushMessage(thread, { from: 'system', text: '你发送了一个全息闪屏振动' });
+      persist();
+      return msg;
+    }
+
     function triggerNudge({ sound = true } = {}) {
       const frame = container.closest('.window-frame') || container.closest('.window');
       if (frame) {
@@ -489,9 +501,9 @@ export const app = {
       triggerNudge({ sound: true });
       const thread = threads[activeId];
       if (thread) {
-        pushMessage(thread, { from: 'system', text: '你发送了一个全息闪屏振动' });
-        persist();
+        appendNudgeSystemMessage(thread);
         renderMessages();
+        renderContacts();
         scrollBottom();
       }
     }
@@ -612,9 +624,9 @@ export const app = {
       renderMessages();
       scrollBottom();
 
-      // 1) 抖动 / 震动 → 回抖 + 系统消息
+      // 1) 抖动 / 震动 → 回抖 + 系统消息（一并写入持久化状态）
       if (/(抖动|震动|抖一抖|闪屏|摇一摇|nudge|window shake)/i.test(text)) {
-        pushMessage(thread, { from: 'system', text: '你发送了一个全息闪屏振动' });
+        appendNudgeSystemMessage(thread);
         triggerNudge({ sound: true });
         pushMessage(thread, { from: 'contact', text: contact.nudgeReply || '别抖啦！全息投影都要被你抖散架了！' });
         persist();

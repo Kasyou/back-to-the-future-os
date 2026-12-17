@@ -62,7 +62,7 @@ python -m http.server 4173
 8. **关机 / 重新通电**：开始菜单或对管家说「关机」→「现在可以安全地关闭时间机器了」→ 点击「重新通电」再次体验开机动画（关机画面直接刷新也会重播开机）。
 9. **时空悖论蓝屏彩蛋**：对机器人管家说「蓝屏 / BSOD / 毁灭吧 / 时间悖论」（先回复一句调侃再触发），或在「关于本机」里连续点击版本号文字 5 次（1.3 秒内连续才算），会进入纯蓝底白字等宽字体的幽默蓝屏（`ERROR: TIME_PARADOX_2026`）。按任意键或点击画面立即关闭回到桌面，不关闭任何已开窗口、不丢失任何状态。
 10. **千禧随身听 2003**（`player`）：Winamp / 千千静听 × Y2K 液态铬金属拉丝面板 + 暗黑荧光青蓝 LCD 显示屏 + 玻璃高光胶囊按键，默认 560×540（最小 380×420）：
-    - **Tab 1「千禧电台（网易云歌单）」**（默认选中）：顶部 LCD 跑马灯显示 `profile.music.neteaseTitle` + 14 条柔和律动模拟频谱；主体为官方网易云外链播放器 iframe（`https://music.163.com/outchain/player?type=0&id=<neteasePlaylistId>&auto=0&height=430`），若 `profile.music.bilibiliBvid` 非空则自动显示「网易云歌单 / B 站怀旧电台」切换；底部提供 QQ 音乐原歌单收藏外链。
+    - **Tab 1「千禧电台（网易云歌单）」**（默认选中）：顶部 LCD 跑马灯显示 `profile.music.neteaseTitle` + 14 条柔和律动模拟频谱；主体为官方网易云外链播放器 iframe（`https://music.163.com/outchain/player?type=0&id=<neteasePlaylistId>&auto=0&height=430`），加载时显示「正在连接网易云音乐外链播放器…」提示遮罩（iframe `load` 后淡出，网络较慢/被拦截时保留提示，防止空黑框）；若 `profile.music.bilibiliBvid` 非空则自动显示「网易云歌单 / B 站怀旧电台」切换；底部提供 QQ 音乐原歌单收藏外链与「网易云原页打开 ↗」备用按钮（新标签打开官方歌单原页）。
     - **Tab 2「未来合成 & 本地拖歌（真 FFT 频谱）」**：顶部实时 FFT 频谱 LCD（`AnalyserNode`，点击切换「青蓝渐变柱状 + Peak Hold 峰值缓慢下落」/「液态霓虹波形」）；内置 3 首原创 Web Audio 实时合成纯音乐（`01. Bliss Horizon (2003)`、`02. Liquid Chrome Orbit`、`03. Aqua Eco-Dome`），支持上一首 / 下一首 / 播放暂停 / 列表循环 ↔ 单曲循环 / 音量滑块 / 静音按钮，并跟随系统全局静音；支持「导入本地音频」按钮或直接把 `.mp3 / .wav / .ogg / .flac` 拖入面板，使用 `URL.createObjectURL` + `MediaElementAudioSourceNode` 接入同一个 `AnalyserNode`。
     - **生命周期**：最小化窗口时继续后台播放；关闭窗口时停止合成器 / 本地音频、关闭 AudioContext、取消 animationFrame 与定时器并释放全部 ObjectURL；关闭重开后保留 tab、选中曲目、循环模式、频谱风格、音量等状态。
 11. **屏幕保护程序**：在「显示属性 → 屏幕保护程序」中选择款式并预览：
