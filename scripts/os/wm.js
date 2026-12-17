@@ -63,10 +63,26 @@ export function createWindowManager(deps) {
 
   function applyBounds(rec) {
     const { left, top, width, height } = rec.bounds;
-    rec.el.style.left = `${left}px`;
-    rec.el.style.top = `${top}px`;
-    rec.el.style.width = `${width}px`;
-    rec.el.style.height = `${height}px`;
+    // 外框 .window-frame 承载位置与尺寸；缩放热区挂在 frame 上，可向窗口外多探出 2px
+    const target = rec.frame || rec.el;
+    target.style.left = `${left}px`;
+    target.style.top = `${top}px`;
+    target.style.width = `${width}px`;
+    target.style.height = `${height}px`;
+  }
+
+  // ---------- 拖拽 / 缩放期间禁止选中文字（整页级别） ----------
+
+  function beginWindowInteraction(mode, dir) {
+    document.body.classList.add('is-window-interacting');
+    if (mode === 'resize' && dir) {
+      document.body.dataset.resizeDir = dir;
+    }
+  }
+
+  function endWindowInteraction() {
+    document.body.classList.remove('is-window-interacting');
+    delete document.body.dataset.resizeDir;
   }
 
   function clampBounds(bounds, minW, minH) {
@@ -99,7 +115,7 @@ export function createWindowManager(deps) {
     let bestZ = -Infinity;
     for (const [id, rec] of state.windows) {
       if (id === excludeId || rec.isMinimized) continue;
-      const z = Number(rec.el.style.zIndex) || 0;
+      const z = rec.zIndex ?? Number(rec.frame?.style.zIndex) ?? 0;
       if (z > bestZ) {
         bestZ = z;
         bestId = id;
@@ -114,9 +130,11 @@ export function createWindowManager(deps) {
     if (rec.isMinimized) {
       rec.isMinimized = false;
       rec.el.classList.remove('is-minimized');
+      rec.frame?.classList.remove('is-minimized');
     }
     state.zIndexCounter += 1;
-    rec.el.style.zIndex = String(state.zIndexCounter);
+    rec.zIndex = state.zIndexCounter;
+    if (rec.frame) rec.frame.style.zIndex = String(state.zIndexCounter);
     state.activeAppId = appId;
     applyActiveClasses(appId);
     emit('windowschange');
@@ -146,6 +164,7 @@ export function createWindowManager(deps) {
         bar.setPointerCapture(event.pointerId);
       } catch { /* 忽略不支持的指针 */ }
       rec.el.classList.add('is-dragging');
+      beginWindowInteraction('move');
 
       const restoreFromMaximized = (e) => {
         const work = workArea();
@@ -159,6 +178,7 @@ export function createWindowManager(deps) {
         const ratio = Math.min(0.9, Math.max(0.1, e.clientX / Math.max(1, work.width)));
         rec.isMaximized = false;
         rec.el.classList.remove('is-maximized');
+        rec.frame?.classList.remove('is-maximized');
         updateMaxButton(rec);
         const left = Math.round(e.clientX - width * ratio);
         const top = Math.max(0, Math.round(e.clientY - 16));
@@ -198,6 +218,7 @@ export function createWindowManager(deps) {
         bar.removeEventListener('pointerup', onUp);
         bar.removeEventListener('pointercancel', onUp);
         rec.el.classList.remove('is-dragging');
+        endWindowInteraction();
         try {
           bar.releasePointerCapture(e.pointerId);
         } catch { /* 忽略 */ }
@@ -230,6 +251,7 @@ export function createWindowManager(deps) {
         handle.setPointerCapture(event.pointerId);
       } catch { /* 忽略 */ }
       rec.el.classList.add('is-resizing');
+      beginWindowInteraction('resize', dir);
 
       const onMove = (e) => {
         const dx = e.clientX - startX;
@@ -274,6 +296,7 @@ export function createWindowManager(deps) {
         handle.removeEventListener('pointerup', onUp);
         handle.removeEventListener('pointercancel', onUp);
         rec.el.classList.remove('is-resizing');
+        endWindowInteraction();
         try {
           handle.releasePointerCapture(e.pointerId);
         } catch { /* 忽略 */ }
@@ -305,6 +328,11 @@ export function createWindowManager(deps) {
   }
 
   function buildWindowDom(app) {
+    // 外框：定位 / 层级 / 缩放热区宿主，本身不拦截指针事件（pointer-events: none）
+    const frame = document.createElement('div');
+    frame.className = 'window-frame';
+    frame.dataset.windowFrame = app.id;
+
     const el = document.createElement('section');
     el.className = 'window';
     el.dataset.appId = app.id;
@@ -338,14 +366,17 @@ export function createWindowManager(deps) {
 
     el.append(bar, body);
 
+    // 8 向缩放热区挂在 frame 上（不在 .window 内部），因此可以向外探出 2px 而不被圆角裁剪
     for (const dir of RESIZE_DIRS) {
       const handle = document.createElement('div');
       handle.className = 'win-resize';
       handle.dataset.dir = dir;
-      el.appendChild(handle);
+      frame.appendChild(handle);
     }
 
-    return { el, bar, body, btnMin, btnMax, btnClose };
+    frame.appendChild(el);
+
+    return { frame, el, bar, body, btnMin, btnMax, btnClose };
   }
 
   // ---------- 打开 / 关闭 / 最小化 / 最大化 ----------
@@ -363,6 +394,7 @@ export function createWindowManager(deps) {
       if (existing.isMinimized) {
         existing.isMinimized = false;
         existing.el.classList.remove('is-minimized');
+        existing.frame?.classList.remove('is-minimized');
       }
       focusApp(appId);
       if (params !== undefined && typeof app.onParams === 'function') {
@@ -400,16 +432,18 @@ export function createWindowManager(deps) {
 
     const dom = buildWindowDom(app);
     state.zIndexCounter += 1;
-    dom.el.style.zIndex = String(state.zIndexCounter);
+    dom.frame.style.zIndex = String(state.zIndexCounter);
 
     const rec = {
       id: appId,
+      frame: dom.frame,
       el: dom.el,
       bodyEl: dom.body,
       bar: dom.bar,
       btnMin: dom.btnMin,
       btnMax: dom.btnMax,
       btnClose: dom.btnClose,
+      zIndex: state.zIndexCounter,
       isMinimized: false,
       isMaximized: false,
       bounds: { left, top, width, height },
@@ -419,7 +453,7 @@ export function createWindowManager(deps) {
     rec.ctx = createAppContext(appId, params);
     state.windows.set(appId, rec);
     applyBounds(rec);
-    layer.appendChild(dom.el);
+    layer.appendChild(dom.frame);
 
     // 交互事件
     dom.el.addEventListener('pointerdown', () => {
@@ -448,14 +482,14 @@ export function createWindowManager(deps) {
       if (isMobileViewport()) return;
       toggleMaximize(appId);
     });
-    dom.el.querySelectorAll('.win-resize').forEach((handle) => attachResizeHandle(handle, rec));
+    dom.frame.querySelectorAll('.win-resize').forEach((handle) => attachResizeHandle(handle, rec));
 
     // 挂载应用
     try {
       app.mount(dom.body, rec.ctx);
     } catch (err) {
       console.error(`[wm] 应用 ${appId} 挂载失败：`, err);
-      dom.el.remove();
+      dom.frame.remove();
       state.windows.delete(appId);
       return false;
     }
@@ -474,7 +508,7 @@ export function createWindowManager(deps) {
     } catch (err) {
       console.error(`[wm] 应用 ${appId} unmount 出错：`, err);
     }
-    rec.el.remove();
+    rec.frame.remove();
     state.windows.delete(appId);
     if (!silent) playSound('close');
 
@@ -498,6 +532,7 @@ export function createWindowManager(deps) {
     if (!rec || rec.isMinimized) return false;
     rec.isMinimized = true;
     rec.el.classList.add('is-minimized');
+    rec.frame.classList.add('is-minimized');
     playSound('minimize');
 
     if (state.activeAppId === appId) {
@@ -524,9 +559,11 @@ export function createWindowManager(deps) {
       rec.restoreBounds = { ...rec.bounds };
       rec.isMaximized = true;
       rec.el.classList.add('is-maximized');
+      rec.frame.classList.add('is-maximized');
     } else {
       rec.isMaximized = false;
       rec.el.classList.remove('is-maximized');
+      rec.frame.classList.remove('is-maximized');
       if (rec.restoreBounds) {
         rec.bounds = clampBounds(rec.restoreBounds, min.width, min.height);
       }

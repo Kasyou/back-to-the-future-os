@@ -235,7 +235,7 @@ export function createDesktop({ registry = [], openApp, playSound = () => {}, sh
   }
 
   desktopEl.addEventListener('contextmenu', (event) => {
-    if (event.target.closest('.window, .taskbar, .startmenu, .tray-bubble, .dialog-backdrop, .context-menu')) return;
+    if (event.target.closest('.window-frame, .window, .win-resize, .taskbar, .startmenu, .tray-bubble, .dialog-backdrop, .context-menu')) return;
     event.preventDefault();
     openContextMenu(event.clientX, event.clientY);
   });
@@ -243,7 +243,7 @@ export function createDesktop({ registry = [], openApp, playSound = () => {}, sh
   // 点击桌面空白处取消选中 + 关闭右键菜单
   desktopEl.addEventListener('pointerdown', (event) => {
     if (event.button === 2) return;
-    if (!event.target.closest('.desktop-icon, .window, .taskbar, .startmenu, .tray-bubble, .context-menu')) {
+    if (!event.target.closest('.desktop-icon, .window-frame, .window, .win-resize, .taskbar, .startmenu, .tray-bubble, .context-menu')) {
       clearSelection();
     }
   });

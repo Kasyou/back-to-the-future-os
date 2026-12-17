@@ -48,7 +48,7 @@ export const app = {
       <div class="ab-actions">
         <button type="button" class="os-btn os-btn--primary ab-open-tc">打开 TimeCheck 2026</button>
         <button type="button" class="os-btn ab-open-display">显示属性</button>
-        <button type="button" class="os-btn ab-close">关闭</button>
+        <button type="button" class="os-btn ab-ok">确定</button>
       </div>
     `;
 
@@ -60,7 +60,7 @@ export const app = {
       ctx.playSound('click');
       ctx.openApp('display');
     });
-    root.querySelector('.ab-close').addEventListener('click', () => {
+    root.querySelector('.ab-ok').addEventListener('click', () => {
       ctx.playSound('click');
       ctx.closeSelf();
     });

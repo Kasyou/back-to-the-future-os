@@ -636,4 +636,41 @@
   .sc-model-tab-type {
     display: none;
   }
+
+  /* 390px 等窄屏：收紧车型 Tab 间距、内边距与字号，保证「生态方舟 EcoVan」完整显示 */
+  .sc-model-tabs {
+    gap: 4px;
+  }
+
+  .sc-model-tab {
+    padding: 6px 5px;
+  }
+
+  .sc-model-tab-name {
+    font-size: 11px;
+    letter-spacing: -0.01em;
+  }
+
+  .sc-model-tab-price {
+    font-size: 9.5px;
+  }
+}
+
+@container (max-width: 350px) {
+  .sc-model-tabs {
+    gap: 3px;
+  }
+
+  .sc-model-tab {
+    padding: 5px 4px;
+  }
+
+  .sc-model-tab-name {
+    font-size: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .sc-model-tab-price {
+    font-size: 9px;
+  }
 }

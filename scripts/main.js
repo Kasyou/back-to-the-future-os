@@ -331,6 +331,9 @@ function requestShutdown() {
   // 静默关闭所有窗口（保留 state.appStates 内存态）
   wm.closeAll({ silent: true });
   resetWindowRuntime();
+  // 关机即视为本次会话结束：清除 sessionStorage 标记，
+  // 这样在关机画面直接刷新浏览器时也会重新播放开机动画（而不是跳过开机）
+  sessionClear();
   state.shuttingDown = true;
   state.booted = false;
   emit('shutdownchange', { shuttingDown: true });
