@@ -3,7 +3,8 @@
 // 未来网：IE6 时代复古浏览器外壳 + 2000 年代中文门户页
 // （未来新闻、访客计数器、建站中徽章、友情链接、CSS 滚动公告）
 // 联动：头条下方的「机主最新日志」直链卡片（读取 posts/index.json）；
-//       友情链接接入 data/profile.js 的真实友链列表
+//       友情链接页提供机主的 GitHub 入口（来自 data/profile.js），
+//       profile.friends 非空时才额外展示真实友链区块（默认留空不渲染）
 // 依赖：data/profile.js（通过 ctx 调用系统能力）
 // ============================================================
 
@@ -84,8 +85,12 @@ export const NEIGHBOR_SITES = [
   { name: '2046 未来论坛', url: 'http://bbs.future2046.net/' },
 ];
 
-// 真实友链：来自 data/profile.js，点击直接在新标签页打开真实网站
+// 真实友链：来自 data/profile.js（默认为空，非空时才在友情链接页展示真实友链区块）
 export const REAL_FRIENDS = (Array.isArray(profile.friends) ? profile.friends : []).filter((item) => item && /^https?:\/\//i.test(String(item.url || '')));
+
+// 机主的 GitHub 入口：来自 data/profile.js 的 socials
+export const OWNER_GITHUB = (Array.isArray(profile.socials) ? profile.socials : [])
+  .find((item) => item && /^https?:\/\/github\.com\//i.test(String(item.url || '').trim())) || null;
 
 const ADDRESS = {
   home: 'http://www.future2026.net.cn/index.htm',
@@ -364,21 +369,38 @@ export const app = {
               `).join('')}
             </div>
           </div>
-          <div class="fn-box fn-real-friends">
-            <div class="fn-box-title">机主的真实友链 <span class="fn-box-title-note">来自 data/profile.js · 点击直达</span></div>
-            <div class="fn-friends-list">
-              ${REAL_FRIENDS.length ? REAL_FRIENDS.map((friend) => `
-                <a class="fn-friend" href="${escapeHtml(friend.url)}" target="_blank" rel="noopener noreferrer">
+          ${REAL_FRIENDS.length ? `
+            <div class="fn-box fn-real-friends">
+              <div class="fn-box-title">机主的真实友链 <span class="fn-box-title-note">来自 data/profile.js · 点击直达</span></div>
+              <div class="fn-friends-list">
+                ${REAL_FRIENDS.map((friend) => `
+                  <a class="fn-friend" href="${escapeHtml(friend.url)}" target="_blank" rel="noopener noreferrer">
+                    <span class="fn-friend-arrow" aria-hidden="true">↗</span>
+                    <span class="fn-friend-main">
+                      <b>${escapeHtml(friend.name || '')}</b>
+                      <span>${escapeHtml(friend.desc || '')}</span>
+                    </span>
+                    <span class="fn-friend-url">${escapeHtml(String(friend.url || '').replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+          ${OWNER_GITHUB ? `
+            <div class="fn-box fn-owner-box">
+              <div class="fn-box-title">机主的 GitHub</div>
+              <div class="fn-friends-list">
+                <a class="fn-friend fn-friend--owner" href="${escapeHtml(OWNER_GITHUB.url)}" target="_blank" rel="noopener noreferrer">
                   <span class="fn-friend-arrow" aria-hidden="true">↗</span>
                   <span class="fn-friend-main">
-                    <b>${escapeHtml(friend.name || '')}</b>
-                    <span>${escapeHtml(friend.desc || '')}</span>
+                    <b>${escapeHtml(OWNER_GITHUB.label || 'GitHub')}</b>
+                    <span>${escapeHtml(profile.nickname || profile.site?.author || '机主')} 的 GitHub 主页 · 新标签打开</span>
                   </span>
-                  <span class="fn-friend-url">${escapeHtml(String(friend.url || '').replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span>
+                  <span class="fn-friend-url">${escapeHtml(String(OWNER_GITHUB.url || '').replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span>
                 </a>
-              `).join('') : '<p class="fn-friends-empty">data/profile.js 里还没有配置真实友链。</p>'}
+              </div>
             </div>
-          </div>
+          ` : ''}
           <div class="fn-box">
             <div class="fn-box-title">2003 年的邻居站点（点击访问）</div>
             <div class="fn-neighbors">

@@ -381,55 +381,6 @@
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
 }
 
-.blog-friends {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin-top: 2px;
-}
-
-.blog-friend-list {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.blog-friend-list a {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  padding: 3px 7px;
-  text-decoration: none;
-  color: var(--os-text);
-  background: color-mix(in srgb, var(--os-surface) 55%, transparent);
-  border: 1px solid var(--os-border);
-  border-radius: 6px;
-  transition: border-color 0.12s ease, background 0.12s ease;
-}
-
-.blog-friend-list a:hover {
-  border-color: var(--os-accent);
-  background: var(--os-surface);
-}
-
-.blog-friend-list b {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--os-text);
-}
-
-.blog-friend-list span {
-  font-size: 10px;
-  line-height: 1.35;
-  color: var(--os-text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 /* ---------- 右侧主区 ---------- */
 
 .blog-main {
@@ -1233,19 +1184,25 @@ ol.md-list {
 }
 
 /* ============================================================
-   专注阅读模式（全屏柔和护眼纸感覆盖层）
+   专注阅读模式（全屏柔和护眼纯色覆盖层）
+   背景使用完全不透明的护眼米黄色，不依赖半透明 / 毛玻璃，
+   z-index 2500 高于底部任务栏（1000），移动端不会透出底层文字与任务栏。
    ============================================================ */
 
 .blog-focus-overlay {
   --blog-font-size: 16.5px;
   position: fixed;
   inset: 0;
-  z-index: 2400;
+  z-index: 2500;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  height: 100%;
   color: #3b3324;
-  background:
-    radial-gradient(ellipse at 50% 0%, #fdf9ee 0%, #f5eddb 52%, #ebe0c8 100%);
+  background-color: #f3ecd9;
+  background-image: none;
+  isolation: isolate;
+  overscroll-behavior: contain;
   animation: bf-in 0.25s ease both;
 }
 
@@ -1270,11 +1227,9 @@ ol.md-list {
   gap: 6px 10px;
   flex-wrap: wrap;
   padding: 8px 16px;
-  background: rgba(255, 252, 244, 0.86);
+  background-color: #f7f1e3;
   border-bottom: 1px solid #d8ccb0;
-  box-shadow: 0 1px 10px rgba(120, 95, 45, 0.12);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 6px rgba(120, 95, 45, 0.1);
 }
 
 .bf-bar-left {
@@ -1395,7 +1350,7 @@ ol.md-list {
   max-width: 748px;
   margin: 0 auto;
   padding: 34px 44px 40px;
-  background: linear-gradient(180deg, #fffdf7 0%, #fbf6e9 100%);
+  background-color: #fffdf6;
   border: 1px solid #e4d8bc;
   border-radius: 12px;
   box-shadow: 0 12px 36px rgba(120, 95, 45, 0.16), inset 0 1px 0 #ffffff;
@@ -1608,8 +1563,7 @@ ol.md-list {
   }
 
   .blog-stats,
-  .blog-socials,
-  .blog-friends {
+  .blog-socials {
     display: none;
   }
 

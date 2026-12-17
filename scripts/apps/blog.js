@@ -263,7 +263,6 @@ export const app = {
       const signature = escapeHtml(profile.signature || '');
       const avatar = escapeHtml(profile.avatar || 'assets/icons/avatar-default.svg');
       const socials = Array.isArray(profile.socials) ? profile.socials : [];
-      const friends = Array.isArray(profile.friends) ? profile.friends : [];
       const tagSet = new Set();
       let totalWords = 0;
       for (const post of posts) {
@@ -311,16 +310,6 @@ export const app = {
           </section>
           <section class="blog-side-block blog-side-block--links">
             <a class="blog-rss" href="rss.xml" target="_blank" rel="noopener noreferrer"><span class="blog-rss-dot" aria-hidden="true"></span>RSS 订阅</a>
-            ${friends.length ? `
-              <div class="blog-friends">
-                <h3 class="blog-side-title">友情链接</h3>
-                <ul class="blog-friend-list">
-                  ${friends.map((friend) => `
-                    <li><a href="${escapeHtml(safeLink(friend.url))}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(friend.desc || friend.name)}"><b>${escapeHtml(friend.name)}</b><span>${escapeHtml(friend.desc || '')}</span></a></li>
-                  `).join('')}
-                </ul>
-              </div>
-            ` : ''}
           </section>
         </aside>
         <main class="blog-main" id="blog-main" tabindex="-1"></main>
