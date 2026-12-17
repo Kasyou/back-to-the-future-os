@@ -112,7 +112,7 @@ export const app = {
           <div class="bt-dev-grid">
             <div><span class="bt-dev-k">当前适配器</span><b class="bt-dev-adapter">local-butler</b></div>
             <div><span class="bt-dev-k">运行类型</span><b class="bt-dev-kind">默认内置 · 离线规则引擎</b></div>
-            <div><span class="bt-dev-k">支持动作</span><code>open-app · close-app · set-theme · set-muted · shutdown</code></div>
+            <div><span class="bt-dev-k">支持动作</span><code>open-app · close-app · set-theme · set-muted · shutdown · bsod · start-screensaver</code></div>
             <div><span class="bt-dev-k">context 快照</span><code>openApps · activeApp · theme · muted · availableApps · availableThemes · time</code></div>
           </div>
           <p class="bt-dev-desc">默认离线适配器 <code>local-butler</code> 在本机解析中文 / 英文指令，不发起任何外部请求。接入外部 Agent 只需在浏览器控制台调用 <code>window.BTF.registerAgent(adapter)</code>：系统会在每次对话时自动注入 <code>context</code> 快照，并路由适配器返回的 <code>actions</code>；调用 <code>window.BTF.resetAgent()</code> 可切回默认适配器。</p>

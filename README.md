@@ -14,9 +14,11 @@
 - 纯 `HTML5` + `CSS3` + 原生 `ES Modules`，无框架、无构建、无 npm、无 CDN
 - 所有图标、界面、音效均为原创绘制或 Web Audio 实时合成（不使用微软原版素材或商标）
 - 3 套双层主题（Luna 2001 / Chrome 2003 / Aero 2006）+ 3 张原创高清壁纸
-- 9 个应用：双栖个人博客「我的日志」+ 8 个 v1 概念应用 + 可交互窗口管理器 + 可接入外部 Agent 的机器人管家
+- 10 个应用：双栖个人博客「我的日志」+ 8 个 v1 概念应用 + 「千禧随身听 2003」音乐播放器 + 可交互窗口管理器 + 可接入外部 Agent 的机器人管家
 - Longhorn 风格桌面右侧透明玻璃挂件：发光轨道指针大时钟、一键主题切换胶囊、2026 轨道气象与量子信号波形、机主最新日志速览（随三套主题变换玻璃质感，≤768px 自动隐藏）
 - 桌面交互升级：橡皮筋蓝框多选、图标自由拖拽 + 网格吸附 + 位置记忆（`localStorage`）、右键显示 / 隐藏未来挂件；托盘量子网络「全息地球仪」连接浮窗；个人作品站 `.lnk` 快捷方式；幽默版「时空悖论蓝屏」彩蛋
+- 千禧随身听 2003：千禧电台（官方网易云外链播放器 + 预留 B 站怀旧电台切换 + QQ 音乐收藏）、3 首原创 Web Audio 实时合成纯音乐、本地 `.mp3/.wav/.ogg/.flac` 拖入播放、真实 `AnalyserNode` FFT 频谱（柱状 Peak Hold / 液态霓虹波形）
+- 3 款原生 Canvas 3D 屏幕保护程序（折射玻璃大气泡 / 经典 3D 彩色管道 / 3D 曲速星空隧道）+ 显示属性双标签页（主题与外观 / 屏幕保护程序），支持实时缩略预览、空闲自动启动与立即预览
 - 零依赖内容管线：Markdown 文章 → `python tools/sync_posts.py` → `posts/index.json` + 标准 `rss.xml`
 
 ## 快速开始
@@ -56,6 +58,15 @@ python -m http.server 4173
 7. **开始菜单 / 任务栏**：开始按钮 → 左侧「未来程序」（第 1 项「我的日志」）、右侧「我的时空」（显示属性、关于本机、关机）；托盘有音量开关、量子网络、永远显示 2026 的时钟。点击「量子网络」图标会弹出半透明全息浮窗：纯 Canvas 实时旋转的青蓝色线框全息地球仪与轨道光环，显示「时空链路状态：2003 基准站 ↔ 2026 现实信号 · 量子同步在线」「延迟：0.04 ms」「当前主题材质」；点击外部、再次点击图标或按 `Esc` 关闭。
 8. **关机 / 重新通电**：开始菜单或对管家说「关机」→「现在可以安全地关闭时间机器了」→ 点击「重新通电」再次体验开机动画（关机画面直接刷新也会重播开机）。
 9. **时空悖论蓝屏彩蛋**：对机器人管家说「蓝屏 / BSOD / 毁灭吧 / 时间悖论」（先回复一句调侃再触发），或在「关于本机」里连续点击版本号文字 5 次（1.3 秒内连续才算），会进入纯蓝底白字等宽字体的幽默蓝屏（`ERROR: TIME_PARADOX_2026`）。按任意键或点击画面立即关闭回到桌面，不关闭任何已开窗口、不丢失任何状态。
+10. **千禧随身听 2003**（`player`）：Winamp / 千千静听 × Y2K 液态铬金属拉丝面板 + 暗黑荧光青蓝 LCD 显示屏 + 玻璃高光胶囊按键，默认 560×540（最小 380×420）：
+    - **Tab 1「千禧电台（网易云歌单）」**（默认选中）：顶部 LCD 跑马灯显示 `profile.music.neteaseTitle` + 14 条柔和律动模拟频谱；主体为官方网易云外链播放器 iframe（`https://music.163.com/outchain/player?type=0&id=<neteasePlaylistId>&auto=0&height=430`），若 `profile.music.bilibiliBvid` 非空则自动显示「网易云歌单 / B 站怀旧电台」切换；底部提供 QQ 音乐原歌单收藏外链。
+    - **Tab 2「未来合成 & 本地拖歌（真 FFT 频谱）」**：顶部实时 FFT 频谱 LCD（`AnalyserNode`，点击切换「青蓝渐变柱状 + Peak Hold 峰值缓慢下落」/「液态霓虹波形」）；内置 3 首原创 Web Audio 实时合成纯音乐（`01. Bliss Horizon (2003)`、`02. Liquid Chrome Orbit`、`03. Aqua Eco-Dome`），支持上一首 / 下一首 / 播放暂停 / 列表循环 ↔ 单曲循环 / 音量滑块 / 静音按钮，并跟随系统全局静音；支持「导入本地音频」按钮或直接把 `.mp3 / .wav / .ogg / .flac` 拖入面板，使用 `URL.createObjectURL` + `MediaElementAudioSourceNode` 接入同一个 `AnalyserNode`。
+    - **生命周期**：最小化窗口时继续后台播放；关闭窗口时停止合成器 / 本地音频、关闭 AudioContext、取消 animationFrame 与定时器并释放全部 ObjectURL；关闭重开后保留 tab、选中曲目、循环模式、频谱风格、音量等状态。
+11. **屏幕保护程序**：在「显示属性 → 屏幕保护程序」中选择款式并预览：
+    - `折射玻璃大气泡`：透明底直接叠加在当前桌面之上（不遮黑屏），20~28 个带彩虹薄膜干涉边缘与弧形高光的玻璃肥皂泡漂浮、互相弹性碰撞并撞壁反弹；
+    - `经典 3D 彩色管道`：纯黑底，3D 透视投影空间网格中不断 90° 拐弯延伸的红 / 蓝 / 绿 / 金 / 青高光圆柱与球形弯头，画满一轮后柔和淡黑重开，偶尔亮起发光节点；
+    - `3D 曲速星空隧道`：纯黑深空，带透视拖尾的 3D 星点与淡青蓝全息光环迎面飞掠；
+    - 空闲等待可选 `关闭自动启动 / 1 分钟 / 3 分钟 / 5 分钟`（默认 3 分钟，存 `localStorage`）；在开机画面、关机画面、蓝屏与博客专注阅读模式下不会自动触发；「立即预览」延迟 250ms 进入全屏（`z-index: 4500`），移动鼠标超过 15px、点击或按任意键平滑退出，退出后无残留 animationFrame。
 
 ## 应用清单
 
@@ -63,12 +74,13 @@ python -m http.server 4173
 |---|---|
 | **我的日志**（`blog`） | 双栖个人博客：博主名片（含 GitHub 链接）/ 分类筛选 / 本地搜索 / RSS 订阅；横幅 + 文章时间线 ↔ 阅读器；复制直达链接、字号 A- / 默认 / A+、专注阅读纸感覆盖层、标签筛选、上一篇 / 下一篇；详见下文 |
 | **未来对照 TimeCheck 2026** | 「时空校准器 v2026.12 — 现实校验模块」：12 条 2003 年的未来预言，按已实现 4 / 部分实现 5 / 落空 3 筛选，手风琴展开「2003 年的说法 vs 2026 年的实际」 |
-| **机器人管家** | 本地规则引擎离线待命：打开/关闭应用（含「打开博客」「看日志」「最新文章」「关于博主」）、切换主题、静音、关机、闲聊；支持接入外部 Agent（见下） |
+| **机器人管家** | 本地规则引擎离线待命：打开/关闭应用（含「打开博客」「看日志」「最新文章」「关于博主」「打开音乐 / 放首歌 → 千禧随身听」）、切换主题、静音、关机、启动屏保预览（「打开屏保」「气泡屏保」「3D 管道」「星空屏保」）、闲聊；支持接入外部 Agent（见下） |
 | **月球国际旅行社** | 月海七日游 / 环形山蜜月 / 地球观测站 3 个套餐（原创配图）、2003 年网友评价、假在线预订与登记记录 |
 | **飞天汽车 4S 店** | 星云 S1 / 银翼 GT 2026 / 生态方舟 EcoVan 3 款车型（原创配图）、车漆颜色、选装配置、实时总价与 36 期月供、空中高速路况、预约试飞；移动端 390px 下车型 Tab 完整显示不截断 |
 | **未来网** | IE6 时代浏览器外壳 + 2000 年代中文门户页：CSS 滚动公告、8 条「2003 年的未来新闻」、像素风访客计数器（每次打开 +1）、闪烁的「建站中」徽章；首页带「机主最新日志」直链卡片，友情链接页提供机主 GitHub 入口（`data/profile.js` 的 `socials`；`friends` 非空时才额外显示真实友链） |
 | **回收站** | 6 个虚构彩蛋文件，双击预览 2003 年脑洞正文；「清空回收站」先问「这些未来还没有过时，确定删除？」，可「还原这些梦想」 |
-| **显示属性** | 三套主题单选即时预览并切换（外骨骼 + 材质双层差异 + 壁纸 + Canvas 动效联动），支持应用 / 取消 / 确定 |
+| **千禧随身听 2003**（`player`） | 千禧电台（网易云官方外链 iframe + 预留 B 站怀旧电台切换 + QQ 音乐收藏）/ 未来合成 & 本地拖歌（3 首原创 Web Audio 合成纯音乐 + `.mp3/.wav/.ogg/.flac` 拖入 + 真实 FFT 频谱柱状 / 液态霓虹波形）；最小化后台播放、关闭彻底清理、状态保留 |
+| **显示属性** | 经典 XP 双标签页：**主题与外观**（三套主题单选即时预览并切换，保留应用 / 取消 / 确定）+ **屏幕保护程序**（显示器实时缩略预览、4 款下拉、空闲等待时间、立即预览） |
 | **关于本机** | 系统版本 `Version 2003 (Build 2026.12)`、虚构硬件规格、**当前机主 · About Me**（读取 `data/profile.js`，含 GitHub 与个人作品站链接）与原创声明；连续点击版本号 5 次触发时空悖论蓝屏彩蛋 |
 
 ## 双栖个人博客「我的日志」
@@ -119,6 +131,7 @@ pinned: false
 - `avatar` / `banner`：头像与博客横幅（默认指向原创头像与 `assets/wallpapers/aero.jpg`）
 - `socials`：社交链接（默认只保留自己的 GitHub：`https://github.com/Kasyou`）
 - `portfolioTitle` / `portfolioUrl`：个人作品站标题与网址（当前 `Jamie · 作品站` → `https://jamie-protfolio.netlify.app/`）；桌面 `.lnk` 快捷方式与「关于本机」的 About Me 链接都读取这两个字段
+- `music`：千禧随身听配置 —— `neteasePlaylistId: "13336104463"`、`neteaseTitle`、`bilibiliBvid`（预留，填入 BV 号后 Tab 1 自动出现 B 站怀旧电台切换）、`qqPlaylistUrl`、`qqPlaylistTitle`
 - `friends`：可选友链数组，默认留空 `[]`；非空时才会出现在「未来网 → 友情链接」（博客侧栏不展示友链）
 
 ## 三套主题
@@ -142,6 +155,8 @@ pinned: false
 
 - 打开 / 关闭：「打开未来对照」「关闭未来网」「看看飞天汽车」「打开显示属性」
 - 博客与机主：「打开博客」「看日志」「最新文章」（直接翻到最新一篇）「关于博主」（打开关于本机的 About Me）
+- 音乐播放器：「打开音乐」「放首歌」「千禧随身听」→ 打开 `player`
+- 屏幕保护：「打开屏保」「气泡屏保」「3D 管道」「星空屏保」→ 预览对应屏保（动作 `start-screensaver`）
 - 切换主题：「切换到 Aero」「换成铬金属」「回到经典 XP / Luna」
 - 声音：「静音」「打开声音 / 取消静音」
 - 关机：「关机」「关闭时间机器」
@@ -173,7 +188,7 @@ window.BTF.resetAgent();   // 切回默认 local-butler
 ```
 
 - 每次调用 `send` 前系统自动注入最新 `context` 快照；返回的 `actions` 由系统统一路由。
-- 支持的动作：`{ type: 'open-app', app, params? }`、`{ type: 'close-app', app }`、`{ type: 'set-theme', theme }`、`{ type: 'set-muted', muted }`、`{ type: 'shutdown' }`、`{ type: 'bsod' }`。
+- 支持的动作：`{ type: 'open-app', app, params? }`、`{ type: 'close-app', app }`、`{ type: 'set-theme', theme }`、`{ type: 'set-muted', muted }`、`{ type: 'shutdown' }`、`{ type: 'bsod' }`、`{ type: 'start-screensaver', saver }`（`bubbles` / `pipes` / `starfield`）。
 - 管家窗口底部的「适配器状态 / 开发者接口说明」面板可查看当前适配器并一键复制接入示例；适配器切换时管家会收到状态通知并在对话里提示。
 
 ## 目录结构
@@ -189,7 +204,7 @@ BackToTheFuture/
 ├─ preview.png                # 仓库预览图
 ├─ .gitignore
 ├─ data/
-│  └─ profile.js              # 博主配置（昵称 / 签名 / About Me / GitHub / 作品站 / 横幅 / 头像；可选 friends 默认留空）
+│  └─ profile.js              # 博主配置（昵称 / 签名 / About Me / GitHub / 作品站 / 音乐歌单 music / 横幅 / 头像；可选 friends 默认留空）
 ├─ posts/
 │  ├─ index.json              # 文章索引（由 sync_posts.py 生成）
 │  ├─ 2003-future-os.md       # 示例文章 · 技术折腾
@@ -201,26 +216,29 @@ BackToTheFuture/
 │  ├─ themes.css              # 三套主题 --os-* / --mat-* 双层变量
 │  ├─ desktop.css             # 开机/关机画面、壁纸与动效层、图标/自由拖拽/橡皮筋、任务栏、开始菜单、右键菜单、全息网络浮窗、蓝屏彩蛋
 │  ├─ widgets.css             # 右侧 Longhorn 玻璃挂件（主题变量、时钟、主题胶囊、气象波形、最新日志）
+│  ├─ screensaver.css         # 全屏屏保覆盖层（z-index 4500、透明气泡叠加 / 纯黑管道与星空）
 │  ├─ windows.css             # 窗口外框、标题栏、三按钮、8 向缩放热区、系统对话框
-│  └─ apps/                   # 9 个应用样式（blog.css + 8 个 v1 应用）
+│  └─ apps/                   # 10 个应用样式（blog.css + player.css + 8 个 v1 应用）
 ├─ scripts/
-│  ├─ main.js                 # 开机/刷新/关机生命周期、Hash 路由、OS 装配、挂件/彩蛋接入、window.BTF
-│  ├─ os/                     # state / audio / theme / dialogs / wm / desktop / startmenu / widgets
+│  ├─ main.js                 # 开机/刷新/关机生命周期、Hash 路由、OS 装配、挂件/屏保/彩蛋接入、window.BTF
+│  ├─ os/                     # state / audio / theme / dialogs / wm / desktop / startmenu / widgets / screensaver
 │  ├─ lib/                    # markdown.js（零依赖安全 Markdown 渲染器）
-│  ├─ apps/                   # registry + 9 个应用模块（blog.js + 8 个 v1 应用）
+│  ├─ apps/                   # registry + 10 个应用模块（blog.js + player.js + 8 个 v1 应用）
 │  └─ agent/                  # bridge.js（注册中心与动作路由）+ local-butler.js（默认离线适配器）
 └─ assets/
-   ├─ icons/                  # 16 个原创 SVG：应用/系统图标 + blog.svg + avatar-default.svg + portfolio.svg（start.svg 为时光之环徽标）
+   ├─ icons/                  # 17 个原创 SVG：应用/系统图标 + blog.svg + avatar-default.svg + portfolio.svg + player.svg（start.svg 为时光之环徽标）
    ├─ wallpapers/             # luna.jpg / chrome.jpg / aero.jpg
    └─ apps/                   # lunar-*.jpg ×3、skycar-*.jpg ×3
 ```
 
-依赖方向是单向的：`state.js` 是最底层；`apps/*.js` 不直接 import 窗口管理器或主题管理器，只通过 `mount(container, ctx)` 注入的 `ctx`（`getState / setState / openApp / closeSelf / setTheme / getTheme / setMuted / isMuted / shutdown / playSound / showDialog / showToast / triggerBsod / agentBridge`）调用系统能力；模块之间通过 `state.js` 的轻量事件总线通信。`widgets.js` 只依赖 `state.js`，通过 `main.js` 注入的 `openApp / setTheme / playSound` 回调工作。
+依赖方向是单向的：`state.js` 是最底层；`apps/*.js` 不直接 import 窗口管理器、主题管理器或 OS 模块，只通过 `mount(container, ctx)` 注入的 `ctx`（`getState / setState / openApp / closeSelf / setTheme / getTheme / setMuted / isMuted / shutdown / playSound / showDialog / showToast / triggerBsod / startScreensaver / getScreensaverSettings / setScreensaverSettings / createScreensaverPreview / agentBridge`）调用系统能力；模块之间通过 `state.js` 的轻量事件总线通信。`widgets.js` 与 `screensaver.js` 只依赖 `state.js`，通过 `main.js` 注入的回调工作。
 
 ## 交互与兼容说明
 
 - 推荐使用最新版 Chrome / Edge / Firefox / Safari。
-- 移动端（`≤ 768px`）：右侧未来挂件自动隐藏；桌面图标变为网格启动器，单击直接打开应用（包括作品站快捷方式）；不启用橡皮筋框选与图标自由拖拽；窗口强制全屏（隐藏最大化与缩放手柄）；任务栏保留，全息网络浮窗与蓝屏同样适配 390px 手机且无横向溢出。博客在窄屏下把侧栏折成顶部紧凑条，阅读文章时自动收起侧栏，专注阅读覆盖层同样适配手机。
+- 「千禧随身听 2003」的网易云 / B 站 / QQ 音乐外链为官方 HTTPS 外链，需联网并遵循对应平台的可播放性；内置 3 首原创合成曲与本地拖歌播放完全离线可用（需要用户点击播放以解锁 Web Audio / 媒体播放）。本地拖入的曲目以 `URL.createObjectURL` 读取，仅存在于当前窗口会话，关闭播放器后自动释放且需重新拖入。
+- 屏保设置保存在 `localStorage`（`btf_screensaver_id` / `btf_screensaver_wait`），自动启动默认等待 3 分钟；立即预览 / 管家指令启动的全屏屏保退出后不影响已打开窗口。
+- 移动端（`≤ 768px`）：右侧未来挂件自动隐藏；桌面图标变为网格启动器，单击直接打开应用（包括作品站快捷方式）；不启用橡皮筋框选与图标自由拖拽；窗口强制全屏（隐藏最大化与缩放手柄）；任务栏保留，全息网络浮窗、蓝屏、千禧随身听与屏保同样适配 390px 手机且无横向溢出。博客在窄屏下把侧栏折成顶部紧凑条，阅读文章时自动收起侧栏，专注阅读覆盖层同样适配手机。
 - Hash 路由：`#/post/<slug>` 与 `#/blog` 直达链接会在首次打开时跳过开机动画；博客内导航会同步 hash 与 `document.title`，支持浏览器前进 / 后退。
 - 点击开机画面或桌面任意位置后解锁 Web Audio；静音开关在托盘与管家指令中都可控制。
 - 若浏览器禁用了 `sessionStorage`，刷新后会重新播放开机动画（功能不受影响）。

@@ -1,0 +1,833 @@
+/* ============================================================
+   千禧随身听 2003 — Winamp / 千千静听 × Y2K 液态铬金属面板
+   暗黑荧光青蓝 LCD + 玻璃高光胶囊按键 + 拉丝金属
+   ============================================================ */
+
+.player-app {
+  container-type: inline-size;
+  position: relative;
+  color: #d8f6ff;
+  font-family: Tahoma, Verdana, "Microsoft YaHei", sans-serif;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.032) 0 1px, rgba(0, 0, 0, 0.05) 1px 3px),
+    linear-gradient(180deg, #1b283b 0%, #121c2d 36%, #0b111c 100%);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
+}
+
+.player-app *,
+.player-app *::before,
+.player-app *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- 顶部：拉丝液态铬金属面板 + LCD 跑马灯 ---------- */
+
+.pl-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 8px 11px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 1px, rgba(0, 0, 0, 0.04) 1px 3px),
+    linear-gradient(180deg, #f6faff 0%, #cbd9ec 18%, #8ea5c4 43%, #5b7192 51%, #9bb1cf 70%, #e6f0fc 100%);
+  border-bottom: 1px solid #030812;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 9px rgba(0, 0, 0, 0.55);
+}
+
+.pl-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.pl-brand-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px rgba(2, 16, 48, 0.5));
+}
+
+.pl-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.pl-brand-name {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0c1c33;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.pl-brand-sub {
+  font-size: 9px;
+  color: #2a415f;
+  white-space: nowrap;
+}
+
+.pl-lcd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  padding: 0 8px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #041019 0%, #062230 55%, #03101a 100%);
+  border: 2px solid #172e44;
+  border-radius: 6px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 10px rgba(20, 70, 110, 0.35);
+}
+
+.pl-lcd-marquee {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.pl-lcd-track {
+  display: inline-flex;
+  gap: 44px;
+  padding-left: 0;
+  width: max-content;
+  will-change: transform;
+  animation: pl-lcd-marquee 17s linear infinite;
+}
+
+.pl-lcd-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #6cf4ff;
+  text-shadow: 0 0 6px rgba(90, 235, 255, 0.85), 0 0 14px rgba(40, 170, 255, 0.45);
+}
+
+@keyframes pl-lcd-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 22px)); }
+}
+
+.pl-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 1px;
+}
+
+.pl-eq i {
+  display: block;
+  width: 3px;
+  height: 35%;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #d6fdff 0%, #57e7ff 42%, #2a78ff 100%);
+  box-shadow: 0 0 5px rgba(80, 220, 255, 0.62);
+  animation: pl-eq-bounce 0.8s ease-in-out infinite alternate;
+  opacity: 0.9;
+}
+
+@keyframes pl-eq-bounce {
+  0% { height: 18%; opacity: 0.55; }
+  55% { height: 68%; opacity: 0.85; }
+  100% { height: 96%; opacity: 1; }
+}
+
+/* ---------- 标签页 ---------- */
+
+.pl-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 7px 10px 0;
+  background: linear-gradient(180deg, rgba(6, 12, 22, 0.65), rgba(8, 15, 26, 0.15));
+}
+
+.pl-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 31px;
+  padding: 0 8px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9fc4da;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: linear-gradient(180deg, rgba(170, 210, 235, 0.16) 0%, rgba(60, 95, 130, 0.14) 48%, rgba(12, 24, 40, 0.4) 100%);
+  border: 1px solid rgba(140, 190, 220, 0.26);
+  border-bottom: none;
+  border-radius: 9px 9px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: color 0.14s ease, background 0.14s ease, filter 0.14s ease;
+}
+
+.pl-tab:hover {
+  color: #e6fbff;
+  background: linear-gradient(180deg, rgba(190, 230, 250, 0.26) 0%, rgba(70, 120, 160, 0.2) 48%, rgba(12, 24, 40, 0.4) 100%);
+}
+
+.pl-tab.is-active {
+  color: #031a2e;
+  background: linear-gradient(180deg, #d9fbff 0%, #8feaff 28%, #43c8f0 58%, #1a86ce 100%);
+  border-color: #c8f8ff #7dd9f5 #2c8ec4;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 -2px 9px rgba(70, 210, 255, 0.3);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- 面板 ---------- */
+
+.pl-panels {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 10px 10px;
+}
+
+.pl-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 9px;
+  background: linear-gradient(180deg, #0e1929 0%, #0a111d 100%);
+  border: 1px solid rgba(150, 195, 225, 0.28);
+  border-radius: 0 0 10px 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.pl-panel[hidden] {
+  display: none !important;
+}
+
+/* ---------- Tab 1：千禧电台 ---------- */
+
+.pl-radio-source {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: #8fb4c8;
+}
+
+.pl-source-btn {
+  padding: 3px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #a9d3e6;
+  background: linear-gradient(180deg, rgba(200, 235, 255, 0.14), rgba(50, 90, 125, 0.22));
+  border: 1px solid rgba(130, 200, 230, 0.3);
+  border-radius: 999px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.pl-source-btn.is-active {
+  color: #031a2e;
+  background: linear-gradient(180deg, #b9f8ff, #35b9e8);
+  border-color: #c8f8ff;
+}
+
+.pl-radio-frame-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 150px;
+  overflow: hidden;
+  background: #0a131e;
+  border: 1px solid #2a4a62;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(90, 220, 255, 0.12), 0 0 14px rgba(20, 140, 220, 0.18);
+}
+
+.pl-radio-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #0b131d;
+}
+
+.pl-radio-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 5px;
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #86aabd;
+}
+
+.pl-radio-qq {
+  color: #7fe9ff;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(127, 233, 255, 0.55);
+}
+
+.pl-radio-qq:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* ---------- Tab 2：频谱 LCD ---------- */
+
+.pl-panel--synth {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2a8db8 #08121e;
+}
+
+.pl-spectrum-wrap {
+  position: relative;
+  flex-shrink: 0;
+  height: 92px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #020b12 0%, #041827 60%, #020a11 100%);
+  border: 1px solid #1f4a63;
+  border-radius: 8px;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.86), 0 0 12px rgba(30, 150, 220, 0.18);
+}
+
+.pl-spectrum-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(160, 235, 255, 0.06) 0 1px, transparent 1px 3px);
+}
+
+.pl-spectrum-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  outline: none;
+}
+
+.pl-spectrum-canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(140, 240, 255, 0.75);
+}
+
+.pl-spectrum-badge {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 6px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: rgba(150, 235, 255, 0.85);
+  text-shadow: 0 0 6px rgba(60, 200, 255, 0.65);
+  pointer-events: none;
+}
+
+.pl-spectrum-hint {
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+/* ---------- 正在播放 ---------- */
+
+.pl-now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 0 2px;
+}
+
+.pl-now-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.pl-now-label {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  color: #4fb7d4;
+}
+
+.pl-now-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2fcff;
+  text-shadow: 0 0 8px rgba(70, 220, 255, 0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-now-time {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: #7fe9ff;
+  white-space: nowrap;
+}
+
+/* ---------- 玻璃高光胶囊按键 ---------- */
+
+.pl-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.pl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 0;
+  font-family: inherit;
+  line-height: 1;
+  color: #dff9ff;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.1s ease, filter 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.pl-btn:hover {
+  filter: brightness(1.13);
+}
+
+.pl-btn:active {
+  transform: translateY(1px);
+}
+
+.pl-btn--glass {
+  height: 30px;
+  min-width: 34px;
+  font-size: 12px;
+  background: linear-gradient(180deg, rgba(238, 251, 255, 0.44) 0%, rgba(146, 200, 235, 0.28) 38%, rgba(38, 82, 122, 0.55) 100%);
+  border: 1px solid rgba(170, 230, 255, 0.52);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), inset 0 -2px 3px rgba(0, 20, 50, 0.38), 0 2px 5px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 2px rgba(0, 20, 50, 0.65);
+}
+
+.pl-btn--glass:hover {
+  background: linear-gradient(180deg, rgba(248, 254, 255, 0.58) 0%, rgba(160, 220, 250, 0.36) 38%, rgba(44, 100, 150, 0.6) 100%);
+}
+
+.pl-btn--play {
+  width: 46px;
+  height: 36px;
+  font-size: 14px;
+  color: #021824;
+  background: radial-gradient(circle at 35% 24%, #f4ffff 0%, #a6f5ff 22%, #3ac8f0 55%, #146db5 100%);
+  border: 1px solid #d9fbff;
+  border-radius: 999px;
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.92), inset 0 -3px 4px rgba(0, 40, 80, 0.36), 0 3px 10px rgba(0, 180, 255, 0.46);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.player-app.is-playing .pl-btn--play {
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.92), inset 0 -3px 4px rgba(0, 40, 80, 0.36), 0 0 14px rgba(90, 230, 255, 0.75);
+}
+
+.pl-btn--loop {
+  padding: 0 9px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pl-btn--loop.is-one {
+  color: #041b2e;
+  background: linear-gradient(180deg, #d7fbff 0%, #6ae3ff 45%, #249bdb 100%);
+  border-color: #d7fbff;
+}
+
+.pl-loop-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.pl-volume {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.pl-mute-btn {
+  min-width: 28px;
+  width: 28px;
+  height: 28px !important;
+  font-size: 11px;
+}
+
+.pl-mute-btn.is-muted {
+  color: #ffc9c2;
+  border-color: rgba(255, 160, 150, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 8px rgba(255, 100, 80, 0.3);
+}
+
+.pl-volume-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 66px;
+  height: 6px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(130, 190, 220, 0.32);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, #54e2ff 0%, #2b8fe8 var(--fill, 70%), #17324a var(--fill, 70%));
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.pl-volume-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 16px;
+  border: 1px solid #e4fbff;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #b8ecff 40%, #3f8dda 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.pl-volume-range::-moz-range-thumb {
+  width: 12px;
+  height: 15px;
+  border: 1px solid #e4fbff;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #b8ecff 40%, #3f8dda 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.pl-volume-val {
+  width: 30px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: #7fe9ff;
+  text-align: right;
+}
+
+/* ---------- 播放列表 ---------- */
+
+.pl-playlist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 0 2px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.07em;
+  color: #5aa9c4;
+}
+
+.pl-playlist-count {
+  color: #7fe9ff;
+  white-space: nowrap;
+}
+
+.pl-playlist {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 auto;
+  min-height: 76px;
+  margin: 0;
+  padding: 3px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  list-style: none;
+  background: rgba(2, 10, 18, 0.58);
+  border: 1px solid rgba(80, 140, 170, 0.26);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.65);
+  scrollbar-width: thin;
+  scrollbar-color: #2a8db8 #08121e;
+}
+
+.pl-track-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.pl-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px 7px;
+  font-size: 11px;
+  color: #a9cbd9;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.pl-track:hover {
+  color: #e9fdff;
+  background: rgba(80, 190, 230, 0.13);
+}
+
+.pl-track.is-current {
+  color: #f4ffff;
+  background: linear-gradient(90deg, rgba(50, 180, 230, 0.3) 0%, rgba(40, 110, 200, 0.16) 100%);
+  border-color: rgba(120, 230, 255, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.pl-track-num {
+  flex-shrink: 0;
+  width: 16px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: #55c6e6;
+}
+
+.pl-track-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pl-track-badge {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.04em;
+  color: #7fe9ff;
+  border: 1px solid rgba(140, 220, 250, 0.36);
+  border-radius: 4px;
+}
+
+.pl-track-remove {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+  color: #ffb9ae;
+  background: rgba(255, 100, 80, 0.12);
+  border: 1px solid rgba(255, 170, 160, 0.38);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.pl-track-remove:hover {
+  color: #ffffff;
+  background: rgba(255, 100, 80, 0.34);
+}
+
+/* ---------- 本地拖歌区 ---------- */
+
+.pl-dropzone {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  flex-shrink: 0;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, rgba(40, 120, 165, 0.15), rgba(10, 40, 65, 0.24));
+  border: 1px dashed rgba(110, 205, 245, 0.46);
+  border-radius: 8px;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pl-dropzone.is-dragover {
+  background: rgba(60, 190, 240, 0.26);
+  border-color: #a8f6ff;
+  box-shadow: 0 0 14px rgba(80, 220, 255, 0.38), inset 0 0 12px rgba(80, 220, 255, 0.2);
+}
+
+.pl-btn--import {
+  width: auto;
+  height: 28px;
+  padding: 0 11px;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pl-drop-hint {
+  min-width: 0;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #82acc0;
+}
+
+/* ---------- 窄容器（最小窗口 380px / 移动端 390px） ---------- */
+
+@container (max-width: 460px) {
+  .pl-top {
+    gap: 7px;
+    padding: 7px 8px;
+  }
+
+  .pl-brand-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .pl-brand-sub {
+    display: none;
+  }
+
+  .pl-brand-name {
+    font-size: 9px;
+  }
+
+  .pl-lcd {
+    height: 36px;
+    padding: 0 6px;
+    gap: 5px;
+  }
+
+  .pl-lcd-text {
+    font-size: 10.5px;
+  }
+
+  .pl-eq {
+    height: 20px;
+    gap: 1.5px;
+  }
+
+  .pl-eq i {
+    width: 2.5px;
+  }
+
+  .pl-eq i:nth-child(n + 11) {
+    display: none;
+  }
+
+  .pl-tabs {
+    padding: 6px 8px 0;
+    gap: 3px;
+  }
+
+  .pl-tab {
+    height: 29px;
+    padding: 0 5px;
+    font-size: 10px;
+  }
+
+  .pl-panels {
+    padding: 0 8px 8px;
+  }
+
+  .pl-panel {
+    padding: 7px;
+    gap: 6px;
+  }
+
+  .pl-spectrum-wrap {
+    height: 82px;
+  }
+
+  .pl-spectrum-badge {
+    font-size: 7px;
+  }
+
+  .pl-spectrum-hint {
+    display: none;
+  }
+
+  .pl-controls {
+    gap: 4px;
+  }
+
+  .pl-btn--glass {
+    min-width: 30px;
+    height: 28px;
+    font-size: 11px;
+  }
+
+  .pl-btn--play {
+    width: 40px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .pl-btn--loop {
+    padding: 0 6px;
+    font-size: 9.5px;
+  }
+
+  .pl-mute-btn {
+    min-width: 26px;
+    width: 26px;
+    height: 26px !important;
+  }
+
+  .pl-volume-range {
+    width: 50px;
+  }
+
+  .pl-volume-val {
+    display: none;
+  }
+
+  .pl-volume {
+    gap: 4px;
+  }
+
+  .pl-playlist {
+    min-height: 62px;
+  }
+
+  .pl-drop-hint {
+    font-size: 9.5px;
+  }
+
+  .pl-radio-foot {
+    font-size: 10px;
+  }
+}

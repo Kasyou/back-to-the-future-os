@@ -20,6 +20,12 @@ import { createWindowManager } from './os/wm.js';
 import { createDesktop } from './os/desktop.js';
 import { createStartMenu } from './os/startmenu.js';
 import { createWidgets } from './os/widgets.js';
+import {
+  createScreensaverManager,
+  createScreensaverController,
+  normalizeScreensaverId,
+  getScreensaverName,
+} from './os/screensaver.js';
 import { registry, getApp } from './apps/registry.js';
 import { createAgentBridge } from './agent/bridge.js';
 import { createLocalButler } from './agent/local-butler.js';
@@ -108,6 +114,22 @@ let bridge = null;
 let focusTimers = [];
 let bootController = null;
 
+/**
+ * 空闲自动屏保在这些状态下不触发：
+ * 开机画面 / 关机画面 / 蓝屏 / 博客专注阅读 / 屏保自身。
+ */
+function isScreensaverAutoBlocked() {
+  if (!state.booted || state.shuttingDown) return true;
+  if (bootScreen && !bootScreen.hidden) return true;
+  if (shutdownScreen && !shutdownScreen.hidden) return true;
+  if (document.querySelector('.bsod-screen')) return true;
+  if (document.querySelector('.blog-focus-overlay')) return true;
+  if (screensaver && screensaver.isActive()) return true;
+  return false;
+}
+
+const screensaver = createScreensaverManager({ isBlocked: isScreensaverAutoBlocked });
+
 function clearFocusTimers() {
   for (const timer of focusTimers) window.clearTimeout(timer);
   focusTimers = [];
@@ -176,10 +198,23 @@ bridge = createAgentBridge({
       return { ok: true, detail: '正在关闭时间机器' };
     },
     bsod: () => {
+      screensaver.stop({ immediate: true });
       const ok = showBsod();
       return {
         ok,
         detail: ok ? '时空悖论蓝屏已触发（按任意键或点击画面即可安全返回桌面）' : '时空悖论蓝屏当前无法触发',
+      };
+    },
+    'start-screensaver': (action) => {
+      const raw = action && action.saver !== undefined ? action.saver : action?.id;
+      const saverId = normalizeScreensaverId(raw);
+      if (!saverId) {
+        return { ok: false, detail: `未知屏幕保护程序：${raw ?? '（未指定）'}` };
+      }
+      const ok = screensaver.start(saverId, { auto: false });
+      return {
+        ok,
+        detail: ok ? `正在启动屏幕保护程序「${getScreensaverName(saverId)}」` : '当前无法启动屏幕保护程序',
       };
     },
   },
@@ -194,6 +229,10 @@ wm = createWindowManager({
   setMuted,
   shutdown: requestShutdown,
   showBsod,
+  startScreensaver: (id, options) => screensaver.start(id, options),
+  getScreensaverSettings: () => screensaver.getSettings(),
+  setScreensaverSettings: (patch) => screensaver.setSettings(patch),
+  createScreensaverPreview: (canvas, id) => createScreensaverController({ canvas, id, preview: true }),
   getAgentBridge: () => bridge,
 });
 
@@ -382,6 +421,7 @@ function runBootFlow({ route = null } = {}) {
 function requestShutdown() {
   if (state.shuttingDown || !state.booted) return false;
   clearFocusTimers();
+  screensaver.stop({ immediate: true });
   hideBsod();
   // 静默关闭所有窗口（保留 state.appStates 内存态）
   wm.closeAll({ silent: true });

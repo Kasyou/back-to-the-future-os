@@ -110,7 +110,7 @@ export const app = {
             <div class="ab-spec"><dt>时间同步基准</dt><dd>2003 → 2026</dd></div>
             <div class="ab-spec"><dt>现实校验模块</dt><dd>已接入（TimeCheck 2026）</dd></div>
             <div class="ab-spec"><dt>量子网络</dt><dd>已连接 · 延迟 0.3 纳秒</dd></div>
-            <div class="ab-spec"><dt>预装未来程序</dt><dd>9 个（含双栖博客「我的日志」）</dd></div>
+            <div class="ab-spec"><dt>预装未来程序</dt><dd>10 个（含「我的日志」与「千禧随身听 2003」）</dd></div>
             <div class="ab-spec"><dt>运行环境</dt><dd>现代浏览器 · 原生 HTML / CSS / ES Modules · 零依赖</dd></div>
           </dl>
         </section>

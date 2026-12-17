@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="千禧随身听 2003">
+  <defs>
+    <linearGradient id="plBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".16" stop-color="#d7efff"/>
+      <stop offset=".4" stop-color="#7fb6ee"/>
+      <stop offset=".62" stop-color="#315ea8"/>
+      <stop offset=".82" stop-color="#77a8e8"/>
+      <stop offset="1" stop-color="#17386f"/>
+    </linearGradient>
+    <radialGradient id="plGlass" cx=".36" cy=".28" r=".8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".22" stop-color="#b8ecff" stop-opacity=".78"/>
+      <stop offset=".52" stop-color="#3c9bf0" stop-opacity=".82"/>
+      <stop offset=".82" stop-color="#1246a8" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#061a4f"/>
+    </radialGradient>
+    <linearGradient id="plDisc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7fdff"/>
+      <stop offset=".2" stop-color="#b9e8ff"/>
+      <stop offset=".42" stop-color="#64c6f5"/>
+      <stop offset=".56" stop-color="#d9b9ff"/>
+      <stop offset=".72" stop-color="#4c8fff"/>
+      <stop offset="1" stop-color="#123a94"/>
+    </linearGradient>
+    <radialGradient id="plShine" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#c8f6ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#6fe7ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plLcd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#03131e"/>
+      <stop offset=".5" stop-color="#08374b"/>
+      <stop offset="1" stop-color="#03101b"/>
+    </linearGradient>
+    <linearGradient id="plButton" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".4" stop-color="#b9e9ff"/>
+      <stop offset="1" stop-color="#3f7fd0"/>
+    </linearGradient>
+    <radialGradient id="plShadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#03102c" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#03102c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="32" cy="57.6" rx="24" ry="4.2" fill="url(#plShadow)"/>
+
+  <!-- 随身听金属机身（45° 伪 3D 液银蓝面板） -->
+  <rect x="14" y="6.5" width="38" height="49" rx="9" fill="url(#plBody)" stroke="#1b3f7c" stroke-width="1.5"/>
+  <rect x="16.2" y="8.8" width="33.6" height="44.4" rx="7.2" fill="none" stroke="#ffffff" stroke-width="1.1" opacity=".55"/>
+  <path d="M18.5 8 H27 L19.2 54 H17.6 Q14 54 14 49.5 V13 Q14 8.6 18.5 8 Z" fill="#ffffff" opacity=".26"/>
+
+  <!-- 顶部玻璃高光条 -->
+  <rect x="19.5" y="10.2" width="27" height="4.2" rx="2.1" fill="#ffffff" opacity=".46"/>
+  <rect x="20.5" y="11.1" width="14" height="1.6" rx=".8" fill="#ffffff" opacity=".9"/>
+
+  <!-- 暗黑荧光青蓝 LCD 屏 -->
+  <rect x="19.5" y="16.5" width="27" height="12.2" rx="2.4" fill="url(#plLcd)" stroke="#85cfff" stroke-width="1.1"/>
+  <rect x="21.2" y="18.1" width="23.6" height="9" rx="1.4" fill="none" stroke="#2f8fb8" stroke-width=".7" opacity=".75"/>
+  <path d="M22.6 22.8 H25.4 L26.6 20.4 L28.2 24.8 L29.8 21.6 L31.1 23.2 H36.6 L37.8 21.5 L39.1 23.9 L40.3 22.2 H43.4" fill="none" stroke="#66f3ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42.2" cy="19.6" r="1" fill="#8dff9d"/>
+
+  <!-- 透明玻璃光盘 / 旋转飞盘（45° 伪 3D 高光） -->
+  <circle cx="33" cy="41.2" r="11.4" fill="url(#plDisc)" stroke="#e6fbff" stroke-width="1.2"/>
+  <circle cx="33" cy="41.2" r="8.4" fill="none" stroke="#ffffff" stroke-width=".9" opacity=".45"/>
+  <circle cx="33" cy="41.2" r="5.6" fill="none" stroke="#d6f7ff" stroke-width=".8" opacity=".42"/>
+  <circle cx="33" cy="41.2" r="2.3" fill="#f5fdff" opacity=".92"/>
+  <path d="M22.5 40.2 A10.6 10.6 0 0 1 30.6 30.8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <path d="M43.6 42.4 A10.6 10.6 0 0 1 35.6 51.6" fill="none" stroke="#ffd6ff" stroke-width="1.3" stroke-linecap="round" opacity=".65"/>
+  <circle cx="33" cy="41.2" r="10.4" fill="url(#plShine)" opacity=".22"/>
+
+  <!-- 左侧玻璃高光胶囊按键 -->
+  <rect x="8.4" y="20.5" width="4.6" height="9.4" rx="2.3" fill="url(#plButton)" stroke="#27528f" stroke-width=".9"/>
+  <rect x="9.4" y="21.7" width="1.5" height="4.6" rx=".75" fill="#ffffff" opacity=".9"/>
+  <rect x="8.4" y="33.2" width="4.6" height="7.2" rx="2.3" fill="url(#plButton)" stroke="#27528f" stroke-width=".9" opacity=".92"/>
+
+  <!-- 角落星芒 -->
+  <path d="M53.2 9.4 L54.2 12.2 L57 13.2 L54.2 14.2 L53.2 17 L52.2 14.2 L49.4 13.2 L52.2 12.2 Z" fill="#fff6c2" opacity=".95"/>
+  <circle cx="10.2" cy="12.4" r="1.1" fill="#d8f8ff" opacity=".85"/>
+</svg>

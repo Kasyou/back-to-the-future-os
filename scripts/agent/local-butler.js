@@ -12,6 +12,7 @@ const APP_ALIASES = {
   skycar: ['飞天汽车4s店', '飞天汽车4s', '飞天汽车', '4s店', '4s', '飞行汽车', '飞车', 'skycar', '车行'],
   futurenet: ['未来网', '浏览器', 'futurenet', 'internet explorer', '门户', '上网'],
   recycle: ['回收站', '垃圾桶', 'recycle', '回收'],
+  player: ['千禧随身听', '随身听', '音乐播放器', '播放器', '音乐', '放首歌', '听歌', 'player', 'walkman'],
   display: ['显示属性', '显示设置', '主题设置', '壁纸设置', 'display', '显示'],
   about: ['关于本机', '关于', '系统属性', '系统信息', '本机', 'about'],
 };
@@ -24,6 +25,7 @@ const FALLBACK_APP_TITLES = {
   skycar: '飞天汽车 4S 店',
   futurenet: '未来网',
   recycle: '回收站',
+  player: '千禧随身听 2003',
   display: '显示属性',
   about: '关于本机',
 };
@@ -45,6 +47,8 @@ const HELP_TEXT = [
   '· 打开 / 关闭未来程序：「打开未来对照」「关闭未来网」「看看飞天汽车」',
   '· 博客与机主：「打开博客」「看日志」「最新文章」「关于博主」',
   '· 切换桌面主题：「切换到 Aero」「换成铬金属」「回到经典 XP」',
+  '· 听音乐：「打开音乐」「放首歌」「千禧随身听」',
+  '· 屏幕保护：「打开屏保」「气泡屏保」「3D 管道」「星空屏保」',
   '· 控制声音：「静音」「打开声音」',
   '· 关闭时间机器：「关机」',
   '· 触发彩蛋：「蓝屏」「毁灭吧」「时间悖论」',
@@ -245,6 +249,36 @@ export function createLocalButler({ apps = [], themes = [] } = {}) {
       return {
         text: '这就为您打开「关于本机」——里面新增了「当前机主 · About Me」区块，可以认识一下机主。',
         actions: [{ type: 'open-app', app: 'about' }],
+      };
+    }
+
+    // ---------- 4.6 千禧随身听（音乐播放器） ----------
+    const saysClose = /(关闭|关掉|退出|收起|关一下|close|quit|exit)/.test(text);
+    if (!saysClose && /(放首歌|放一首歌|来首歌|听歌|想听歌|来点音乐|播放音乐|千禧随身听|随身听|音乐播放器|walkman)/.test(text)) {
+      if (hasApp('player')) {
+        const opened = Array.isArray(context.openApps) && context.openApps.includes('player');
+        return {
+          text: opened
+            ? '千禧随身听已经开着啦，这就为您切到最前面——液态银蓝面板和真 FFT 频谱都准备好了。'
+            : '好的，正在为您启动「千禧随身听 2003」——网易云歌单、未来合成与本地拖歌都准备好了。',
+          actions: [{ type: 'open-app', app: 'player' }],
+        };
+      }
+    }
+
+    // ---------- 4.7 屏幕保护程序预览 ----------
+    const wantsSaver = /(屏保|屏幕保护|screensaver)/.test(text);
+    let saverId = null;
+    let saverLabel = '';
+    if (/(气泡|bubble|aero)/.test(text)) { saverId = 'bubbles'; saverLabel = '折射玻璃大气泡'; }
+    else if (/(管道|pipe|tube)/.test(text)) { saverId = 'pipes'; saverLabel = '经典 3D 彩色管道'; }
+    else if (/(星空|星域|曲速|隧道|star|warp|星舰)/.test(text)) { saverId = 'starfield'; saverLabel = '3D 曲速星空隧道'; }
+    const explicitSaverPhrase = /(3d\s*管道|3d管道|彩色管道|曲速星空)/.test(text);
+    if (wantsSaver || (saverId && explicitSaverPhrase)) {
+      if (!saverId) { saverId = 'bubbles'; saverLabel = '折射玻璃大气泡'; }
+      return {
+        text: `好的，正在为您启动「${saverLabel}」屏幕保护预览——移动鼠标超过 15px、点击画面或按任意键就能回来。`,
+        actions: [{ type: 'start-screensaver', saver: saverId }],
       };
     }
 

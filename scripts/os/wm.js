@@ -24,6 +24,10 @@ export function createWindowManager(deps) {
     setMuted,
     shutdown,
     showBsod,
+    startScreensaver,
+    getScreensaverSettings,
+    setScreensaverSettings,
+    createScreensaverPreview,
     getAgentBridge,
   } = deps || {};
 
@@ -51,6 +55,10 @@ export function createWindowManager(deps) {
       showDialog: (options) => showDialog(options),
       showToast: (text, duration) => showToast(text, duration),
       triggerBsod: () => (typeof showBsod === 'function' ? showBsod() : false),
+      startScreensaver: (id, options) => (typeof startScreensaver === 'function' ? startScreensaver(id, options) : false),
+      getScreensaverSettings: () => (typeof getScreensaverSettings === 'function' ? getScreensaverSettings() : { id: 'bubbles', wait: 3 }),
+      setScreensaverSettings: (patch) => (typeof setScreensaverSettings === 'function' ? setScreensaverSettings(patch) : null),
+      createScreensaverPreview: (canvas, id) => (typeof createScreensaverPreview === 'function' ? createScreensaverPreview(canvas, id) : null),
       agentBridge: typeof getAgentBridge === 'function' ? getAgentBridge() : null,
     };
   }
