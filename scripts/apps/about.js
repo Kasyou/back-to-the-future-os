@@ -1,8 +1,62 @@
 // ============================================================
 // BackToTheFuture OS 2026 — scripts/apps/about.js
-// 关于本机：系统属性小窗口（版本、虚构硬件规格、版权与制作说明）
-// 依赖：无（通过 ctx 调用系统能力）
+// 关于本机：系统属性小窗口（版本、虚构硬件规格、当前机主 About Me、版权说明）
+// 机主信息读取 data/profile.js（只改 profile.js 即可全站更新）
+// 依赖：data/profile.js（通过 ctx 调用系统能力）
 // ============================================================
+
+import profile from '../../data/profile.js';
+
+function escapeText(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function safeExternal(url) {
+  const value = String(url ?? '').trim();
+  if (/^(https?:\/\/|mailto:)/i.test(value)) return value;
+  return '#';
+}
+
+function buildOwnerHtml() {
+  const nickname = escapeText(profile.nickname || 'Kasyou');
+  const signature = escapeText(profile.signature || '');
+  const avatar = escapeText(profile.avatar || 'assets/icons/avatar-default.svg');
+  const paragraphs = String(profile.about || '')
+    .split(/\n{2,}/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => `<p class="ab-owner-bio">${escapeText(part).replace(/\n/g, '<br>')}</p>`)
+    .join('');
+  const socials = (Array.isArray(profile.socials) ? profile.socials : [])
+    .map((item) => {
+      const url = escapeText(safeExternal(item.url));
+      const blank = /^https?:/i.test(String(item.url || '')) ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `<a class="ab-owner-link" href="${url}"${blank}>${escapeText(item.label || 'Link')}</a>`;
+    })
+    .join('');
+
+  return `
+    <section class="ab-section ab-owner" aria-label="当前机主 About Me">
+      <h3 class="ab-section-title">当前机主 · About Me</h3>
+      <div class="ab-owner-head">
+        <img class="ab-owner-avatar" src="${avatar}" alt="${nickname} 的头像" draggable="false">
+        <div class="ab-owner-id">
+          <b class="ab-owner-name">${nickname}</b>
+          <span class="ab-owner-sign">${signature}</span>
+          <div class="ab-owner-links">
+            ${socials}
+            <button type="button" class="os-btn ab-owner-blog">阅读我的日志 →</button>
+          </div>
+        </div>
+      </div>
+      ${paragraphs}
+    </section>
+  `;
+}
 
 export const app = {
   id: 'about',
@@ -36,10 +90,11 @@ export const app = {
             <div class="ab-spec"><dt>时间同步基准</dt><dd>2003 → 2026</dd></div>
             <div class="ab-spec"><dt>现实校验模块</dt><dd>已接入（TimeCheck 2026）</dd></div>
             <div class="ab-spec"><dt>量子网络</dt><dd>已连接 · 延迟 0.3 纳秒</dd></div>
-            <div class="ab-spec"><dt>预装未来程序</dt><dd>8 个（v1 概念版）</dd></div>
+            <div class="ab-spec"><dt>预装未来程序</dt><dd>9 个（含双栖博客「我的日志」）</dd></div>
             <div class="ab-spec"><dt>运行环境</dt><dd>现代浏览器 · 原生 HTML / CSS / ES Modules · 零依赖</dd></div>
           </dl>
         </section>
+        ${buildOwnerHtml()}
         <section class="ab-section">
           <h3 class="ab-section-title">版权与制作说明</h3>
           <p class="ab-copy">BackToTheFuture OS 2026 是一个原创概念作品：把网站做成一台 2003 年展出、号称专为 2026 年准备的未来概念机。界面、图标、壁纸、音效均为原创绘制、生成或实时合成，零第三方版权素材；不使用任何微软原版图像、图标、声音或商标。</p>
@@ -63,6 +118,10 @@ export const app = {
     root.querySelector('.ab-ok').addEventListener('click', () => {
       ctx.playSound('click');
       ctx.closeSelf();
+    });
+    root.querySelector('.ab-owner-blog').addEventListener('click', () => {
+      ctx.playSound('click');
+      ctx.openApp('blog');
     });
 
     container.appendChild(root);

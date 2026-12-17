@@ -1,39 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="开始">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="开始 · 时光之环">
   <defs>
-    <linearGradient id="stTop" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d6f6ff"/>
-      <stop offset=".55" stop-color="#39a8ff"/>
-      <stop offset="1" stop-color="#1666e0"/>
+    <radialGradient id="stPlate" cx=".36" cy=".26" r=".9">
+      <stop offset="0" stop-color="#2a6b9a"/>
+      <stop offset=".48" stop-color="#0d3156"/>
+      <stop offset="1" stop-color="#03101f"/>
+    </radialGradient>
+    <linearGradient id="stRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".82"/>
+      <stop offset=".45" stop-color="#bfe6ff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
     </linearGradient>
-    <linearGradient id="stRight" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffe0f8"/>
-      <stop offset=".45" stop-color="#ff5ecf"/>
-      <stop offset="1" stop-color="#a02fe0"/>
+    <radialGradient id="stHalo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#bfe9ff" stop-opacity=".42"/>
+      <stop offset=".62" stop-color="#7fc8ff" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#7fc8ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stRed" gradientUnits="userSpaceOnUse" x1="0" y1="10.4" x2="0" y2="24.2">
+      <stop offset="0" stop-color="#ffd0bf"/>
+      <stop offset=".2" stop-color="#ff9166"/>
+      <stop offset=".5" stop-color="#f25022"/>
+      <stop offset=".78" stop-color="#c23a14"/>
+      <stop offset="1" stop-color="#8a250a"/>
     </linearGradient>
-    <linearGradient id="stBottom" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#fff3c4"/>
-      <stop offset=".5" stop-color="#ffb02e"/>
-      <stop offset="1" stop-color="#ff6a2a"/>
+    <linearGradient id="stGold" gradientUnits="userSpaceOnUse" x1="0" y1="10.4" x2="0" y2="24.2">
+      <stop offset="0" stop-color="#fff4b8"/>
+      <stop offset=".2" stop-color="#ffdd5c"/>
+      <stop offset=".5" stop-color="#ffb900"/>
+      <stop offset=".78" stop-color="#d08f00"/>
+      <stop offset="1" stop-color="#9c6500"/>
     </linearGradient>
-    <linearGradient id="stLeft" x1="1" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#d9ffe9"/>
-      <stop offset=".5" stop-color="#3fdc9a"/>
-      <stop offset="1" stop-color="#0fa88a"/>
+    <linearGradient id="stBlue" gradientUnits="userSpaceOnUse" x1="0" y1="10.4" x2="0" y2="24.2">
+      <stop offset="0" stop-color="#b9f0ff"/>
+      <stop offset=".2" stop-color="#4dc8ff"/>
+      <stop offset=".5" stop-color="#00a4ef"/>
+      <stop offset=".78" stop-color="#0077c4"/>
+      <stop offset="1" stop-color="#00508f"/>
     </linearGradient>
-    <radialGradient id="stGlow" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#bfe9ff" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#bfe9ff" stop-opacity="0"/>
+    <linearGradient id="stGreen" gradientUnits="userSpaceOnUse" x1="0" y1="10.4" x2="0" y2="24.2">
+      <stop offset="0" stop-color="#e4ffa3"/>
+      <stop offset=".2" stop-color="#b4e83c"/>
+      <stop offset=".5" stop-color="#7fba00"/>
+      <stop offset=".78" stop-color="#5b8a00"/>
+      <stop offset="1" stop-color="#3d6300"/>
+    </linearGradient>
+    <radialGradient id="stCore" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fffdf3" stop-opacity=".98"/>
+      <stop offset=".32" stop-color="#ffe9b8" stop-opacity=".82"/>
+      <stop offset=".68" stop-color="#ffc66e" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#ffa63c" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <circle cx="32" cy="32" r="30" fill="url(#stGlow)" opacity=".8"/>
-  <path d="M32 5 L41.5 24.5 L32 32 L22.5 24.5 Z" fill="url(#stTop)" stroke="#e8fbff" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M59 32 L39.5 41.5 L32 32 L39.5 22.5 Z" fill="url(#stRight)" stroke="#ffe8fa" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M32 59 L22.5 39.5 L32 32 L41.5 39.5 Z" fill="url(#stBottom)" stroke="#fff6d6" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M5 32 L24.5 22.5 L32 32 L24.5 41.5 Z" fill="url(#stLeft)" stroke="#e2fff1" stroke-width="1.2" stroke-linejoin="round"/>
-  <circle cx="32" cy="32" r="8" fill="#ffffff" opacity=".28"/>
-  <circle cx="32" cy="32" r="4.6" fill="#ffffff"/>
-  <path d="M32 9 L37.5 23" stroke="#ffffff" stroke-width="1.4" opacity=".7" stroke-linecap="round"/>
-  <path d="M28 41.5 L32 55" stroke="#ffffff" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>
-  <circle cx="52" cy="12" r="1.8" fill="#ffffff" opacity=".85"/>
-  <circle cx="11" cy="50" r="1.5" fill="#ffffff" opacity=".7"/>
+
+  <!-- 深色玻璃底盘：保证四色丝带在翠绿开始按钮上依然清晰 -->
+  <circle cx="32" cy="32" r="28.5" fill="url(#stPlate)"/>
+  <circle cx="32" cy="32" r="28.5" fill="none" stroke="url(#stRim)" stroke-width="1.5"/>
+  <path d="M10.8 24.5 A23.2 23.2 0 0 1 49.6 18.8" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".38"/>
+
+  <g transform="translate(32 32) scale(0.84) translate(-32 -32)">
+    <circle cx="32" cy="32" r="29" fill="url(#stHalo)"/>
+    <!-- 柔和底影，让彩带浮在玻璃上 -->
+    <g transform="translate(0 1.1)" fill="none" stroke="#001324" stroke-width="10" stroke-linecap="round" opacity=".38">
+      <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37" transform="rotate(270 32 32)"/>
+      <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37" transform="rotate(180 32 32)"/>
+      <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37"/>
+      <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37" transform="rotate(90 32 32)"/>
+    </g>
+
+    <!-- 四道圆润半透明弧形彩带：暖红橙 → 金黄 → 天蓝 → 翠绿 依次叠压交织 -->
+    <g transform="rotate(270 32 32)">
+      <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37" fill="none" stroke="url(#stRed)" stroke-width="9.2" stroke-linecap="round" opacity=".93"/>
+      <path d="M24.31 14.73 A18.9 18.9 0 0 1 39.69 14.73" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity=".5"/>
+      <ellipse cx="23.2" cy="19" rx="2.2" ry="1.05" fill="#ffffff" opacity=".7" transform="rotate(-40 23.2 19)"/>
+    </g>
+    <g transform="rotate(180 32 32)">
+      <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37" fill="none" stroke="url(#stGold)" stroke-width="9.2" stroke-linecap="round" opacity=".93"/>
+      <path d="M24.31 14.73 A18.9 18.9 0 0 1 39.69 14.73" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity=".45"/>
+      <ellipse cx="23.2" cy="19" rx="2.2" ry="1.05" fill="#ffffff" opacity=".65" transform="rotate(-40 23.2 19)"/>
+    </g>
+    <g>
+      <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37" fill="none" stroke="url(#stBlue)" stroke-width="9.2" stroke-linecap="round" opacity=".93"/>
+      <path d="M24.31 14.73 A18.9 18.9 0 0 1 39.69 14.73" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity=".55"/>
+      <ellipse cx="23.2" cy="19" rx="2.2" ry="1.05" fill="#ffffff" opacity=".75" transform="rotate(-40 23.2 19)"/>
+    </g>
+    <g transform="rotate(90 32 32)">
+      <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37" fill="none" stroke="url(#stGreen)" stroke-width="9.2" stroke-linecap="round" opacity=".93"/>
+      <path d="M24.31 14.73 A18.9 18.9 0 0 1 39.69 14.73" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity=".5"/>
+      <ellipse cx="23.2" cy="19" rx="2.2" ry="1.05" fill="#ffffff" opacity=".7" transform="rotate(-40 23.2 19)"/>
+    </g>
+
+    <!-- 中心温润微光 -->
+    <circle cx="32" cy="32" r="13.5" fill="url(#stCore)" opacity=".82"/>
+    <circle cx="32" cy="32" r="2.4" fill="#fffaf0"/>
+  </g>
 </svg>

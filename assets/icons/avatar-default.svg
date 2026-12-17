@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="复古未来胶囊头像">
+  <defs>
+    <linearGradient id="avBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8f0ff"/>
+      <stop offset=".38" stop-color="#3a9ff2"/>
+      <stop offset=".78" stop-color="#1747b8"/>
+      <stop offset="1" stop-color="#0c2a7c"/>
+    </linearGradient>
+    <linearGradient id="avSilver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".4" stop-color="#e6effa"/>
+      <stop offset=".74" stop-color="#a9bfdc"/>
+      <stop offset="1" stop-color="#6f89ad"/>
+    </linearGradient>
+    <linearGradient id="avVisor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22355f"/>
+      <stop offset=".55" stop-color="#0a1530"/>
+      <stop offset="1" stop-color="#1a2f5e"/>
+    </linearGradient>
+    <linearGradient id="avEar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f9ff"/>
+      <stop offset=".5" stop-color="#9bb2d2"/>
+      <stop offset="1" stop-color="#5a7296"/>
+    </linearGradient>
+    <radialGradient id="avEye" cx=".5" cy=".42" r=".58">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".42" stop-color="#7fe9ff"/>
+      <stop offset="1" stop-color="#1a7cf0"/>
+    </radialGradient>
+    <radialGradient id="avAntenna" cx=".4" cy=".32" r=".7">
+      <stop offset="0" stop-color="#fff6c9"/>
+      <stop offset=".45" stop-color="#ffc22e"/>
+      <stop offset="1" stop-color="#f25022"/>
+    </radialGradient>
+    <linearGradient id="avGloss" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 圆角玻璃徽章底 -->
+  <rect x="3.5" y="3.5" width="57" height="57" rx="15" fill="url(#avBg)" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.6"/>
+  <!-- 背景气泡 -->
+  <circle cx="49" cy="14" r="5.2" fill="none" stroke="#ffffff" stroke-width="1.3" opacity=".45"/>
+  <circle cx="12.5" cy="46" r="3.4" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".4"/>
+  <circle cx="50" cy="49" r="2.2" fill="#ffffff" opacity=".28"/>
+  <circle cx="15.5" cy="15" r="1.8" fill="#ffffff" opacity=".4"/>
+  <!-- 顶部玻璃高光 -->
+  <path d="M8 22 Q10 9 25 6.5 Q40 4.5 52 11 Q35 10.5 24 15.5 Q13 20 10 30 Q8.5 27 8 22 Z" fill="url(#avGloss)"/>
+
+  <!-- 天线 -->
+  <path d="M32 14.5 V10.5" stroke="#b7c8e2" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="32" cy="8.4" r="3.6" fill="url(#avAntenna)" stroke="#ffffff" stroke-width="1" stroke-opacity=".7"/>
+  <circle cx="30.9" cy="7.2" r="1.1" fill="#ffffff" opacity=".9"/>
+
+  <!-- 耳侧舱 -->
+  <rect x="10.5" y="26" width="6.5" height="14" rx="3.2" fill="url(#avEar)" stroke="#5d769c" stroke-width="1"/>
+  <rect x="47" y="26" width="6.5" height="14" rx="3.2" fill="url(#avEar)" stroke="#5d769c" stroke-width="1"/>
+
+  <!-- 流线胶囊机身 -->
+  <rect x="15.5" y="14" width="33" height="38" rx="16.5" fill="url(#avSilver)" stroke="#5f789c" stroke-width="1.4"/>
+  <path d="M21.5 22 Q25 16.5 34 16 Q26.5 18.5 24 25 Q21.5 26 21.5 22 Z" fill="#ffffff" opacity=".82"/>
+
+  <!-- 面罩与发光电子眼 -->
+  <rect x="20" y="23.5" width="24" height="13.5" rx="6.75" fill="url(#avVisor)" stroke="#3a5586" stroke-width="1.2"/>
+  <rect x="22.5" y="25.2" width="19" height="3.2" rx="1.6" fill="#ffffff" opacity=".14"/>
+  <circle cx="27.8" cy="30.4" r="3.3" fill="url(#avEye)"/>
+  <circle cx="36.2" cy="30.4" r="3.3" fill="url(#avEye)"/>
+  <circle cx="26.7" cy="29.2" r="1.05" fill="#ffffff"/>
+  <circle cx="35.1" cy="29.2" r="1.05" fill="#ffffff"/>
+
+  <!-- 微笑与状态灯 -->
+  <path d="M28.2 41.2 Q32 44 35.8 41.2" fill="none" stroke="#4f7fb8" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="42" cy="40.6" r="1.5" fill="#7fba00"/>
+  <circle cx="22" cy="40.6" r="1.5" fill="#00a4ef"/>
+  <path d="M20 47.5 Q26 51 32 51 Q38 51 44 47.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".42"/>
+</svg>

@@ -1,8 +1,9 @@
 // ============================================================
 // BackToTheFuture OS 2026 — scripts/apps/registry.js
-// 全部 8 个 v1 应用的元数据注册与统一挂载表
+// 全部 9 个应用的元数据注册与统一挂载表（blog 排在桌面与开始菜单第 1 位）
 // ============================================================
 
+import { app as blog } from './blog.js';
 import { app as timecheck } from './timecheck.js';
 import { app as butler } from './butler.js';
 import { app as lunarTravel } from './lunar-travel.js';
@@ -13,6 +14,7 @@ import { app as display } from './display.js';
 import { app as about } from './about.js';
 
 export const registry = [
+  blog,
   timecheck,
   butler,
   lunarTravel,

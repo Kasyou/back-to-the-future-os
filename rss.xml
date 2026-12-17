@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>我的日志 · BackToTheFuture OS 2026</title>
+    <link>https://kasyou.github.io/backtothefuture/</link>
+    <description>一台 2003 年未来概念机里的个人博客：技术折腾与思考随笔，记录回到过去想象中的未来。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 17 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <atom:link href="https://kasyou.github.io/backtothefuture/rss.xml" rel="self" type="application/rss+xml"/>
+    <generator>BackToTheFuture sync_posts.py</generator>
+    <item>
+      <title>在不装任何依赖的情况下，造一台 2003 年的未来电脑</title>
+      <link>https://kasyou.github.io/backtothefuture/#/post/2003-future-os</link>
+      <guid isPermaLink="false">https://kasyou.github.io/backtothefuture/#/post/2003-future-os</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0800</pubDate>
+      <category>技术折腾</category>
+      <description>没有框架、没有构建、没有 npm，只有 HTML、CSS 和原生 ES Modules——记录我如何把这台「2003 年展出的 2026 概念机」从一张草图搭成能开机、能换肤、还能和机器人管家对话的网站。</description>
+    </item>
+    <item>
+      <title>写给 2026 年的时空来信</title>
+      <link>https://kasyou.github.io/backtothefuture/#/post/letter-to-2026</link>
+      <guid isPermaLink="false">https://kasyou.github.io/backtothefuture/#/post/letter-to-2026</guid>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0800</pubDate>
+      <category>思考随笔</category>
+      <description>2003 年的人以为 2026 年会有飞行汽车、月球酒店和机器人管家。二十多年后，我们真的站到了他们幻想的年份——有些梦实现了，有些梦换了种方式抵达。这是一封从过去寄给现在的信。</description>
+    </item>
+  </channel>
+</rss>

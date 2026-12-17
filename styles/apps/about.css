@@ -124,6 +124,88 @@
   background: color-mix(in srgb, var(--os-surface) 38%, transparent);
 }
 
+/* ---------- 当前机主 · About Me ---------- */
+
+.ab-owner-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ab-owner-avatar {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  background: #16439c;
+  border: 2px solid #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(10, 40, 90, 0.32), 0 0 0 1px rgba(30, 90, 160, 0.25);
+}
+
+.ab-owner-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ab-owner-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--os-text);
+}
+
+.ab-owner-sign {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--os-text-muted);
+}
+
+.ab-owner-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.ab-owner-link {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--os-accent);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--os-accent) 10%, var(--os-surface));
+  border: 1px solid color-mix(in srgb, var(--os-accent) 38%, var(--os-border));
+  border-radius: 999px;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+
+.ab-owner-link:hover {
+  color: var(--os-accent-contrast);
+  background: var(--os-accent);
+}
+
+.ab-owner-blog {
+  min-height: 22px;
+  padding: 2px 9px;
+  font-size: 11px;
+  border-radius: 999px;
+}
+
+.ab-owner-bio {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--os-text);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 @container (max-width: 360px) {
   .ab-spec {
     grid-template-columns: 1fr;

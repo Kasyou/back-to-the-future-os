@@ -5,6 +5,7 @@
 // ============================================================
 
 const APP_ALIASES = {
+  blog: ['我的日志', '博客', '日志', '文章', 'blog'],
   timecheck: ['timecheck', 'time check', '未来对照', '时空校准', '校准器', '时间校准', '现实对照', '现实校验', '预言', '校准'],
   butler: ['机器人管家', '管家', 'butler', '机器人'],
   'lunar-travel': ['月球国际旅行社', '月球旅行社', '月球旅行', '月球游', '月球', '旅行社', 'lunar', '登月'],
@@ -16,6 +17,7 @@ const APP_ALIASES = {
 };
 
 const FALLBACK_APP_TITLES = {
+  blog: '我的日志',
   timecheck: '未来对照 TimeCheck 2026',
   butler: '机器人管家',
   'lunar-travel': '月球国际旅行社',
@@ -41,6 +43,7 @@ const THEME_LINES = {
 const HELP_TEXT = [
   '我是您的 2003 款家用机器人管家，本地规则引擎离线待命，可以帮您：',
   '· 打开 / 关闭未来程序：「打开未来对照」「关闭未来网」「看看飞天汽车」',
+  '· 博客与机主：「打开博客」「看日志」「最新文章」「关于博主」',
   '· 切换桌面主题：「切换到 Aero」「换成铬金属」「回到经典 XP」',
   '· 控制声音：「静音」「打开声音」',
   '· 关闭时间机器：「关机」',
@@ -220,6 +223,22 @@ export function createLocalButler({ apps = [], themes = [] } = {}) {
       };
     }
 
+    // ---------- 4.5 博客与机主（先于通用应用匹配，便于携带 params） ----------
+    if (/(最新文章|最新一篇|最新日志|最新的文章|最近写的|最近的文章|最新博文|latest (post|article)|newest (post|article))/.test(text)) {
+      if (hasApp('blog')) {
+        return {
+          text: '好的，这就为您翻到机主最新的一篇日志。',
+          actions: [{ type: 'open-app', app: 'blog', params: { latest: true } }],
+        };
+      }
+    }
+    if (/(关于博主|关于机主|关于作者|机主是谁|博主是谁|作者是谁|who is the (author|blogger|owner)|about the (author|blogger|owner))/.test(text)) {
+      return {
+        text: '这就为您打开「关于本机」——里面新增了「当前机主 · About Me」区块，可以认识一下机主。',
+        actions: [{ type: 'open-app', app: 'about' }],
+      };
+    }
+
     // ---------- 5. 主题切换 ----------
     const hasThemeWord = /(主题|皮肤|风格|壁纸|换肤|theme|skin|桌面)/.test(text);
     const hasSwitchVerb = /(切换|换|切成|改成|变成|回到|切到|改用|用一下|set|switch|change)/.test(text);
@@ -248,7 +267,7 @@ export function createLocalButler({ apps = [], themes = [] } = {}) {
     // ---------- 6. 打开 / 关闭应用 ----------
     const appId = findApp(text);
     const asksClose = /(关闭|关掉|退出|收起|关一下|close|quit|exit)/.test(text);
-    const asksOpen = /(打开|开启|启动|进入|运行|看看|看一下|访问|open|launch|start|run|show)/.test(text);
+    const asksOpen = /(打开|开启|启动|进入|运行|看看|看一下|看|读|浏览|逛逛|访问|open|launch|start|run|show)/.test(text);
 
     if (asksClose && appId) {
       if (Array.isArray(context.openApps) && !context.openApps.includes(appId)) {

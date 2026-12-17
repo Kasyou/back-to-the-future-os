@@ -221,7 +221,7 @@
    同时保留内侧 6px 的抓取范围，避免贴边拖动时落到应用文字上 */
 .win-resize {
   position: absolute;
-  z-index: 5;
+  z-index: 20;
   pointer-events: auto;
   touch-action: none;
 }

@@ -2,8 +2,12 @@
 // BackToTheFuture OS 2026 — scripts/apps/futurenet.js
 // 未来网：IE6 时代复古浏览器外壳 + 2000 年代中文门户页
 // （未来新闻、访客计数器、建站中徽章、友情链接、CSS 滚动公告）
-// 依赖：无（通过 ctx 调用系统能力）
+// 联动：头条下方的「机主最新日志」直链卡片（读取 posts/index.json）；
+//       友情链接接入 data/profile.js 的真实友链列表
+// 依赖：data/profile.js（通过 ctx 调用系统能力）
 // ============================================================
+
+import profile from '../../data/profile.js';
 
 export const NEWS = [
   {
@@ -65,6 +69,7 @@ export const NEWS = [
 ];
 
 export const INTERNAL_LINKS = [
+  { app: 'blog', name: '我的日志', desc: '双栖个人博客：技术折腾与思考随笔，支持直达链接与专注阅读', icon: 'assets/icons/blog.svg' },
   { app: 'timecheck', name: '未来对照 TimeCheck 2026', desc: '12 项 2003 年预言 vs 2026 年现实，时空校准器在线校验', icon: 'assets/icons/timecheck.svg' },
   { app: 'lunar-travel', name: '月球国际旅行社', desc: '月海七日游、环形山蜜月、地球观测站，2026 航季开放预订', icon: 'assets/icons/lunar-travel.svg' },
   { app: 'skycar', name: '飞天汽车 4S 店', desc: '星云 S1 现车到店，配置您的专属飞天汽车，预约空中试飞', icon: 'assets/icons/skycar.svg' },
@@ -78,6 +83,9 @@ export const NEIGHBOR_SITES = [
   { name: '小霸王学习机爱好者联盟', url: 'http://www.subor-fans.cn/' },
   { name: '2046 未来论坛', url: 'http://bbs.future2046.net/' },
 ];
+
+// 真实友链：来自 data/profile.js，点击直接在新标签页打开真实网站
+export const REAL_FRIENDS = (Array.isArray(profile.friends) ? profile.friends : []).filter((item) => item && /^https?:\/\//i.test(String(item.url || '')));
 
 const ADDRESS = {
   home: 'http://www.future2026.net.cn/index.htm',
@@ -129,6 +137,8 @@ export const app = {
     ctx.setState({ visits, tab });
 
     let statusTimer = 0;
+    let latestPost = null;
+    let disposed = false;
 
     const root = document.createElement('div');
     root.className = 'app-root fn-app';
@@ -262,6 +272,24 @@ export const app = {
       `;
     }
 
+    function latestBlogCardHtml() {
+      if (!latestPost) return '';
+      return `
+        <article class="fn-blog-card" aria-label="机主最新日志">
+          <div class="fn-blog-card-top">
+            <span class="fn-blog-flag">机主最新日志</span>
+            <span class="fn-blog-date">${escapeHtml(latestPost.date || '')} · ${escapeHtml(latestPost.category || '')}</span>
+          </div>
+          <h4 class="fn-blog-card-title">${escapeHtml(latestPost.title || '')}</h4>
+          <p class="fn-blog-card-summary">${escapeHtml(latestPost.summary || '')}</p>
+          <div class="fn-blog-card-foot">
+            <span class="fn-blog-card-meta">${escapeHtml(String(latestPost.readingTime || 1))} 分钟读完 · ${escapeHtml(String(latestPost.wordCount || 0))} 字</span>
+            <button type="button" class="fn-blog-open" data-open-blog-slug="${escapeHtml(latestPost.slug || '')}">阅读全文 &gt;&gt;</button>
+          </div>
+        </article>
+      `;
+    }
+
     function homeMainHtml() {
       const [top, ...rest] = NEWS;
       const hot = rest.slice(0, 3);
@@ -277,6 +305,7 @@ export const app = {
             <p class="fn-topnews-lead">${escapeHtml(top.lead)}</p>
             <button type="button" class="fn-more-link" data-tab="news">阅读全文并查看全部未来新闻 &gt;&gt;</button>
           </article>
+          <div id="fn-blog-card-slot">${latestBlogCardHtml()}</div>
           <div class="fn-box fn-hot">
             <div class="fn-box-title">热点·未来</div>
             <ul class="fn-hot-list">
@@ -333,6 +362,21 @@ export const app = {
                   </span>
                 </button>
               `).join('')}
+            </div>
+          </div>
+          <div class="fn-box fn-real-friends">
+            <div class="fn-box-title">机主的真实友链 <span class="fn-box-title-note">来自 data/profile.js · 点击直达</span></div>
+            <div class="fn-friends-list">
+              ${REAL_FRIENDS.length ? REAL_FRIENDS.map((friend) => `
+                <a class="fn-friend" href="${escapeHtml(friend.url)}" target="_blank" rel="noopener noreferrer">
+                  <span class="fn-friend-arrow" aria-hidden="true">↗</span>
+                  <span class="fn-friend-main">
+                    <b>${escapeHtml(friend.name || '')}</b>
+                    <span>${escapeHtml(friend.desc || '')}</span>
+                  </span>
+                  <span class="fn-friend-url">${escapeHtml(String(friend.url || '').replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span>
+                </a>
+              `).join('') : '<p class="fn-friends-empty">data/profile.js 里还没有配置真实友链。</p>'}
             </div>
           </div>
           <div class="fn-box">
@@ -422,6 +466,13 @@ export const app = {
         return;
       }
 
+      const blogOpen = event.target.closest('[data-open-blog-slug]');
+      if (blogOpen) {
+        ctx.playSound('click');
+        ctx.openApp('blog', { slug: blogOpen.dataset.openBlogSlug });
+        return;
+      }
+
       const appLink = event.target.closest('[data-link-app]');
       if (appLink) {
         ctx.playSound('click');
@@ -466,7 +517,21 @@ export const app = {
     fakeLoad('正在打开主页…');
 
     container.appendChild(root);
-    container.__fnCleanup = () => window.clearTimeout(statusTimer);
+    // 异步读取文章索引：拿到最新一篇日志后填充头条下方的直链卡片（不阻塞首屏）
+    fetch('posts/index.json', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (disposed || !data || !Array.isArray(data.posts) || !data.posts.length) return;
+        latestPost = data.posts[0];
+        const slot = pageEl.querySelector('#fn-blog-card-slot');
+        if (slot) slot.innerHTML = latestBlogCardHtml();
+      })
+      .catch(() => { /* 离线或索引缺失时静默隐藏卡片 */ });
+
+    container.__fnCleanup = () => {
+      disposed = true;
+      window.clearTimeout(statusTimer);
+    };
   },
 
   unmount(container) {

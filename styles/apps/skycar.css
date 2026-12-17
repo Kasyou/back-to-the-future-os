@@ -610,6 +610,28 @@
 
 /* ---------- 容器自适应 ---------- */
 
+/* 移动端（≤768px）：先收紧车型 Tab 的间距、内边距与字号；
+   更窄的 390px 等屏幕再由下方 @container (max-width: 420px / 350px) 精细收尾，
+   保证「生态方舟 EcoVan」始终完整显示不截断 */
+@media (max-width: 768px) {
+  .sc-model-tabs {
+    gap: 4px;
+  }
+
+  .sc-model-tab {
+    padding: 6px 6px;
+  }
+
+  .sc-model-tab-name {
+    font-size: 11.5px;
+    letter-spacing: -0.01em;
+  }
+
+  .sc-model-tab-price {
+    font-size: 9.5px;
+  }
+}
+
 @container (max-width: 660px) {
   .sc-layout {
     grid-template-columns: 1fr;

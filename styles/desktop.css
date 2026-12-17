@@ -5,7 +5,7 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   开机画面
+   开机画面（经典纯黑底千禧年风格）
    ------------------------------------------------------------ */
 .boot-screen {
   position: fixed;
@@ -16,21 +16,13 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  color: #eaf6ff;
-  background:
-    radial-gradient(ellipse at 50% 40%, #0d214e 0%, #060d22 46%, #01030a 100%);
+  color: #ffffff;
+  background: #000000;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.38s ease, visibility 0.38s ease;
-}
-
-.boot-screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(180deg, rgba(140, 200, 255, 0.035) 0 1px, transparent 1px 3px);
-  pointer-events: none;
+  animation: boot-crt-on 0.25s ease-out both;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
 .boot-screen.is-leaving {
@@ -45,104 +37,160 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 640px;
+  max-width: 100%;
+  margin-top: -18px;
+}
+
+.boot-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .boot-logo {
-  width: clamp(112px, 17vw, 148px);
-  margin-bottom: 14px;
-  animation: boot-logo-breathe 2.6s ease-in-out infinite;
+  width: clamp(78px, 10vw, 96px);
+  margin-bottom: 8px;
+  align-self: flex-end;
+  margin-right: 10px;
+  filter: drop-shadow(0 0 18px rgba(150, 215, 255, 0.22));
 }
 
 .boot-logo-svg {
+  display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 0 22px rgba(80, 170, 255, 0.55));
+}
+
+.boot-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.boot-eyebrow {
+  font-family: Verdana, Tahoma, "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #d6dae2;
+  margin-bottom: 2px;
+}
+
+.boot-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  line-height: 1;
 }
 
 .boot-title {
-  font-size: clamp(34px, 6.4vw, 58px);
+  font-family: Tahoma, Verdana, "Microsoft YaHei", sans-serif;
+  font-size: clamp(30px, 5.4vw, 48px);
   font-weight: 700;
-  letter-spacing: 0.16em;
-  padding-left: 0.16em;
-  line-height: 1.15;
-  background: linear-gradient(180deg, #ffffff 8%, #a8e2ff 52%, #3f8cff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 3px 10px rgba(40, 110, 255, 0.45));
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
 }
 
-.boot-caption {
-  margin-top: 8px;
-  font-size: 12px;
-  letter-spacing: 0.28em;
-  color: #82b6e6;
-  padding-left: 0.28em;
+.boot-sup {
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: clamp(16px, 2.4vw, 22px);
+  font-weight: 700;
+  line-height: 1;
+  color: #ff5c1a;
+  margin-top: 2px;
 }
 
-.boot-subtitle {
-  margin-top: 16px;
+.boot-edition {
+  margin-top: 7px;
   font-size: 13px;
-  color: #d7ecff;
-  letter-spacing: 0.05em;
-  text-shadow: 0 0 12px rgba(90, 170, 255, 0.55);
+  letter-spacing: 0.12em;
+  color: #aeb5c2;
+  align-self: flex-end;
 }
 
 .boot-progress {
-  display: flex;
-  gap: 4px;
-  width: min(360px, 76vw);
-  height: 22px;
-  margin-top: 26px;
-  padding: 4px 5px;
-  border: 1px solid #2f5c9e;
+  position: relative;
+  width: 172px;
+  height: 16px;
+  margin-top: 44px;
+  padding: 2px;
+  border: 1px solid #aeb4be;
   border-radius: 4px;
-  background: rgba(8, 22, 48, 0.85);
-  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.85), 0 0 20px rgba(40, 120, 255, 0.28);
+  background: #000000;
+  overflow: hidden;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 0 0 1px #1e2128;
 }
 
-.boot-seg {
-  flex: 1 1 0;
-  min-width: 0;
-  border-radius: 2px;
-  background: rgba(64, 114, 196, 0.22);
-  transition: background 0.1s linear, box-shadow 0.1s linear;
+.boot-marquee {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+  animation: boot-marquee-sweep 1.35s linear infinite;
 }
 
-.boot-seg.is-on {
-  background: linear-gradient(180deg, #c4ecff 0%, #54a9ff 55%, #2064dc 100%);
-  box-shadow: 0 0 8px rgba(90, 180, 255, 0.9);
+.boot-screen.is-accelerating .boot-marquee {
+  animation-duration: 0.42s;
+}
+
+.boot-block {
+  width: 10px;
+  height: 100%;
+  border-radius: 1.5px;
+  background: linear-gradient(180deg, #a8d0ff 0%, #3d7ef5 30%, #1c52d6 70%, #4b86f5 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.boot-block--1 {
+  opacity: 0.45;
+}
+
+.boot-block--2 {
+  opacity: 0.78;
+}
+
+.boot-block--3 {
+  opacity: 1;
 }
 
 .boot-hint {
-  margin-top: 18px;
-  font-size: 12px;
-  color: #86a8cc;
+  margin-top: 16px;
+  font-size: 11px;
+  color: #6d7380;
   letter-spacing: 0.04em;
-  animation: boot-hint-blink 2.2s ease-in-out infinite;
 }
 
 .boot-footer {
   position: absolute;
-  bottom: 18px;
+  bottom: 20px;
   left: 0;
   right: 0;
-  padding: 0 16px;
-  text-align: center;
-  font-size: 11px;
-  color: #456791;
-  letter-spacing: 0.1em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px;
+  font-size: 12px;
+  color: #a3a9b5;
+  letter-spacing: 0.02em;
 }
 
-@keyframes boot-logo-breathe {
-  0%, 100% { transform: translateY(0) scale(1); filter: brightness(1); }
-  50% { transform: translateY(-4px) scale(1.03); filter: brightness(1.1); }
+.boot-stamp {
+  font-weight: 700;
+  color: #e8ecf2;
 }
 
-@keyframes boot-hint-blink {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
+@keyframes boot-crt-on {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes boot-marquee-sweep {
+  0% { transform: translateX(-44px); }
+  100% { transform: translateX(174px); }
 }
 
 /* ------------------------------------------------------------
@@ -1017,8 +1065,20 @@
     height: 24px;
   }
 
+  .boot-brand {
+    transform: scale(0.92);
+    transform-origin: center;
+  }
+
+  .boot-logo {
+    margin-right: 4px;
+  }
+
   .boot-footer {
-    font-size: 10px;
-    letter-spacing: 0.04em;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 16px;
+    font-size: 11px;
+    text-align: center;
   }
 }

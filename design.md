@@ -1,6 +1,6 @@
 # BackToTheFuture OS 2026 — 设计文档
 
-> 状态：v1 已全部实现并通过验收（运行方式见 [README.md](./README.md)，工程契约见 [IMPLEMENTATION.md](./IMPLEMENTATION.md)）
+> 状态：v1 与「双栖版个人博客升级」均已实现并通过验收（运行方式见 [README.md](./README.md)，v1 工程契约见 [IMPLEMENTATION.md](./IMPLEMENTATION.md)，最新变更见文末变更记录）
 > 最后更新：2026-12-17
 
 ## 1. 概念与设定
@@ -170,6 +170,7 @@ BackToTheFuture/
 - v1 已发布：GitHub 仓库 [`Kasyou/backtothefuture`](https://github.com/Kasyou/backtothefuture)（`main` 分支 + GitHub Pages legacy `/`，MIT），线上地址 <https://kasyou.github.io/backtothefuture/>。
 - 本仓库独立于 `RandomProject`，暂未加入 Workbench 索引。
 - 预览图 `preview.png` 已于发布时补齐（README 与仓库展示用）。
+- **双栖版博客（v2 升级）**：博客内容与站点配置分别放在 `posts/` 与 `data/profile.js`，写作与 RSS 由 `tools/sync_posts.py` 生成；早期「首屏自动打开 TimeCheck」等 v1 描述以变更记录中的双栖版升级条目为准。
 
 ## 变更记录
 
@@ -179,3 +180,4 @@ BackToTheFuture/
 - 2026-12-17 完成 v1 全部开发：`index.html`、4 个系统样式 + 8 个应用样式、13 个原创 SVG 图标、OS 模块（state / audio / theme / dialogs / wm / desktop / startmenu）、8 个应用、Agent Bridge 与本地管家、`README.md`、`.gitignore`；实现要点：显示属性底部操作栏固定 + 选项区滚动、Esc 等效取消；最大化标题栏拖拽超过阈值才自动还原（避免单击误还原）；开始菜单层级高于托盘气泡；Windows 下 Python 静态服务器 `.js` MIME 问题在 README 给出修正命令。验收：6 组浏览器自动化共 222 项检查全部通过，`assets/wallpapers/*.jpg` 与 `assets/apps/*.jpg` 未改动。
 - 2026-12-17 发布 v1：补齐 `LICENSE`（MIT）与 `preview.png`，README 增加线上入口、预览图与 License；初始化 git 仓库（`main`）并推送至 GitHub `Kasyou/backtothefuture`，启用 GitHub Pages legacy `/`（HTTPS）；线上验证通过（桌面 1440×900 与手机 390×844 均无控制台报错、无横向溢出，全部请求 200）。
 - 2026-12-17 体验修正：飞天汽车 4S 店窄屏（≤420px / ≤350px 容器）收紧车型 Tab 间距、内边距与字号，「生态方舟 EcoVan」在 390/360/320px 下完整显示；窗口新增 `.window-frame` 外框承载 8 向缩放热区（向外扩 2px：边 8px / 角 14px，不再被圆角裁剪），拖拽/缩放期间整页 `user-select: none` 并锁定缩放方向光标；`requestShutdown()` 同步清除 `sessionStorage`（关机画面直接刷新也会重播开机动画）；关于本机底部「关闭」改为「确定」，避免与标题栏关闭按钮重名。验收：本地回归 30 项全部通过。
+- 2026-12-17 双栖版个人博客升级 + 开机体验与徽标美化：① 进入桌面默认保持干净桌面（不自动开窗，仅托盘欢迎气泡，点击打开「我的日志」）；`/#/post/<slug>` 与 `/#/blog` 直达链接跳过开机动画并直接打开博客定位文章 / 列表，`main.js` 新增 Hash 路由与浏览器前进 / 后退支持；② 开机徽标（纯黑 `#000000` 底锁图排版）与 `assets/icons/start.svg` 重绘为四道圆润半透明弧形彩带（暖红橙 `#f25022` / 翠绿 `#7fba00` / 天蓝 `#00a4ef` / 金黄 `#ffb900`）交织的 3D 玻璃「时光之环」；③ 新增 `data/profile.js`、`posts/`（`2003-future-os.md` 技术折腾 + `letter-to-2026.md` 思考随笔 + `index.json` + `rss.xml`）、`tools/sync_posts.py`、`scripts/lib/markdown.js`、`scripts/apps/blog.js` + `styles/apps/blog.css` + `assets/icons/blog.svg` + `assets/icons/avatar-default.svg`；`blog` 注册为桌面图标与开始菜单左侧第 1 位（默认 840×580 / 最小 460×360），支持名片、分类、本地搜索、RSS、真实友链、时间线 ↔ 阅读器、复制直达链接、A-/默认/A+ 字号、专注阅读纸感覆盖层（Esc / 按钮退出）、标签筛选、上下篇与状态保留；④ 关于本机新增「当前机主 · About Me」区块（底部按钮为「确定」），未来网加入「机主最新日志」直链卡片与真实友链列表，本地管家新增「打开博客 / 看日志 / 最新文章 / 关于博主」意图与 `open-app('blog') / open-app('about')` 动作；⑤ 移动端（≤768px）飞天汽车 4S 店车型 Tab 字号 / 内边距进一步收紧（390px 下 11px 完整显示「生态方舟 EcoVan」），缩放热区 z-index 提升至 20 并保持外扩 2px 与整页 `user-select: none`。验收：两轮浏览器自动化共 79 项检查全部通过，`python tools/sync_posts.py` 可正常重复运行，`posts/index.json` 与 `rss.xml` 结构与 XML 解析校验通过，控制台零报错。

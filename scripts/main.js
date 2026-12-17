@@ -1,7 +1,8 @@
 // ============================================================
 // BackToTheFuture OS 2026 — scripts/main.js
-// 入口：开机 / 刷新判定（sessionStorage: btf_booted）、OS 装配、
-// 首屏焦点（TimeCheck + 黄色气泡）、关机 / 重新通电、window.BTF 暴露
+// 入口：开机 / 刷新判定（sessionStorage: btf_booted）、Hash 路由
+// （#/post/<slug>、#/blog 直链跳过开机并直达博客）、OS 装配、
+// 干净桌面 + 欢迎气泡、关机 / 重新通电、window.BTF 暴露
 // ============================================================
 
 import { state, emit, resetWindowRuntime } from './os/state.js';
@@ -23,9 +24,33 @@ import { createAgentBridge } from './agent/bridge.js';
 import { createLocalButler } from './agent/local-butler.js';
 
 const BOOT_SESSION_KEY = 'btf_booted';
-const BOOT_DURATION = 1500;
-const BOOT_ACCEL_DURATION = 280;
-const SEGMENT_COUNT = 18;
+const BOOT_DURATION = 2200;
+const BOOT_ACCEL_DURATION = 260;
+const DEFAULT_TITLE = 'BackToTheFuture OS 2026 — 回到过去想象中的未来';
+
+// ---------- Hash 路由：文章直达与博客入口 ----------
+
+/**
+ * 解析 location.hash：
+ *   #/post/<slug> → { name: 'post', slug }
+ *   #/blog        → { name: 'blog' }
+ *   其他 / 空     → null（普通访问，保持干净桌面）
+ */
+function parseRoute(hash = window.location.hash) {
+  const raw = String(hash || '').replace(/^#/, '');
+  const postMatch = raw.match(/^\/post\/([^/?#]+)\/?$/);
+  if (postMatch) {
+    let slug = postMatch[1];
+    try {
+      slug = decodeURIComponent(postMatch[1]);
+    } catch { /* 保留原始 slug */ }
+    return { name: 'post', slug };
+  }
+  if (/^\/blog\/?$/.test(raw)) {
+    return { name: 'blog' };
+  }
+  return null;
+}
 
 // ---------- DOM 引用 ----------
 
@@ -41,23 +66,10 @@ if (!bootScreen || !bootProgress || !desktopEl || !shutdownScreen || !repowerBtn
   throw new Error('[main] 页面骨架缺失，无法启动 BackToTheFuture OS');
 }
 
-// ---------- 开机进度条分段 ----------
-
-const bootSegments = [];
-bootProgress.replaceChildren();
-for (let i = 0; i < SEGMENT_COUNT; i += 1) {
-  const seg = document.createElement('span');
-  seg.className = 'boot-seg';
-  bootProgress.appendChild(seg);
-  bootSegments.push(seg);
-}
+// ---------- 开机进度条状态 ----------
 
 function renderBootProgress(progress) {
   const clamped = Math.max(0, Math.min(1, progress));
-  const litCount = Math.round(clamped * SEGMENT_COUNT);
-  bootSegments.forEach((seg, index) => {
-    seg.classList.toggle('is-on', index < litCount);
-  });
   bootProgress.setAttribute('aria-valuenow', String(Math.round(clamped * 100)));
 }
 
@@ -216,7 +228,7 @@ window.BTF = {
 
 function showBootScreen() {
   bootScreen.hidden = false;
-  bootScreen.classList.remove('is-leaving');
+  bootScreen.classList.remove('is-leaving', 'is-accelerating');
   desktopEl.classList.add('is-hidden');
   desktopEl.setAttribute('aria-hidden', 'true');
   shutdownScreen.hidden = true;
@@ -234,33 +246,47 @@ function showDesktop() {
   desktopEl.setAttribute('aria-hidden', 'false');
 }
 
-function enterDesktop() {
+/**
+ * 进入桌面。
+ *  - route 为空：保持干净桌面，不自动打开任何窗口；约 450ms 后弹出轻量欢迎气泡（点击打开「我的日志」）。
+ *  - route 为 { name: 'post', slug }：直接打开 blog 并定位到文章（跳过开机已在外部完成）。
+ *  - route 为 { name: 'blog' }：直接打开 blog 列表。
+ */
+function enterDesktop({ route = null } = {}) {
   showDesktop();
   state.booted = true;
   state.shuttingDown = false;
   emit('bootstate', { booted: true });
   themeManager.refresh();
-
-  // 首屏焦点流程：约 200ms 自动打开 TimeCheck 2026；约 450ms 弹出托盘黄色气泡
   clearFocusTimers();
-  focusTimers.push(window.setTimeout(() => {
-    if (!state.booted || state.shuttingDown) return;
-    wm.openApp('timecheck');
-  }, 200));
+
+  if (route && (route.name === 'post' || route.name === 'blog')) {
+    focusTimers.push(window.setTimeout(() => {
+      if (!state.booted || state.shuttingDown) return;
+      if (route.name === 'post') {
+        wm.openApp('blog', { slug: route.slug });
+      } else {
+        wm.openApp('blog', { view: 'list', fromRoute: true });
+      }
+    }, 60));
+    return;
+  }
+
+  // 普通访问：桌面保持干净，只保留右下角的轻量欢迎气泡
   focusTimers.push(window.setTimeout(() => {
     if (!state.booted || state.shuttingDown) return;
     startMenu.showBubble({
-      title: '检测到外部时间线已同步至 2026 年',
-      text: '当年的 12 项未来预言已就绪，点击查看「TimeCheck 2026」现实对照。',
+      title: '欢迎回到 2026 · 桌面已就绪',
+      text: '这里是机主的未来概念机。点击打开「我的日志」，看看最近在折腾什么。',
       duration: 8000,
       onClick: () => {
-        wm.openApp('timecheck');
+        wm.openApp('blog');
       },
     });
   }, 450));
 }
 
-function runBootFlow() {
+function runBootFlow({ route = null } = {}) {
   clearFocusTimers();
   if (bootController) bootController.cancel();
   showBootScreen();
@@ -280,7 +306,7 @@ function runBootFlow() {
     // 自动走完开机（例如重新通电）且音频已解锁时，补上开机和弦
     if (!viaClick && isAudioUnlocked()) playSound('boot');
     hideBootScreen();
-    enterDesktop();
+    enterDesktop({ route });
   };
 
   const normalTick = (now) => {
@@ -300,6 +326,7 @@ function runBootFlow() {
     accelerate() {
       if (finished) return;
       cancelAnimationFrame(rafId);
+      bootScreen.classList.add('is-accelerating');
       unlockAudio();
       playSound('boot');
       const from = progress;
@@ -370,16 +397,46 @@ repowerBtn.addEventListener('click', () => {
   state.shuttingDown = false;
   emit('shutdownchange', { shuttingDown: false });
   shutdownScreen.hidden = true;
-  runBootFlow();
+  runBootFlow({ route: parseRoute() });
 });
+
+// ---------- Hash 路由（#/post/<slug>、#/blog）与浏览器前进 / 后退 ----------
+
+function handleHashChange() {
+  if (!state.booted || state.shuttingDown) return;
+  const route = parseRoute();
+  if (route && route.name === 'post') {
+    wm.openApp('blog', { slug: route.slug });
+    return;
+  }
+  if (route && route.name === 'blog') {
+    wm.openApp('blog', { view: 'list', fromRoute: true });
+    return;
+  }
+  // 空 hash / 未知 hash：浏览器后退离开文章或博客时的兜底
+  if (wm.isAppOpen('blog')) {
+    wm.openApp('blog', { view: 'list', fromRoute: true });
+  } else {
+    document.title = DEFAULT_TITLE;
+  }
+}
+
+window.addEventListener('hashchange', handleHashChange);
 
 // ---------- 首次进入判定 ----------
 
-if (sessionGet() === '1') {
-  // 同一标签页刷新：跳过开机画面，直接渲染桌面并进入首屏焦点流程
+const initialRoute = parseRoute();
+
+if (initialRoute) {
+  // 文章直达链接（#/post/<slug>）或 #/blog：跳过开机动画，直接进入桌面并打开博客
+  bootScreen.hidden = true;
+  sessionSet();
+  enterDesktop({ route: initialRoute });
+} else if (sessionGet() === '1') {
+  // 同一标签页刷新：跳过开机画面，直接渲染干净桌面（仅保留欢迎气泡）
   bootScreen.hidden = true;
   enterDesktop();
 } else {
-  // 新开窗口 / 新标签页首次访问：播放开机动画
+  // 新开窗口 / 新标签页首次访问：播放开机动画 → 干净桌面 + 欢迎气泡
   runBootFlow();
 }

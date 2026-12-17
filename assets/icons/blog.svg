@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="我的日志 · Blog">
+  <defs>
+    <linearGradient id="blCover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fe6ff"/>
+      <stop offset=".3" stop-color="#3f9bf2"/>
+      <stop offset=".72" stop-color="#1a55c9"/>
+      <stop offset="1" stop-color="#0c2e7e"/>
+    </linearGradient>
+    <linearGradient id="blSpine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#123a94"/>
+      <stop offset=".55" stop-color="#1e5ecb"/>
+      <stop offset="1" stop-color="#0a2566"/>
+    </linearGradient>
+    <linearGradient id="blPages" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2ecd8"/>
+      <stop offset=".25" stop-color="#fffdf5"/>
+      <stop offset=".7" stop-color="#f1ebd8"/>
+      <stop offset="1" stop-color="#cfc6ab"/>
+    </linearGradient>
+    <linearGradient id="blRing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#cfdcee"/>
+      <stop offset="1" stop-color="#7a92b4"/>
+    </linearGradient>
+    <linearGradient id="blRibbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe173"/>
+      <stop offset=".5" stop-color="#ffb02e"/>
+      <stop offset="1" stop-color="#e8551f"/>
+    </linearGradient>
+    <radialGradient id="blGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff8d8" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#ffd45e" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffd45e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blShadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#041233" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#041233" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="32" cy="57.5" rx="22" ry="4.2" fill="url(#blShadow)"/>
+
+  <!-- 书页厚度 -->
+  <path d="M18 10 H46 Q52 10 52 16 V50 Q52 55 47 55 H17 Q15 55 15 52 V14 Q15 10 18 10 Z" fill="url(#blPages)" stroke="#9b9178" stroke-width="1.1"/>
+  <path d="M49 14 V50 M51 17 V48 M47 53 H49" stroke="#bdb396" stroke-width="1" opacity=".8"/>
+
+  <!-- 封面 -->
+  <rect x="11.5" y="7.5" width="35" height="46" rx="6.5" fill="url(#blCover)" stroke="#0b2a6a" stroke-width="1.5"/>
+  <!-- 书脊阴影条 -->
+  <path d="M19 8 H17.5 Q12 8 12 13.5 V47.5 Q12 53 17.5 53 H19 Z" fill="url(#blSpine)"/>
+  <path d="M19.2 8.5 V52.5" stroke="#071d52" stroke-width="1" opacity=".55"/>
+
+  <!-- 金属线圈 -->
+  <g>
+    <rect x="9.2" y="15" width="11.5" height="3.4" rx="1.7" fill="url(#blRing)" stroke="#4d6488" stroke-width=".9"/>
+    <rect x="9.2" y="24" width="11.5" height="3.4" rx="1.7" fill="url(#blRing)" stroke="#4d6488" stroke-width=".9"/>
+    <rect x="9.2" y="33" width="11.5" height="3.4" rx="1.7" fill="url(#blRing)" stroke="#4d6488" stroke-width=".9"/>
+    <rect x="9.2" y="42" width="11.5" height="3.4" rx="1.7" fill="url(#blRing)" stroke="#4d6488" stroke-width=".9"/>
+  </g>
+
+  <!-- 书签丝带 -->
+  <path d="M36.5 8 H42 V27.5 L39.25 24.3 L36.5 27.5 Z" fill="url(#blRibbon)" stroke="#a8440d" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M38 10 V22" stroke="#ffffff" stroke-width="1.1" opacity=".55" stroke-linecap="round"/>
+
+  <!-- 封面 45° 斜切高光 -->
+  <path d="M18.5 9.5 L29.5 9.5 L20.5 50.5 L17.5 50.5 Q13.5 50 13.5 46 L13.5 14.5 Q13.5 10.5 17 9.8 Z" fill="#ffffff" opacity=".2"/>
+  <path d="M44 9 H47 Q51 9.5 51 14" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+
+  <!-- 封面烫印：时光日志徽记 -->
+  <circle cx="33.5" cy="27.5" r="13" fill="url(#blGlow)" opacity=".55"/>
+  <circle cx="33.5" cy="27.5" r="7.2" fill="none" stroke="#ffffff" stroke-width="2.6" opacity=".95"/>
+  <path d="M33.5 22.6 V27.5 L36.8 29.4" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+  <circle cx="33.5" cy="27.5" r="1.5" fill="#ffe173"/>
+  <!-- 三行烫印文字 -->
+  <rect x="25" y="39.5" width="16" height="2.3" rx="1.15" fill="#ffffff" opacity=".9"/>
+  <rect x="25" y="44" width="11" height="2.3" rx="1.15" fill="#ffffff" opacity=".7"/>
+</svg>
