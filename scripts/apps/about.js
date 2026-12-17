@@ -49,7 +49,7 @@ function buildOwnerHtml() {
     <section class="ab-section ab-owner" aria-label="当前机主 About Me">
       <h3 class="ab-section-title">当前机主 · About Me</h3>
       <div class="ab-owner-head">
-        <img class="ab-owner-avatar" src="${avatar}" alt="${nickname} 的头像" draggable="false">
+        <img class="ab-owner-avatar" src="${avatar}" alt="${nickname} 的头像" loading="lazy" decoding="async" draggable="false">
         <div class="ab-owner-id">
           <b class="ab-owner-name">${nickname}</b>
           <span class="ab-owner-sign">${signature}</span>
@@ -110,7 +110,7 @@ export const app = {
             <div class="ab-spec"><dt>时间同步基准</dt><dd>2003 → 2026</dd></div>
             <div class="ab-spec"><dt>现实校验模块</dt><dd>已接入（TimeCheck 2026）</dd></div>
             <div class="ab-spec"><dt>量子网络</dt><dd>已连接 · 延迟 0.3 纳秒</dd></div>
-            <div class="ab-spec"><dt>预装未来程序</dt><dd>13 个（含「我的日志」「千禧随身听 2003」「全息通讯 2003」等）</dd></div>
+            <div class="ab-spec"><dt>预装未来程序</dt><dd>14 个（含「我的日志」「千禧随身听 2003」「全息通讯 2003」「2003 未来展厅」等）</dd></div>
             <div class="ab-spec"><dt>运行环境</dt><dd>现代浏览器 · 原生 HTML / CSS / ES Modules · 零依赖</dd></div>
           </dl>
         </section>

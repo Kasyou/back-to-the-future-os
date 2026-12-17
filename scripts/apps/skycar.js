@@ -100,7 +100,7 @@ export const app = {
   shortTitle: '飞天汽车 4S 店',
   subtitle: '星云 S1 现车到店 · 预约试飞开放',
   icon: 'assets/icons/skycar.svg',
-  desktop: true,
+  desktop: false,
   startMenu: 'left',
   defaultSize: { width: 800, height: 560 },
   minSize: { width: 460, height: 380 },
@@ -127,7 +127,7 @@ export const app = {
         <div class="sc-layout">
           <section class="sc-showroom" aria-label="车型展厅">
             <div class="sc-preview" id="sc-preview">
-              <img id="sc-preview-img" src="" alt="" draggable="false">
+              <img id="sc-preview-img" src="" alt="" loading="lazy" decoding="async" draggable="false">
               <span class="sc-preview-badge" id="sc-preview-badge"></span>
               <span class="sc-preview-color" id="sc-preview-color"></span>
               <span class="sc-preview-gloss" aria-hidden="true"></span>

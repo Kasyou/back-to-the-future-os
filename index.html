@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="description" content="BackToTheFuture OS 2026 —— 一台 2003 年展出、专为 2026 年准备的未来概念机。回到过去我们想象中的未来。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BackToTheFuture OS 2026">
+  <meta property="og:title" content="BackToTheFuture OS 2026 — 回到过去想象中的未来">
+  <meta property="og:description" content="一台 2003 年展出、专为 2026 年准备的未来概念机：双栖个人博客、千禧随身听、全息通讯、经典扫雷、时光留言板与 2003 未来展厅。">
+  <meta property="og:url" content="https://kasyou.github.io/backtothefuture/">
+  <meta property="og:image" content="https://kasyou.github.io/backtothefuture/assets/wallpapers/luna.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BackToTheFuture OS 2026 — 回到过去想象中的未来">
+  <meta name="twitter:description" content="一台 2003 年展出、专为 2026 年准备的未来概念机：回到过去我们想象中的未来。">
+  <meta name="twitter:image" content="https://kasyou.github.io/backtothefuture/assets/wallpapers/luna.jpg">
   <title>BackToTheFuture OS 2026 — 回到过去想象中的未来</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/start.svg">
   <link rel="stylesheet" href="styles/base.css">
@@ -14,6 +24,7 @@
   <link rel="stylesheet" href="styles/screensaver.css">
   <link rel="stylesheet" href="styles/windows.css">
   <link rel="stylesheet" href="styles/apps/blog.css">
+  <link rel="stylesheet" href="styles/apps/showcase-folder.css">
   <link rel="stylesheet" href="styles/apps/player.css">
   <link rel="stylesheet" href="styles/apps/holo-messenger.css">
   <link rel="stylesheet" href="styles/apps/minesweeper.css">
@@ -37,73 +48,7 @@
     <div class="boot-inner">
       <div class="boot-brand">
         <div class="boot-logo" aria-hidden="true">
-          <svg viewBox="0 0 64 64" class="boot-logo-svg">
-            <defs>
-              <radialGradient id="bootRibHalo" cx=".5" cy=".5" r=".5">
-                <stop offset="0" stop-color="#ffffff" stop-opacity=".2"/>
-                <stop offset=".55" stop-color="#9fd4ff" stop-opacity=".08"/>
-                <stop offset="1" stop-color="#9fd4ff" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="bootRibRed" gradientUnits="userSpaceOnUse" x1="0" y1="10.4" x2="0" y2="24.2">
-                <stop offset="0" stop-color="#ffd0bf"/>
-                <stop offset=".2" stop-color="#ff9166"/>
-                <stop offset=".5" stop-color="#f25022"/>
-                <stop offset=".78" stop-color="#c23a14"/>
-                <stop offset="1" stop-color="#8a250a"/>
-              </linearGradient>
-              <linearGradient id="bootRibGold" gradientUnits="userSpaceOnUse" x1="0" y1="10.4" x2="0" y2="24.2">
-                <stop offset="0" stop-color="#fff4b8"/>
-                <stop offset=".2" stop-color="#ffdd5c"/>
-                <stop offset=".5" stop-color="#ffb900"/>
-                <stop offset=".78" stop-color="#d08f00"/>
-                <stop offset="1" stop-color="#9c6500"/>
-              </linearGradient>
-              <linearGradient id="bootRibBlue" gradientUnits="userSpaceOnUse" x1="0" y1="10.4" x2="0" y2="24.2">
-                <stop offset="0" stop-color="#b9f0ff"/>
-                <stop offset=".2" stop-color="#4dc8ff"/>
-                <stop offset=".5" stop-color="#00a4ef"/>
-                <stop offset=".78" stop-color="#0077c4"/>
-                <stop offset="1" stop-color="#00508f"/>
-              </linearGradient>
-              <linearGradient id="bootRibGreen" gradientUnits="userSpaceOnUse" x1="0" y1="10.4" x2="0" y2="24.2">
-                <stop offset="0" stop-color="#e4ffa3"/>
-                <stop offset=".2" stop-color="#b4e83c"/>
-                <stop offset=".5" stop-color="#7fba00"/>
-                <stop offset=".78" stop-color="#5b8a00"/>
-                <stop offset="1" stop-color="#3d6300"/>
-              </linearGradient>
-              <radialGradient id="bootRibCore" cx=".5" cy=".5" r=".5">
-                <stop offset="0" stop-color="#fffdf3" stop-opacity=".98"/>
-                <stop offset=".32" stop-color="#ffe9b8" stop-opacity=".8"/>
-                <stop offset=".68" stop-color="#ffc66e" stop-opacity=".3"/>
-                <stop offset="1" stop-color="#ffa63c" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="32" cy="32" r="32" fill="url(#bootRibHalo)"/>
-            <!-- 四道圆润半透明弧形彩带交织成 3D 玻璃时光之环：暖红橙 → 金黄 → 天蓝 → 翠绿 -->
-            <g transform="rotate(270 32 32)">
-              <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37" fill="none" stroke="url(#bootRibRed)" stroke-width="9.2" stroke-linecap="round" opacity=".95"/>
-              <path d="M24.31 14.73 A18.9 18.9 0 0 1 39.69 14.73" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity=".5"/>
-              <ellipse cx="23.2" cy="19" rx="2.2" ry="1.05" fill="#ffffff" opacity=".72" transform="rotate(-40 23.2 19)"/>
-            </g>
-            <g transform="rotate(180 32 32)">
-              <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37" fill="none" stroke="url(#bootRibGold)" stroke-width="9.2" stroke-linecap="round" opacity=".95"/>
-              <path d="M24.31 14.73 A18.9 18.9 0 0 1 39.69 14.73" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity=".45"/>
-              <ellipse cx="23.2" cy="19" rx="2.2" ry="1.05" fill="#ffffff" opacity=".65" transform="rotate(-40 23.2 19)"/>
-            </g>
-            <g>
-              <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37" fill="none" stroke="url(#bootRibBlue)" stroke-width="9.2" stroke-linecap="round" opacity=".95"/>
-              <path d="M24.31 14.73 A18.9 18.9 0 0 1 39.69 14.73" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity=".55"/>
-              <ellipse cx="23.2" cy="19" rx="2.2" ry="1.05" fill="#ffffff" opacity=".75" transform="rotate(-40 23.2 19)"/>
-            </g>
-            <g transform="rotate(90 32 32)">
-              <path d="M20.63 19.37 A17 17 0 0 1 43.37 19.37" fill="none" stroke="url(#bootRibGreen)" stroke-width="9.2" stroke-linecap="round" opacity=".95"/>
-              <path d="M24.31 14.73 A18.9 18.9 0 0 1 39.69 14.73" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity=".5"/>
-              <ellipse cx="23.2" cy="19" rx="2.2" ry="1.05" fill="#ffffff" opacity=".7" transform="rotate(-40 23.2 19)"/>
-            </g>
-            <circle cx="32" cy="32" r="13.5" fill="url(#bootRibCore)" opacity=".9"/>
-            <circle cx="32" cy="32" r="2.5" fill="#fffaf0"/>
-          </svg>
+          <img src="assets/boot-emblem.jpg" alt="" class="boot-logo-img" draggable="false">
         </div>
         <div class="boot-wordmark">
           <div class="boot-eyebrow">Designed in 2003</div>

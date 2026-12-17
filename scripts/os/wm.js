@@ -134,13 +134,33 @@ export function createWindowManager(deps) {
     return bestId;
   }
 
+  function clearMinimizeTimer(rec) {
+    if (rec && rec.minimizeTimer) {
+      window.clearTimeout(rec.minimizeTimer);
+      rec.minimizeTimer = 0;
+    }
+  }
+
+  /**
+   * 最小化 → 还原（约 160ms transform + opacity 过渡）：
+   * 取消待执行的隐藏定时器，先让窗口重新显示并处于「最小化视觉态」，
+   * 再移除 .is-minimizing 触发回到原尺寸与不透明的平滑过渡。
+   */
+  function restoreMinimizedWindow(rec) {
+    clearMinimizeTimer(rec);
+    rec.isMinimized = false;
+    rec.frame.classList.remove('is-minimized');
+    rec.el.classList.remove('is-minimized');
+    rec.frame.classList.add('is-minimizing');
+    void rec.frame.offsetWidth;
+    rec.frame.classList.remove('is-minimizing');
+  }
+
   function focusApp(appId) {
     const rec = state.windows.get(appId);
     if (!rec) return false;
     if (rec.isMinimized) {
-      rec.isMinimized = false;
-      rec.el.classList.remove('is-minimized');
-      rec.frame?.classList.remove('is-minimized');
+      restoreMinimizedWindow(rec);
     }
     state.zIndexCounter += 1;
     rec.zIndex = state.zIndexCounter;
@@ -398,14 +418,9 @@ export function createWindowManager(deps) {
       return false;
     }
 
-    // 单例：已存在窗口 → 还原 + 聚焦（有 params 时通知应用）
+    // 单例：已存在窗口 → 还原（由 focusApp 统一处理 160ms 还原过渡）+ 聚焦（有 params 时通知应用）
     const existing = state.windows.get(appId);
     if (existing) {
-      if (existing.isMinimized) {
-        existing.isMinimized = false;
-        existing.el.classList.remove('is-minimized');
-        existing.frame?.classList.remove('is-minimized');
-      }
       focusApp(appId);
       if (params !== undefined && typeof app.onParams === 'function') {
         try {
@@ -458,6 +473,7 @@ export function createWindowManager(deps) {
       isMaximized: false,
       bounds: { left, top, width, height },
       restoreBounds: null,
+      minimizeTimer: 0,
       ctx: null,
     };
     rec.ctx = createAppContext(appId, params);
@@ -512,6 +528,7 @@ export function createWindowManager(deps) {
   function closeApp(appId, { silent = false } = {}) {
     const rec = state.windows.get(appId);
     if (!rec) return false;
+    clearMinimizeTimer(rec);
     const app = appMap.get(appId);
     try {
       app?.unmount?.(rec.bodyEl);
@@ -541,9 +558,23 @@ export function createWindowManager(deps) {
     const rec = state.windows.get(appId);
     if (!rec || rec.isMinimized) return false;
     rec.isMinimized = true;
-    rec.el.classList.add('is-minimized');
-    rec.frame.classList.add('is-minimized');
     playSound('minimize');
+
+    // 约 160ms 的缩小 + 淡出过渡：先加 .is-minimizing 播放过渡，
+    // 结束后再加 .is-minimized 隐藏（DOM 与应用状态完整保留）。
+    clearMinimizeTimer(rec);
+    rec.frame.classList.remove('is-minimized');
+    rec.el.classList.remove('is-minimized');
+    rec.frame.classList.remove('is-minimizing');
+    void rec.frame.offsetWidth;
+    rec.frame.classList.add('is-minimizing');
+    rec.minimizeTimer = window.setTimeout(() => {
+      rec.minimizeTimer = 0;
+      if (!rec.isMinimized) return;
+      rec.frame.classList.add('is-minimized');
+      rec.el.classList.add('is-minimized');
+      rec.frame.classList.remove('is-minimizing');
+    }, 170);
 
     if (state.activeAppId === appId) {
       const nextId = topMostOpenId(appId);

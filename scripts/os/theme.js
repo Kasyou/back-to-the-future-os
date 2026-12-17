@@ -64,10 +64,14 @@ export function createThemeManager({ canvas } = {}) {
   let lastTime = 0;
   let rafId = 0;
 
-  // 预加载三张壁纸，切换时即时呈现
-  for (const theme of THEMES) {
-    const img = new Image();
-    img.src = theme.wallpaper;
+  /**
+   * 壁纸按需加载：只把当前激活主题的壁纸 URL 写入 --os-wallpaper，
+   * 首屏不会预加载其余两套主题壁纸；切换主题时再动态应用对应 URL。
+   */
+  function applyWallpaper(themeId) {
+    const meta = getThemeMeta(themeId);
+    const url = new URL(meta.wallpaper, document.baseURI).href;
+    document.documentElement.style.setProperty('--os-wallpaper', `url("${url}")`);
   }
 
   // ---------- 粒子 ----------
@@ -316,6 +320,7 @@ export function createThemeManager({ canvas } = {}) {
     const changed = state.theme !== themeId;
     document.documentElement.dataset.theme = themeId;
     state.theme = themeId;
+    applyWallpaper(themeId);
     if (changed || activeFx !== themeId) {
       seedParticles(themeId);
     }
@@ -341,8 +346,9 @@ export function createThemeManager({ canvas } = {}) {
     window.removeEventListener('resize', resize);
   }
 
-  // 初始化
+  // 初始化：仅加载当前激活主题的壁纸
   document.documentElement.dataset.theme = state.theme;
+  applyWallpaper(state.theme);
   window.addEventListener('resize', resize);
   resize();
   seedParticles(state.theme);

@@ -129,7 +129,7 @@ export const app = {
   shortTitle: '未来网',
   subtitle: '信息高速公路入口 · 2003 年的未来新闻',
   icon: 'assets/icons/futurenet.svg',
-  desktop: true,
+  desktop: false,
   startMenu: 'left',
   defaultSize: { width: 780, height: 540 },
   minSize: { width: 440, height: 340 },

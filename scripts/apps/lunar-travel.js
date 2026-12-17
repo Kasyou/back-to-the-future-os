@@ -105,7 +105,7 @@ export const app = {
   shortTitle: '月球国际旅行社',
   subtitle: '2026 航季开放预订',
   icon: 'assets/icons/lunar-travel.svg',
-  desktop: true,
+  desktop: false,
   startMenu: 'left',
   defaultSize: { width: 760, height: 540 },
   minSize: { width: 440, height: 360 },
@@ -129,7 +129,7 @@ export const app = {
     const cardsHtml = PACKAGES.map((pkg) => `
       <article class="lt-card" data-id="${pkg.id}">
         <div class="lt-card-media" style="background-color:${pkg.fallback}">
-          <img src="${pkg.image}" alt="${escapeHtml(pkg.name)}概念图" draggable="false">
+          <img src="${pkg.image}" alt="${escapeHtml(pkg.name)}概念图" loading="lazy" decoding="async" draggable="false">
           <span class="lt-card-badge">${escapeHtml(pkg.badge)}</span>
         </div>
         <div class="lt-card-body">
@@ -252,7 +252,7 @@ export const app = {
       modalEl.innerHTML = `
         <div class="lt-dialog" role="dialog" aria-modal="true" aria-label="预订 ${escapeHtml(pkg.name)}">
           <div class="lt-dialog-head">
-            <img class="lt-dialog-thumb" src="${pkg.image}" alt="" draggable="false">
+            <img class="lt-dialog-thumb" src="${pkg.image}" alt="" loading="lazy" decoding="async" draggable="false">
             <div class="lt-dialog-title-wrap">
               <span class="lt-dialog-kicker">在线预订 · 2003 月球调度中心</span>
               <h3 class="lt-dialog-title">${escapeHtml(pkg.name)}</h3>

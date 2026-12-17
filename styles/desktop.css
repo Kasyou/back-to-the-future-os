@@ -47,18 +47,25 @@
   align-items: center;
 }
 
+/* 开机徽标：3D 四色玻璃环位图（1024×1024 纯黑底），
+   用 lighten 混合 + 径向蒙版让黑底自然消融在 #000000 开机画面里，只留玻璃环徽标 */
 .boot-logo {
-  width: clamp(78px, 10vw, 96px);
-  margin-bottom: 8px;
+  width: clamp(176px, 23vw, 232px);
+  margin-bottom: -46px;
+  margin-right: -30px;
   align-self: flex-end;
-  margin-right: 10px;
-  filter: drop-shadow(0 0 18px rgba(150, 215, 255, 0.22));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.boot-logo-svg {
+.boot-logo-img {
   display: block;
   width: 100%;
   height: auto;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 82%);
+  mask-image: radial-gradient(circle, #000 58%, transparent 82%);
 }
 
 .boot-wordmark {
@@ -434,6 +441,17 @@
 
 .desktop-icon.is-bouncing img {
   animation: icon-bounce 0.4s ease;
+}
+
+/* 右键「刷新」：120ms 经典轻微闪屏重绘 */
+.desktop-icons.is-refreshing {
+  animation: desktop-refresh-flash 0.12s ease-out;
+}
+
+@keyframes desktop-refresh-flash {
+  0% { opacity: 0.25; filter: brightness(1.55); }
+  45% { opacity: 0.82; filter: brightness(1.16); }
+  100% { opacity: 1; filter: none; }
 }
 
 @keyframes icon-bounce {
@@ -1084,7 +1102,9 @@
   }
 
   .boot-logo {
-    margin-right: 4px;
+    width: clamp(156px, 42vw, 190px);
+    margin-right: -18px;
+    margin-bottom: -38px;
   }
 
   .boot-footer {

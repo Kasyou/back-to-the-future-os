@@ -48,10 +48,45 @@ export function createDesktop({
   const iconsEl = document.getElementById('desktop-icons');
   if (!desktopEl || !iconsEl) throw new Error('[desktop] 找不到桌面容器');
 
-  // 桌面项 = 注册表中标记 desktop 的应用 + 个人作品站快捷方式（.lnk）
-  const desktopItems = registry
-    .filter((app) => app.desktop)
-    .map((app) => ({
+  // 桌面 8 项固定顺序：常用 7 个应用 + 个人作品站 .lnk（portfolio）+ 回收站
+  // 其余 5 个经典程序（butler / lunar-travel / skycar / futurenet / minesweeper）
+  // 收纳进「2003 未来展厅」文件夹（showcase-folder），桌面不再直接铺满。
+  const DESKTOP_ORDER = [
+    'blog',
+    'timecheck',
+    'showcase-folder',
+    'player',
+    'holo-messenger',
+    'guestbook',
+    'portfolio',
+    'recycle',
+  ];
+
+  const desktopAppMap = new Map(
+    registry.filter((app) => app.desktop).map((app) => [app.id, app]),
+  );
+  const desktopItems = [];
+  const portfolioUrl = safeHttpUrl(profile.portfolioUrl);
+  const portfolioTitle = String(profile.portfolioTitle || '我的作品站').trim() || '我的作品站';
+
+  for (const id of DESKTOP_ORDER) {
+    if (id === 'portfolio') {
+      if (portfolioUrl) {
+        desktopItems.push({
+          id: 'portfolio',
+          appId: null,
+          title: portfolioTitle,
+          shortTitle: portfolioTitle,
+          icon: 'assets/icons/portfolio.svg',
+          externalUrl: portfolioUrl,
+          shortcut: true,
+        });
+      }
+      continue;
+    }
+    const app = desktopAppMap.get(id);
+    if (!app) continue;
+    desktopItems.push({
       id: app.id,
       appId: app.id,
       title: app.title,
@@ -59,19 +94,19 @@ export function createDesktop({
       icon: app.icon,
       externalUrl: '',
       shortcut: false,
-    }));
-
-  const portfolioUrl = safeHttpUrl(profile.portfolioUrl);
-  if (portfolioUrl) {
-    const portfolioTitle = String(profile.portfolioTitle || '我的作品站').trim() || '我的作品站';
+    });
+    desktopAppMap.delete(id);
+  }
+  // 兜底：未来新增的 desktop: true 应用自动追加在末尾
+  for (const app of desktopAppMap.values()) {
     desktopItems.push({
-      id: 'portfolio',
-      appId: null,
-      title: portfolioTitle,
-      shortTitle: portfolioTitle,
-      icon: 'assets/icons/portfolio.svg',
-      externalUrl: portfolioUrl,
-      shortcut: true,
+      id: app.id,
+      appId: app.id,
+      title: app.title,
+      shortTitle: app.shortTitle || app.title,
+      icon: app.icon,
+      externalUrl: '',
+      shortcut: false,
     });
   }
 
@@ -82,6 +117,20 @@ export function createDesktop({
   let dragInProgress = false;
   let marqueeEl = null;
   let lastPortfolioLaunch = 0;
+  let refreshFlashTimer = 0;
+
+  // ---------- 刷新微动效：120ms 经典轻微闪屏重绘 ----------
+
+  function flashRefreshAnimation() {
+    iconsEl.classList.remove('is-refreshing');
+    void iconsEl.offsetWidth;
+    iconsEl.classList.add('is-refreshing');
+    if (refreshFlashTimer) window.clearTimeout(refreshFlashTimer);
+    refreshFlashTimer = window.setTimeout(() => {
+      refreshFlashTimer = 0;
+      iconsEl.classList.remove('is-refreshing');
+    }, 140);
+  }
 
   // ---------- 选中态（支持多选） ----------
 
@@ -669,6 +718,7 @@ export function createDesktop({
         action: () => {
           playSound('click');
           renderIcons();
+          flashRefreshAnimation();
           if (typeof onRefresh === 'function') onRefresh();
           showToast('桌面已刷新 · 未来信号稳定');
         },

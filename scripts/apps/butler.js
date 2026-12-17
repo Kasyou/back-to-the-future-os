@@ -67,7 +67,7 @@ export const app = {
   shortTitle: '机器人管家',
   subtitle: '本地规则引擎待命 · 可接入外部 Agent',
   icon: 'assets/icons/butler.svg',
-  desktop: true,
+  desktop: false,
   startMenu: 'left',
   defaultSize: { width: 680, height: 520 },
   minSize: { width: 400, height: 340 },

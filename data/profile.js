@@ -29,9 +29,9 @@ export const profile = {
   // About Me 简介（支持多段，用 \n 分段）
   about: "白天写代码，晚上折腾旧系统美学。相信技术乐观主义，喜欢千禧年的玻璃高光与蓝天草坡，也喜欢用零依赖的原生 Web 技术，把脑子里的怪点子亲手搭出来。\n\n这台「BackToTheFuture OS 2026」就是我的数字自留地：既是一台来自 2003 年的未来概念机，也是我写技术折腾与思考随笔的个人博客。",
 
-  // 头像与博客横幅（默认使用原创胶囊头像与 Aero 2006 壁纸）
-  avatar: "assets/icons/avatar-default.svg",
-  banner: "assets/wallpapers/aero.jpg",
+  // 头像与博客横幅（使用原创视觉素材：博客头像 blog-avatar.jpg 与未来客厅横幅 blog-banner.jpg）
+  avatar: "assets/apps/blog-avatar.jpg",
+  banner: "assets/apps/blog-banner.jpg",
 
   // 社交链接：只保留自己的 GitHub
   socials: [

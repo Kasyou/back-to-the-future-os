@@ -59,6 +59,32 @@ function safeLink(url) {
   return '#';
 }
 
+/** 复制纯文本到剪贴板：优先 Clipboard API，失败时回退到隐藏 textarea + execCommand */
+async function copyText(text) {
+  const value = String(text ?? '');
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+  } catch { /* 回退到 execCommand */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = value;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 function sanitizeState(raw) {
   const src = raw && typeof raw === 'object' ? raw : {};
   const fontSize = FONT_SIZES.includes(src.fontSize) ? src.fontSize : 'md';
@@ -101,6 +127,11 @@ export const app = {
     let mainEl = null;
     let searchInput = null;
     let searchClear = null;
+    let backTopEl = null;
+    let lightboxEl = null;
+    let tocCollapsed = false;
+    const copyTimers = new Map();
+    const BACKTOP_THRESHOLD = 260;
 
     const root = document.createElement('div');
     root.className = 'app-root blog-app';
@@ -142,6 +173,8 @@ export const app = {
     // ---------- 专注阅读覆盖层 ----------
 
     function onDocKeydown(event) {
+      // 灯箱打开时 Esc 由灯箱自己的捕获监听处理（只关灯箱，不退出专注阅读）
+      if (lightboxEl) return;
       if (event.key === 'Escape' && focusOpen) {
         event.preventDefault();
         event.stopPropagation();
@@ -150,6 +183,12 @@ export const app = {
     }
 
     function onOverlayClick(event) {
+      const zoomImg = event.target.closest('.md-img');
+      if (zoomImg) {
+        event.preventDefault();
+        openLightbox(zoomImg.currentSrc || zoomImg.src, zoomImg.alt || '文章图片');
+        return;
+      }
       if (event.target.closest('.bf-exit')) {
         ctx.playSound('click');
         closeFocus(false);
@@ -211,15 +250,33 @@ export const app = {
             <footer class="bf-foot">— 完 —　·　按 Esc 或点击右上角退出专注阅读</footer>
           </article>
         </div>
+        <button type="button" class="bf-backtop" aria-label="回到文章顶部" aria-hidden="true" tabindex="-1">↑ 顶部</button>
       `;
       const scrollEl = overlayEl.querySelector('.bf-scroll');
-      if (scrollEl) scrollEl.scrollTop = 0;
+      if (scrollEl) {
+        scrollEl.scrollTop = 0;
+        enhanceArticle(overlayEl.querySelector('.bf-paper'), { scrollEl, idPrefix: 'focus' });
+        const focusBackTop = overlayEl.querySelector('.bf-backtop');
+        if (focusBackTop) {
+          focusBackTop.addEventListener('click', () => {
+            ctx.playSound('click');
+            scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          scrollEl.addEventListener('scroll', () => {
+            const show = scrollEl.scrollTop > BACKTOP_THRESHOLD;
+            focusBackTop.classList.toggle('is-visible', show);
+            focusBackTop.setAttribute('aria-hidden', show ? 'false' : 'true');
+            focusBackTop.tabIndex = show ? 0 : -1;
+          }, { passive: true });
+        }
+      }
       syncFontButtons();
     }
 
     function closeFocus(withSound = false) {
       if (!focusOpen) return;
       focusOpen = false;
+      closeLightbox(false);
       document.removeEventListener('keydown', onDocKeydown, true);
       if (overlayEl) {
         overlayEl.removeEventListener('click', onOverlayClick);
@@ -255,6 +312,16 @@ export const app = {
       syncFontButtons();
     }
 
+    // ---------- 回到顶部悬浮按钮 ----------
+
+    function updateBackTop() {
+      if (!backTopEl) return;
+      const show = state.view === 'post' && Boolean(mainEl) && mainEl.scrollTop > BACKTOP_THRESHOLD;
+      backTopEl.classList.toggle('is-visible', show);
+      backTopEl.setAttribute('aria-hidden', show ? 'false' : 'true');
+      backTopEl.tabIndex = show ? 0 : -1;
+    }
+
     // ---------- 外壳与侧栏 ----------
 
     function buildShell() {
@@ -278,7 +345,7 @@ export const app = {
         <div class="blog-layout">
         <aside class="blog-side" aria-label="博主信息与筛选">
           <section class="blog-card">
-            <img class="blog-avatar" src="${avatar}" alt="${nickname} 的头像" draggable="false">
+            <img class="blog-avatar" src="${avatar}" alt="${nickname} 的头像" loading="lazy" decoding="async" draggable="false">
             <div class="blog-card-text">
               <h2 class="blog-nickname">${nickname}</h2>
               <p class="blog-signature">${signature}</p>
@@ -314,11 +381,14 @@ export const app = {
         </aside>
         <main class="blog-main" id="blog-main" tabindex="-1"></main>
         </div>
+        <button type="button" class="blog-backtop" data-backtop aria-label="回到文章顶部" aria-hidden="true" tabindex="-1">↑ 顶部</button>
       `;
 
       mainEl = root.querySelector('#blog-main');
+      backTopEl = root.querySelector('.blog-backtop');
       searchInput = root.querySelector('.blog-search-input');
       searchClear = root.querySelector('.blog-search-clear');
+      mainEl.addEventListener('scroll', updateBackTop, { passive: true });
       searchInput.addEventListener('input', () => {
         state.query = searchInput.value;
         searchClear.hidden = !state.query;
@@ -381,6 +451,7 @@ export const app = {
     }
 
     function renderList({ updateHash = true, scrollTop = true } = {}) {
+      closeLightbox(false);
       closeFocus(false);
       root.classList.remove('is-reading');
       state.view = 'list';
@@ -392,7 +463,8 @@ export const app = {
       if (!mainEl) return;
 
       const filtered = getFilteredPosts();
-      const banner = escapeHtml(profile.banner || 'assets/wallpapers/aero.jpg');
+      const bannerSrc = profile.banner || 'assets/wallpapers/aero.jpg';
+      const banner = escapeHtml(bannerSrc);
       const chipList = [];
       if (state.category !== ALL) {
         chipList.push(`<span class="blog-filter-chip">分类：${escapeHtml(state.category)} <button type="button" data-cat="${ALL}" aria-label="清除分类筛选">×</button></span>`);
@@ -407,7 +479,8 @@ export const app = {
 
       mainEl.innerHTML = `
         <div class="blog-view blog-list-view">
-          <header class="blog-banner" style="background-image:url('${banner}')">
+          <header class="blog-banner" role="button" tabindex="0" aria-label="查看博客横幅大图" title="点击查看大图">
+            <img class="blog-banner-img" src="${banner}" alt="博客横幅" loading="lazy" decoding="async" draggable="false">
             <div class="blog-banner-inner">
               <span class="blog-banner-eyebrow">BACK TO THE FUTURE · MY LOG</span>
               <h1 class="blog-banner-title">我的日志</h1>
@@ -427,6 +500,7 @@ export const app = {
         </div>
       `;
       if (scrollTop) mainEl.scrollTop = 0;
+      updateBackTop();
     }
 
     // ---------- 阅读视图 ----------
@@ -487,6 +561,11 @@ export const app = {
       mainEl.scrollTop = 0;
       root.dataset.font = state.fontSize;
       syncFontButtons();
+      const articleEl = mainEl.querySelector('.blog-article');
+      if (articleEl) {
+        enhanceArticle(articleEl, { scrollEl: mainEl, idPrefix: 'post' });
+      }
+      updateBackTop();
     }
 
     function renderNotFound(slug) {
@@ -503,6 +582,7 @@ export const app = {
         </div>
       `;
       mainEl.scrollTop = 0;
+      updateBackTop();
     }
 
     async function renderPost(slug, { updateHash = true } = {}) {
@@ -553,6 +633,162 @@ export const app = {
           </div>
         `;
       }
+    }
+
+    // ---------- 文章增强：代码块一键复制 / 自动目录 / 图片灯箱 ----------
+
+    function resetCopyTimer(btn) {
+      if (copyTimers.has(btn)) {
+        window.clearTimeout(copyTimers.get(btn));
+        copyTimers.delete(btn);
+      }
+    }
+
+    function clearCopyTimers() {
+      for (const timer of copyTimers.values()) window.clearTimeout(timer);
+      copyTimers.clear();
+    }
+
+    function enhanceCodeBlocks(body) {
+      body.querySelectorAll('pre').forEach((pre) => {
+        const host = pre.closest('.md-code-block') || pre.parentElement;
+        if (!host || host.querySelector(':scope > .blog-copy-btn')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'blog-copy-btn';
+        btn.textContent = '复制';
+        btn.title = '复制这段代码';
+        btn.setAttribute('aria-label', '复制代码');
+        btn.addEventListener('click', async (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const codeEl = pre.querySelector('code') || pre;
+          const ok = await copyText(codeEl.textContent || '');
+          resetCopyTimer(btn);
+          btn.textContent = ok ? '已复制' : '复制失败';
+          btn.classList.toggle('is-copied', ok);
+          btn.classList.toggle('is-copy-failed', !ok);
+          ctx.playSound?.(ok ? 'click' : 'error');
+          const timer = window.setTimeout(() => {
+            copyTimers.delete(btn);
+            btn.textContent = '复制';
+            btn.classList.remove('is-copied', 'is-copy-failed');
+          }, 1500);
+          copyTimers.set(btn, timer);
+        });
+        host.appendChild(btn);
+      });
+    }
+
+    function buildToc(body, scrollEl, idPrefix) {
+      const headings = [...body.querySelectorAll('.md-h2, .md-h3')];
+      if (headings.length < 2) return;
+      headings.forEach((heading, index) => {
+        heading.id = `${idPrefix}-h-${index + 1}`;
+      });
+      const toc = document.createElement('nav');
+      toc.className = `blog-toc${tocCollapsed ? ' is-collapsed' : ''}`;
+      toc.setAttribute('aria-label', '文章目录');
+      const itemsHtml = headings.map((heading, index) => {
+        const level = heading.tagName.toLowerCase() === 'h3' ? 'h3' : 'h2';
+        return `<li class="blog-toc-item blog-toc-item--${level}"><button type="button" class="blog-toc-link" data-toc-index="${index}">${escapeHtml(heading.textContent || '')}</button></li>`;
+      }).join('');
+      toc.innerHTML = `
+        <button type="button" class="blog-toc-toggle" aria-expanded="${tocCollapsed ? 'false' : 'true'}" title="折叠 / 展开目录">
+          <span class="blog-toc-label">目录</span>
+          <span class="blog-toc-count">${headings.length} 节</span>
+          <span class="blog-toc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <ol class="blog-toc-list">${itemsHtml}</ol>
+      `;
+      toc.addEventListener('click', (event) => {
+        const toggle = event.target.closest('.blog-toc-toggle');
+        if (toggle) {
+          event.preventDefault();
+          tocCollapsed = !tocCollapsed;
+          toc.classList.toggle('is-collapsed', tocCollapsed);
+          toggle.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
+          ctx.playSound?.('click');
+          return;
+        }
+        const link = event.target.closest('.blog-toc-link');
+        if (!link) return;
+        event.preventDefault();
+        const heading = headings[Number(link.dataset.tocIndex)];
+        if (!heading || !scrollEl) return;
+        const scRect = scrollEl.getBoundingClientRect();
+        const hRect = heading.getBoundingClientRect();
+        const offset = scrollEl === mainEl ? 52 : 14;
+        const top = scrollEl.scrollTop + (hRect.top - scRect.top) - offset;
+        scrollEl.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        heading.classList.remove('is-toc-target');
+        void heading.offsetWidth;
+        heading.classList.add('is-toc-target');
+        window.setTimeout(() => heading.classList.remove('is-toc-target'), 1200);
+        ctx.playSound?.('click');
+      });
+      body.parentNode?.insertBefore(toc, body);
+    }
+
+    function enhanceArticle(scopeEl, { scrollEl, idPrefix }) {
+      if (!scopeEl) return;
+      const body = scopeEl.querySelector('.md-body');
+      if (!body) return;
+      enhanceCodeBlocks(body);
+      buildToc(body, scrollEl, idPrefix);
+    }
+
+    // ---------- 复古「2003 图片查看器」灯箱 ----------
+
+    function onLightboxKeydown(event) {
+      if (event.key !== 'Escape' || !lightboxEl) return;
+      event.preventDefault();
+      event.stopPropagation();
+      closeLightbox(true);
+    }
+
+    function openLightbox(src, caption = '') {
+      if (!src) return;
+      closeLightbox(false);
+      const el = document.createElement('div');
+      el.className = 'blog-lightbox';
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-modal', 'true');
+      el.setAttribute('aria-label', '2003 图片查看器');
+      el.innerHTML = `
+        <div class="bl-frame">
+          <div class="bl-titlebar">
+            <span class="bl-title-icon" aria-hidden="true"></span>
+            <span class="bl-title">2003 图片查看器</span>
+            <span class="bl-caption">${escapeHtml(caption || '图片预览')}</span>
+            <button type="button" class="bl-close" aria-label="关闭图片查看器">×</button>
+          </div>
+          <div class="bl-stage">
+            <img class="bl-img" src="${escapeHtml(src)}" alt="${escapeHtml(caption || '图片预览')}" draggable="false">
+          </div>
+          <div class="bl-status">
+            <span>点击遮罩或按 Esc 关闭</span>
+            <span>2003 图片查看器 · 原始比例适配</span>
+          </div>
+        </div>
+      `;
+      el.addEventListener('click', (event) => {
+        if (event.target === el || event.target.closest('.bl-close')) {
+          closeLightbox(true);
+        }
+      });
+      document.body.appendChild(el);
+      lightboxEl = el;
+      window.addEventListener('keydown', onLightboxKeydown, true);
+      ctx.playSound?.('click');
+    }
+
+    function closeLightbox(withSound = false) {
+      if (!lightboxEl) return;
+      window.removeEventListener('keydown', onLightboxKeydown, true);
+      lightboxEl.remove();
+      lightboxEl = null;
+      if (withSound) ctx.playSound?.('click');
     }
 
     // ---------- 路由参数（main.js Hash 路由 / 管家 / 其他应用） ----------
@@ -608,32 +844,35 @@ export const app = {
       if (!state.slug) return;
       const url = `${location.origin}${location.pathname}#/post/${encodeURIComponent(state.slug)}`;
       ctx.playSound('click');
-      let ok = false;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(url);
-          ok = true;
-        }
-      } catch { ok = false; }
-      if (!ok) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = url;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.top = '-1000px';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          ok = document.execCommand('copy');
-          ta.remove();
-        } catch { ok = false; }
-      }
+      const ok = await copyText(url);
       ctx.showToast(ok ? '直达链接已复制到剪贴板' : `复制失败，请手动复制：${url}`, ok ? 2400 : 4200);
     }
 
     async function onClick(event) {
       const target = event.target;
+
+      // 正文图片 / 博客横幅 → 复古 2003 图片查看器灯箱
+      const mdImg = target.closest('.md-img');
+      if (mdImg) {
+        event.preventDefault();
+        openLightbox(mdImg.currentSrc || mdImg.src, mdImg.alt || '文章图片');
+        return;
+      }
+      const bannerEl = target.closest('.blog-banner');
+      if (bannerEl) {
+        const bannerImg = bannerEl.querySelector('.blog-banner-img');
+        if (bannerImg) {
+          openLightbox(bannerImg.currentSrc || bannerImg.src, bannerImg.alt || '博客横幅');
+        }
+        return;
+      }
+
+      // 回到顶部悬浮按钮
+      if (target.closest('[data-backtop]')) {
+        ctx.playSound('click');
+        if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
 
       const tagBtn = target.closest('[data-tag]');
       if (tagBtn) {
@@ -736,6 +975,11 @@ export const app = {
       if (target && typeof target.matches === 'function' && target.matches('[data-open-post]')) {
         event.preventDefault();
         target.click();
+        return;
+      }
+      if (target && typeof target.matches === 'function' && target.matches('.blog-banner')) {
+        event.preventDefault();
+        target.click();
       }
     }
 
@@ -749,6 +993,7 @@ export const app = {
       mainEl = null;
       searchInput = null;
       searchClear = null;
+      backTopEl = null;
       document.title = '加载失败 · 我的日志';
       root.innerHTML = `
         <div class="blog-fatal">
@@ -815,7 +1060,10 @@ export const app = {
     container.__blogCleanup = () => {
       alive = false;
       token += 1;
+      closeLightbox(false);
       closeFocus(false);
+      clearCopyTimers();
+      if (mainEl) mainEl.removeEventListener('scroll', updateBackTop);
       root.removeEventListener('click', onClick);
       root.removeEventListener('keydown', onKeydown);
       delete container.__blogHandleParams;

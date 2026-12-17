@@ -7,6 +7,20 @@
 .window-frame {
   position: absolute;
   pointer-events: none;
+  transform-origin: 50% 100%;
+  /* 最小化 / 还原：约 160ms 的轻量 transform + opacity 过渡 */
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+/* 最小化过渡态：缩小并淡出，结束后由 .is-minimized 隐藏 */
+.window-frame.is-minimizing {
+  opacity: 0;
+  transform: translateY(18px) scale(0.88);
+  pointer-events: none;
+}
+
+.window-frame.is-minimizing .window {
+  pointer-events: none;
 }
 
 .window-frame.is-minimized {

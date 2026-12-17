@@ -285,7 +285,7 @@ export const app = {
   shortTitle: '量子排雷 2026',
   subtitle: '2026 反物质空间排雷训练程序',
   icon: 'assets/icons/minesweeper.svg',
-  desktop: true,
+  desktop: false,
   startMenu: 'left',
   defaultSize: { width: 500, height: 540 },
   minSize: { width: 340, height: 400 },
