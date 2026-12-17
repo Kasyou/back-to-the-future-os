@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="机器人管家">
+  <defs>
+    <linearGradient id="btSilver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#e6eef8"/>
+      <stop offset=".7" stop-color="#a8bdd8"/>
+      <stop offset="1" stop-color="#6f88ab"/>
+    </linearGradient>
+    <linearGradient id="btVisor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22345e"/>
+      <stop offset=".55" stop-color="#0b1630"/>
+      <stop offset="1" stop-color="#1a2f5c"/>
+    </linearGradient>
+    <radialGradient id="btEye" cx=".5" cy=".45" r=".55">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".4" stop-color="#6fe6ff"/>
+      <stop offset="1" stop-color="#1a7cf0"/>
+    </radialGradient>
+    <linearGradient id="btEar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f9ff"/>
+      <stop offset=".5" stop-color="#93aaca"/>
+      <stop offset="1" stop-color="#5a7296"/>
+    </linearGradient>
+    <radialGradient id="btShadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#061a3a" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#061a3a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="56" rx="21" ry="5" fill="url(#btShadow)"/>
+  <path d="M32 12 V17" stroke="#8fa6c6" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="32" cy="10" r="4" fill="url(#btEye)"/>
+  <circle cx="30.8" cy="8.8" r="1.2" fill="#ffffff" opacity=".9"/>
+  <rect x="7" y="27" width="8" height="16" rx="4" fill="url(#btEar)" stroke="#5d769c" stroke-width="1"/>
+  <rect x="49" y="27" width="8" height="16" rx="4" fill="url(#btEar)" stroke="#5d769c" stroke-width="1"/>
+  <rect x="13" y="15" width="38" height="35" rx="17.5" fill="url(#btSilver)" stroke="#6d86aa" stroke-width="1.4"/>
+  <path d="M20 23 Q24 17 34 17 Q26 19 23 26 Q20 27 20 23 Z" fill="#ffffff" opacity=".85"/>
+  <rect x="18.5" y="24" width="27" height="14" rx="7" fill="url(#btVisor)" stroke="#3a5586" stroke-width="1.2"/>
+  <rect x="21" y="25.6" width="22" height="3.6" rx="1.8" fill="#ffffff" opacity=".12"/>
+  <circle cx="27" cy="31" r="3.4" fill="url(#btEye)"/>
+  <circle cx="37" cy="31" r="3.4" fill="url(#btEye)"/>
+  <circle cx="25.9" cy="29.8" r="1.1" fill="#ffffff"/>
+  <circle cx="35.9" cy="29.8" r="1.1" fill="#ffffff"/>
+  <path d="M27 43 Q32 46.5 37 43" fill="none" stroke="#4f7fb8" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="43.5" cy="42.5" r="1.5" fill="#5fe08a"/>
+  <path d="M18 45 Q24 49 32 49 Q40 49 46 45" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".4"/>
+</svg>

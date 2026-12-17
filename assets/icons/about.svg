@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="关于本机">
+  <defs>
+    <radialGradient id="abSphere" cx=".35" cy=".28" r=".85">
+      <stop offset="0" stop-color="#e6fffb"/>
+      <stop offset=".3" stop-color="#6be8d8"/>
+      <stop offset=".62" stop-color="#12a3b8"/>
+      <stop offset="1" stop-color="#0a4a7a"/>
+    </radialGradient>
+    <linearGradient id="abChip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#cfeeff"/>
+      <stop offset="1" stop-color="#7fc4f0"/>
+    </linearGradient>
+    <radialGradient id="abShadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#061a3a" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#061a3a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="58" rx="18" ry="4" fill="url(#abShadow)"/>
+  <circle cx="32" cy="32" r="22" fill="url(#abSphere)" stroke="#c9fbf4" stroke-width="1.4"/>
+  <ellipse cx="24" cy="20" rx="9" ry="4.6" fill="#ffffff" opacity=".62" transform="rotate(-28 24 20)"/>
+  <path d="M13 38 Q16 47 26 51" stroke="#d9fffb" stroke-width="1.8" fill="none" opacity=".5" stroke-linecap="round"/>
+  <g stroke="#e8fbff" stroke-width="2" stroke-linecap="round" opacity=".9">
+    <path d="M25 21 V16"/>
+    <path d="M32 21 V16"/>
+    <path d="M39 21 V16"/>
+    <path d="M25 43 V48"/>
+    <path d="M32 43 V48"/>
+    <path d="M39 43 V48"/>
+    <path d="M21 25 H16"/>
+    <path d="M21 32 H16"/>
+    <path d="M21 39 H16"/>
+    <path d="M43 25 H48"/>
+    <path d="M43 32 H48"/>
+    <path d="M43 39 H48"/>
+  </g>
+  <rect x="21" y="21" width="22" height="22" rx="5" fill="url(#abChip)" stroke="#0b4f86" stroke-width="1.4"/>
+  <rect x="23.5" y="23" width="17" height="6" rx="2.5" fill="#ffffff" opacity=".55"/>
+  <circle cx="32" cy="27.5" r="1.9" fill="#0a4a7a"/>
+  <rect x="30.2" y="30.5" width="3.6" height="8.5" rx="1.6" fill="#0a4a7a"/>
+</svg>

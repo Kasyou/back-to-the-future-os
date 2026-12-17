@@ -1,0 +1,320 @@
+/* ============================================================
+   BackToTheFuture OS 2026 — themes.css
+   双层 CSS 变量体系：
+     --os-*  外骨骼层（标题栏渐变、按钮造型、任务栏、开始菜单、窗口边框…）
+     --mat-* 材质层（圆角弧度、玻璃模糊度、高光反射条、阴影与质感）
+   主题通过 <html data-theme="luna | chrome | aero"> 切换
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Luna 2001 — XP 蓝 · 2001 塑料高光感
+   ------------------------------------------------------------ */
+:root,
+:root[data-theme="luna"] {
+  /* ===== 外骨骼层 --os-* ===== */
+  --os-wallpaper: url('../assets/wallpapers/luna.jpg');
+  --os-wallpaper-fallback: #2b6ed5;
+
+  --os-titlebar-bg: linear-gradient(180deg, #4aa3ff 0%, #1a78f0 12%, #0058e6 50%, #0046c0 100%);
+  --os-titlebar-inactive-bg: linear-gradient(180deg, #a9c4f5 0%, #7a96df 60%, #6b84cf 100%);
+  --os-titlebar-text: #ffffff;
+  --os-titlebar-inactive-text: #eef3ff;
+  --os-titlebar-text-shadow: 0 1px 1px rgba(0, 20, 80, 0.55);
+
+  --os-window-bg: #ece9d8;
+  --os-window-border: #0054e3;
+  --os-window-border-width: 3px;
+  --os-window-ring: 0 0 0 1px rgba(0, 30, 120, 0.55);
+
+  --os-taskbar-bg: linear-gradient(180deg, #4f9bf7 0%, #2b70e8 9%, #245edb 45%, #1d51c6 88%, #173f9e 100%);
+  --os-taskbar-border: #1a4bb5;
+  --os-taskbar-top-line: rgba(160, 205, 255, 0.65);
+  --os-start-bg: linear-gradient(180deg, #8ae88f 0%, #4cc85a 18%, #37b24a 55%, #248f37 100%);
+  --os-start-hover-bg: linear-gradient(180deg, #a4f2a8 0%, #5cd76a 20%, #42c055 60%, #2ea342 100%);
+  --os-start-text: #ffffff;
+  --os-start-text-shadow: 0 1px 1px rgba(0, 60, 10, 0.6);
+
+  --os-accent: #245edb;
+  --os-accent-2: #4aa3ff;
+  --os-accent-soft: rgba(36, 94, 219, 0.12);
+  --os-accent-contrast: #ffffff;
+
+  --os-btn-bg: linear-gradient(180deg, #ffffff 0%, #f7f6f0 45%, #dcd9cb 100%);
+  --os-btn-hover-bg: linear-gradient(180deg, #ffffff 0%, #fff8d8 45%, #ffe9a8 100%);
+  --os-btn-border: #8d8a7a;
+  --os-btn-border-light: #ffffff;
+  --os-btn-text: #1c1c1c;
+
+  --os-surface: #ffffff;
+  --os-surface-alt: #f6f4ea;
+  --os-border: #b9b4a0;
+  --os-text: #1b1b1b;
+  --os-text-muted: #5f5c50;
+  --os-input-bg: #ffffff;
+  --os-input-border: #7f9db9;
+
+  --os-panel-bg: linear-gradient(180deg, #fdfdfb 0%, #e9e6d8 100%);
+  --os-startmenu-bg: #ffffff;
+  --os-startmenu-panel: #ece9d8;
+  --os-startmenu-header-bg: linear-gradient(180deg, #1c6fe8 0%, #0a4fc9 55%, #0a3fa5 100%);
+  --os-startmenu-header-text: #ffffff;
+  --os-startmenu-right-bg: linear-gradient(180deg, #d3e5fa 0%, #ebf3fd 100%);
+
+  --os-task-btn-bg: linear-gradient(180deg, #4b93f5 0%, #2f72e6 50%, #2663d2 100%);
+  --os-task-btn-active-bg: linear-gradient(180deg, #1c4fba 0%, #2a66d8 60%, #3c82ee 100%);
+  --os-task-btn-text: #ffffff;
+  --os-tray-bg: linear-gradient(180deg, #23a9f5 0%, #1290e2 40%, #0d7fd0 100%);
+  --os-tray-text: #ffffff;
+
+  --os-win-btn-bg: linear-gradient(180deg, #6fb2ff 0%, #2a7cf0 45%, #0a56d0 100%);
+  --os-win-btn-hover-bg: linear-gradient(180deg, #a6d2ff 0%, #4a96ff 45%, #1a6ae8 100%);
+  --os-win-btn-text: #ffffff;
+  --os-win-btn-close-bg: linear-gradient(180deg, #ff9d8a 0%, #e8482f 45%, #b5220f 100%);
+  --os-win-btn-close-hover-bg: linear-gradient(180deg, #ffc0b3 0%, #ff5c40 45%, #d02c16 100%);
+  --os-win-btn-close-text: #ffffff;
+
+  --os-icon-selected-bg: rgba(36, 94, 219, 0.48);
+  --os-icon-selected-border: rgba(255, 255, 255, 0.55);
+  --os-icon-text: #ffffff;
+  --os-icon-text-shadow: 0 1px 2px rgba(0, 20, 70, 0.95), 0 0 6px rgba(0, 20, 70, 0.6);
+
+  --os-context-bg: #ffffff;
+  --os-context-border: #a5a08c;
+  --os-context-hover-bg: #245edb;
+  --os-context-hover-text: #ffffff;
+
+  --os-bubble-bg: #ffffe1;
+  --os-bubble-border: #8f8f6a;
+  --os-bubble-text: #1b1b1b;
+
+  --os-dialog-backdrop: rgba(10, 25, 60, 0.4);
+  --os-scroll-track: #e6e3d5;
+  --os-scroll-thumb: linear-gradient(180deg, #c9d8f5, #8fb2ea);
+
+  /* ===== 材质层 --mat-* ===== */
+  --mat-radius: 6px 6px 0 0;
+  --mat-panel-radius: 8px;
+  --mat-card-radius: 4px;
+  --mat-control-radius: 3px;
+  --mat-pill-radius: 999px;
+  --mat-blur: none;
+  --mat-highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.2) 42%, rgba(255, 255, 255, 0) 62%);
+  --mat-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+  --mat-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 5px rgba(60, 50, 20, 0.14);
+  --mat-titlebar-height: 30px;
+  --mat-winbtn-radius: 3px;
+  --mat-start-radius: 0 10px 10px 0;
+  --mat-task-radius: 3px;
+  --mat-task-inset: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 25, 110, 0.45);
+  --mat-surface-glow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --mat-icon-glow: drop-shadow(0 2px 3px rgba(0, 20, 60, 0.45));
+  --mat-bevel: inset 1px 1px 0 rgba(255, 255, 255, 0.85), inset -1px -1px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* ------------------------------------------------------------
+   Chrome 2003 — Y2K 液态铬金属 · 靛蓝银
+   ------------------------------------------------------------ */
+:root[data-theme="chrome"] {
+  /* ===== 外骨骼层 --os-* ===== */
+  --os-wallpaper: url('../assets/wallpapers/chrome.jpg');
+  --os-wallpaper-fallback: #0f1d45;
+
+  --os-titlebar-bg: linear-gradient(100deg, #263b73 0%, #4f74b8 20%, #7aa6e8 38%, #e6f1ff 50%, #7aa6e8 62%, #33509a 82%, #1f2e59 100%);
+  --os-titlebar-inactive-bg: linear-gradient(100deg, #5c6b8a 0%, #8d9cba 35%, #6b7b99 65%, #4c5a78 100%);
+  --os-titlebar-text: #f2f7ff;
+  --os-titlebar-inactive-text: #dde5f2;
+  --os-titlebar-text-shadow: 0 1px 2px rgba(5, 15, 45, 0.9);
+
+  --os-window-bg: #e8edf5;
+  --os-window-border: #4e6796;
+  --os-window-border-width: 2px;
+  --os-window-ring: 0 0 0 1px #d7e3fb, 0 0 0 2px #2f426b;
+
+  --os-taskbar-bg: linear-gradient(180deg, #3b4a72 0%, #1d2949 10%, #16203c 55%, #0d1528 100%);
+  --os-taskbar-border: #5d7cc0;
+  --os-taskbar-top-line: rgba(160, 200, 255, 0.45);
+  --os-start-bg: linear-gradient(100deg, #4c6ef5 0%, #7b5cff 35%, #b44cff 55%, #4c6ef5 100%);
+  --os-start-hover-bg: linear-gradient(100deg, #6b8aff 0%, #9a7dff 35%, #d06bff 55%, #6b8aff 100%);
+  --os-start-text: #ffffff;
+  --os-start-text-shadow: 0 1px 2px rgba(10, 10, 60, 0.7);
+
+  --os-accent: #4c6ef5;
+  --os-accent-2: #9b7bff;
+  --os-accent-soft: rgba(76, 110, 245, 0.14);
+  --os-accent-contrast: #ffffff;
+
+  --os-btn-bg: linear-gradient(180deg, #ffffff 0%, #eef2fa 40%, #c3cee3 78%, #aebcd6 100%);
+  --os-btn-hover-bg: linear-gradient(180deg, #ffffff 0%, #eaf1ff 40%, #c9d9fa 78%, #b3c9f5 100%);
+  --os-btn-border: #5b6f96;
+  --os-btn-border-light: #ffffff;
+  --os-btn-text: #14203c;
+
+  --os-surface: #fbfdff;
+  --os-surface-alt: #eef3fb;
+  --os-border: #9fb0cc;
+  --os-text: #13203c;
+  --os-text-muted: #55678a;
+  --os-input-bg: #ffffff;
+  --os-input-border: #6f88b3;
+
+  --os-panel-bg: linear-gradient(180deg, #ffffff 0%, #dfe6f3 100%);
+  --os-startmenu-bg: #eef3fb;
+  --os-startmenu-panel: #e8edf5;
+  --os-startmenu-header-bg: linear-gradient(110deg, #16224a 0%, #2b4690 32%, #6f9cf0 50%, #2b4690 68%, #101a3a 100%);
+  --os-startmenu-header-text: #f2f7ff;
+  --os-startmenu-right-bg: linear-gradient(180deg, #cfdcf5 0%, #eaf0fb 100%);
+
+  --os-task-btn-bg: linear-gradient(180deg, #3d5285 0%, #24345e 55%, #1a2748 100%);
+  --os-task-btn-active-bg: linear-gradient(180deg, #7aa6e8 0%, #3f63b5 45%, #263b73 100%);
+  --os-task-btn-text: #eaf1ff;
+  --os-tray-bg: linear-gradient(180deg, #2f4475 0%, #1a2849 60%, #131e38 100%);
+  --os-tray-text: #eaf1ff;
+
+  --os-win-btn-bg: linear-gradient(180deg, #ffffff 0%, #c7d6f0 35%, #7f9dd0 65%, #dbe7fb 100%);
+  --os-win-btn-hover-bg: linear-gradient(180deg, #ffffff 0%, #e2edff 35%, #9cbaf0 65%, #eef5ff 100%);
+  --os-win-btn-text: #16244a;
+  --os-win-btn-close-bg: linear-gradient(180deg, #ffe6e0 0%, #f08a7a 35%, #c23a2a 65%, #ffd2c9 100%);
+  --os-win-btn-close-hover-bg: linear-gradient(180deg, #ffffff 0%, #ffb3a6 35%, #e04a36 65%, #ffe2dc 100%);
+  --os-win-btn-close-text: #5a0c04;
+
+  --os-icon-selected-bg: rgba(76, 110, 245, 0.42);
+  --os-icon-selected-border: rgba(200, 225, 255, 0.75);
+  --os-icon-text: #f2f7ff;
+  --os-icon-text-shadow: 0 1px 2px rgba(3, 10, 35, 0.95), 0 0 8px rgba(20, 40, 120, 0.7);
+
+  --os-context-bg: #f4f7fd;
+  --os-context-border: #6f88b3;
+  --os-context-hover-bg: #4c6ef5;
+  --os-context-hover-text: #ffffff;
+
+  --os-bubble-bg: #ffffe1;
+  --os-bubble-border: #8f8f6a;
+  --os-bubble-text: #1b1b1b;
+
+  --os-dialog-backdrop: rgba(6, 14, 40, 0.5);
+  --os-scroll-track: #dde6f5;
+  --os-scroll-thumb: linear-gradient(180deg, #b9cdf2, #6f8fd0);
+
+  /* ===== 材质层 --mat-* ===== */
+  --mat-radius: 10px;
+  --mat-panel-radius: 12px;
+  --mat-card-radius: 10px;
+  --mat-control-radius: 8px;
+  --mat-pill-radius: 999px;
+  --mat-blur: blur(6px);
+  --mat-highlight: linear-gradient(105deg, rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, 0.58) 33%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0.42) 60%, rgba(255, 255, 255, 0) 80%);
+  --mat-shadow: 0 10px 28px rgba(10, 20, 60, 0.45);
+  --mat-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 8px rgba(20, 40, 90, 0.18);
+  --mat-titlebar-height: 32px;
+  --mat-winbtn-radius: 50%;
+  --mat-start-radius: 999px;
+  --mat-task-radius: 8px;
+  --mat-task-inset: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 5, 25, 0.55);
+  --mat-surface-glow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --mat-icon-glow: drop-shadow(0 3px 5px rgba(2, 8, 35, 0.6));
+  --mat-bevel: inset 1px 1px 0 rgba(255, 255, 255, 0.9), inset -1px -1px 0 rgba(20, 40, 90, 0.18);
+}
+
+/* ------------------------------------------------------------
+   Aero 2006 — Frutiger Aero 毛玻璃 · 碧水绿叶
+   ------------------------------------------------------------ */
+:root[data-theme="aero"] {
+  /* ===== 外骨骼层 --os-* ===== */
+  --os-wallpaper: url('../assets/wallpapers/aero.jpg');
+  --os-wallpaper-fallback: #0c7da3;
+
+  --os-titlebar-bg: linear-gradient(180deg, rgba(128, 212, 246, 0.8) 0%, rgba(42, 145, 214, 0.72) 55%, rgba(24, 110, 180, 0.76) 100%);
+  --os-titlebar-inactive-bg: linear-gradient(180deg, rgba(178, 208, 230, 0.64) 0%, rgba(155, 190, 218, 0.58) 100%);
+  --os-titlebar-text: #ffffff;
+  --os-titlebar-inactive-text: #f0f8ff;
+  --os-titlebar-text-shadow: 0 1px 2px rgba(0, 45, 75, 0.8), 0 0 6px rgba(0, 60, 100, 0.45);
+
+  --os-window-bg: rgba(240, 249, 255, 0.86);
+  --os-window-border: rgba(255, 255, 255, 0.75);
+  --os-window-border-width: 1px;
+  --os-window-ring: 0 0 0 1px rgba(16, 92, 130, 0.42);
+
+  --os-taskbar-bg: linear-gradient(180deg, rgba(46, 132, 162, 0.8) 0%, rgba(18, 92, 120, 0.84) 50%, rgba(10, 62, 86, 0.88) 100%);
+  --os-taskbar-border: rgba(190, 240, 255, 0.55);
+  --os-taskbar-top-line: rgba(230, 252, 255, 0.7);
+  --os-start-bg: linear-gradient(180deg, #b8f4ff 0%, #4fd0ec 28%, #0fa3b1 68%, #0b7f8e 100%);
+  --os-start-hover-bg: linear-gradient(180deg, #d6faff 0%, #6ee0f7 28%, #1bb9c8 68%, #0e93a3 100%);
+  --os-start-text: #ffffff;
+  --os-start-text-shadow: 0 1px 2px rgba(0, 60, 80, 0.75);
+
+  --os-accent: #0fa3b1;
+  --os-accent-2: #5fd0e8;
+  --os-accent-soft: rgba(15, 163, 177, 0.14);
+  --os-accent-contrast: #ffffff;
+
+  --os-btn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(214, 242, 252, 0.92) 48%, rgba(160, 220, 240, 0.9) 100%);
+  --os-btn-hover-bg: linear-gradient(180deg, #ffffff 0%, #e2f8ff 48%, #b3e8f8 100%);
+  --os-btn-border: rgba(30, 110, 140, 0.6);
+  --os-btn-border-light: rgba(255, 255, 255, 0.9);
+  --os-btn-text: #0b3140;
+
+  --os-surface: rgba(255, 255, 255, 0.78);
+  --os-surface-alt: rgba(232, 247, 252, 0.78);
+  --os-border: rgba(30, 110, 140, 0.28);
+  --os-text: #0b2c3a;
+  --os-text-muted: #3d6273;
+  --os-input-bg: rgba(255, 255, 255, 0.92);
+  --os-input-border: rgba(25, 110, 140, 0.55);
+
+  --os-panel-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(205, 238, 248, 0.88) 100%);
+  --os-startmenu-bg: rgba(240, 250, 255, 0.9);
+  --os-startmenu-panel: rgba(232, 247, 253, 0.86);
+  --os-startmenu-header-bg: linear-gradient(180deg, rgba(110, 205, 240, 0.92) 0%, rgba(30, 130, 185, 0.9) 60%, rgba(18, 100, 150, 0.92) 100%);
+  --os-startmenu-header-text: #ffffff;
+  --os-startmenu-right-bg: linear-gradient(180deg, rgba(200, 238, 248, 0.82) 0%, rgba(236, 250, 255, 0.86) 100%);
+
+  --os-task-btn-bg: linear-gradient(180deg, rgba(110, 190, 220, 0.55) 0%, rgba(40, 120, 150, 0.62) 100%);
+  --os-task-btn-active-bg: linear-gradient(180deg, rgba(190, 240, 255, 0.78) 0%, rgba(60, 155, 185, 0.82) 100%);
+  --os-task-btn-text: #f4fdff;
+  --os-tray-bg: linear-gradient(180deg, rgba(60, 150, 175, 0.55) 0%, rgba(14, 80, 105, 0.72) 100%);
+  --os-tray-text: #f4fdff;
+
+  --os-win-btn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(170, 230, 248, 0.9) 45%, rgba(70, 160, 195, 0.92) 100%);
+  --os-win-btn-hover-bg: linear-gradient(180deg, #ffffff 0%, #c9f1fd 45%, #5cc0dd 100%);
+  --os-win-btn-text: #06384a;
+  --os-win-btn-close-bg: linear-gradient(180deg, #ffd9cf 0%, #ff7a5e 45%, #d03a20 100%);
+  --os-win-btn-close-hover-bg: linear-gradient(180deg, #ffece7 0%, #ff927a 45%, #e04a2e 100%);
+  --os-win-btn-close-text: #ffffff;
+
+  --os-icon-selected-bg: rgba(15, 163, 177, 0.45);
+  --os-icon-selected-border: rgba(255, 255, 255, 0.8);
+  --os-icon-text: #ffffff;
+  --os-icon-text-shadow: 0 1px 2px rgba(0, 45, 70, 0.95), 0 0 8px rgba(0, 50, 80, 0.55);
+
+  --os-context-bg: rgba(240, 250, 255, 0.94);
+  --os-context-border: rgba(40, 120, 150, 0.5);
+  --os-context-hover-bg: #0fa3b1;
+  --os-context-hover-text: #ffffff;
+
+  --os-bubble-bg: #ffffe1;
+  --os-bubble-border: #8f8f6a;
+  --os-bubble-text: #1b1b1b;
+
+  --os-dialog-backdrop: rgba(4, 40, 60, 0.45);
+  --os-scroll-track: rgba(220, 242, 250, 0.7);
+  --os-scroll-thumb: linear-gradient(180deg, #b9e9f5, #4fb6cf);
+
+  /* ===== 材质层 --mat-* ===== */
+  --mat-radius: 9px;
+  --mat-panel-radius: 14px;
+  --mat-card-radius: 14px;
+  --mat-control-radius: 8px;
+  --mat-pill-radius: 999px;
+  --mat-blur: blur(16px) saturate(1.4);
+  --mat-highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.3) 26%, rgba(255, 255, 255, 0.06) 48%, rgba(255, 255, 255, 0) 60%);
+  --mat-shadow: 0 14px 36px rgba(0, 55, 85, 0.32);
+  --mat-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 10px rgba(10, 80, 110, 0.16);
+  --mat-titlebar-height: 34px;
+  --mat-winbtn-radius: 50%;
+  --mat-start-radius: 999px;
+  --mat-task-radius: 8px;
+  --mat-task-inset: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(0, 40, 55, 0.35);
+  --mat-surface-glow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --mat-icon-glow: drop-shadow(0 3px 5px rgba(0, 40, 60, 0.5));
+  --mat-bevel: inset 1px 1px 0 rgba(255, 255, 255, 0.9), inset -1px -1px 0 rgba(10, 70, 95, 0.18);
+}

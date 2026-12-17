@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="飞天汽车 4S 店">
+  <defs>
+    <linearGradient id="scBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#bfe0ff"/>
+      <stop offset=".7" stop-color="#4a8fe8"/>
+      <stop offset="1" stop-color="#1b4fb5"/>
+    </linearGradient>
+    <linearGradient id="scGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6fbff"/>
+      <stop offset=".45" stop-color="#35b6f0"/>
+      <stop offset="1" stop-color="#0c3f8f"/>
+    </linearGradient>
+    <radialGradient id="scGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#d6fcff" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#35d6ff" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#35d6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="scShadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#061a3a" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#061a3a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="57" rx="22" ry="4" fill="url(#scShadow)"/>
+  <ellipse cx="32" cy="49" rx="22" ry="6" fill="url(#scGlow)"/>
+  <ellipse cx="32" cy="49" rx="14" ry="3.2" fill="none" stroke="#9ff5ff" stroke-width="2"/>
+  <path d="M52 25 L58 17 L57 27 Z" fill="#2f6fe0" stroke="#1a3f8f" stroke-width="1"/>
+  <path d="M6 36 Q10 26 25 23 Q40 18 54 24 Q60 27 58 32 Q56 36 46 37 L14 39 Q6 39 6 36 Z" fill="url(#scBody)" stroke="#28509e" stroke-width="1.2"/>
+  <path d="M22 27 Q32 19 44 25 Q40 29 24 30 Z" fill="url(#scGlass)" stroke="#d6f4ff" stroke-width="1.2"/>
+  <path d="M26 26 Q32 22 38 25" stroke="#ffffff" stroke-width="1.4" opacity=".7" fill="none" stroke-linecap="round"/>
+  <path d="M10 34 Q28 31 54 30" stroke="#ffffff" stroke-width="1.8" opacity=".75" fill="none" stroke-linecap="round"/>
+  <ellipse cx="9.5" cy="36.5" rx="2.4" ry="3.4" fill="#123c92"/>
+  <ellipse cx="9.5" cy="36.5" rx="1.2" ry="2" fill="#7ff2ff"/>
+  <ellipse cx="54" cy="32" rx="2.8" ry="2.1" fill="#eaffff" stroke="#4ab6ff" stroke-width="1"/>
+  <path d="M18 41 Q32 44 46 40" stroke="#8ff4ff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".85"/>
+</svg>

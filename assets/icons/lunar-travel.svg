@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="月球国际旅行社">
+  <defs>
+    <radialGradient id="ltMoon" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#d3dcec"/>
+      <stop offset="1" stop-color="#7f8da8"/>
+    </radialGradient>
+    <linearGradient id="ltBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#93a8c8"/>
+      <stop offset=".35" stop-color="#ffffff"/>
+      <stop offset=".7" stop-color="#e2ecfa"/>
+      <stop offset="1" stop-color="#8fa4c4"/>
+    </linearGradient>
+    <linearGradient id="ltRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a7a"/>
+      <stop offset=".55" stop-color="#ee4a2a"/>
+      <stop offset="1" stop-color="#a81f0e"/>
+    </linearGradient>
+    <linearGradient id="ltGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6fbff"/>
+      <stop offset=".45" stop-color="#57c2f5"/>
+      <stop offset="1" stop-color="#1450b8"/>
+    </linearGradient>
+    <linearGradient id="ltFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd76b"/>
+      <stop offset=".5" stop-color="#ff8a2a"/>
+      <stop offset="1" stop-color="#ff4a1a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ltShadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#061a3a" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#061a3a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="57" rx="24" ry="4.5" fill="url(#ltShadow)"/>
+  <path d="M37 52 Q37 40 47.5 40 Q58 40 58 52 Z" fill="url(#ltGlass)" stroke="#d8f6ff" stroke-width="1.4"/>
+  <path d="M40.5 46.5 Q42.5 42.5 46.5 42" stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".75" stroke-linecap="round"/>
+  <rect x="34" y="51" width="26" height="3.2" rx="1.6" fill="#c7d6ee" stroke="#7f95b8" stroke-width=".8"/>
+  <circle cx="19" cy="45" r="10.5" fill="url(#ltMoon)" stroke="#6f7f9c" stroke-width="1.2"/>
+  <circle cx="15" cy="42" r="2.2" fill="#9aa8c0" opacity=".6"/>
+  <circle cx="22" cy="47" r="1.6" fill="#9aa8c0" opacity=".55"/>
+  <circle cx="17" cy="50" r="1.2" fill="#9aa8c0" opacity=".55"/>
+  <ellipse cx="19" cy="45" rx="19" ry="7.5" fill="none" stroke="#7fdcff" stroke-width="2" transform="rotate(-24 19 45)" opacity=".85" stroke-dasharray="26 9"/>
+  <g transform="translate(3 -2) rotate(45 36 30)">
+    <path d="M36 43 Q31 50 36 57 Q41 50 36 43 Z" fill="url(#ltFlame)"/>
+    <path d="M36 45 Q34 49 36 53 Q38 49 36 45 Z" fill="#fff6c4"/>
+    <path d="M29 33 L22 44 L30 42 Z" fill="url(#ltRed)"/>
+    <path d="M43 33 L50 44 L42 42 Z" fill="url(#ltRed)"/>
+    <path d="M36 4 Q45 16 43 39 H29 Q27 16 36 4 Z" fill="url(#ltBody)" stroke="#6f86ab" stroke-width="1.2"/>
+    <path d="M36 4 Q41 11 42 19 H30 Q31 11 36 4 Z" fill="url(#ltRed)"/>
+    <circle cx="36" cy="28" r="5.2" fill="url(#ltGlass)" stroke="#e8f4ff" stroke-width="1.6"/>
+    <circle cx="34.6" cy="26.6" r="1.4" fill="#ffffff" opacity=".9"/>
+    <rect x="29" y="35" width="14" height="3" rx="1.5" fill="#7f99bf"/>
+    <path d="M32.5 13 Q31.5 23 31.5 35" stroke="#ffffff" stroke-width="1.5" opacity=".65" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

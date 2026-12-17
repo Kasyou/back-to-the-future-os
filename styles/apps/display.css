@@ -1,0 +1,333 @@
+/* ============================================================
+   显示属性 — 三套主题预览与切换
+   ============================================================ */
+
+.dp-app {
+  container-type: inline-size;
+  overflow: hidden;
+  color: var(--os-text);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--os-accent) 9%, transparent), transparent 130px);
+}
+
+.dp-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 14px 4px;
+}
+
+/* ---------- 模拟小显示器 ---------- */
+
+.dp-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dp-monitor {
+  width: min(182px, 70%);
+  padding: 7px 7px 0;
+  background: linear-gradient(180deg, #ffffff 0%, #dbe4f0 40%, #9fb2cc 100%);
+  border: 1px solid #5f789c;
+  border-radius: 10px 10px 6px 6px;
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 8px rgba(0, 20, 60, 0.3);
+}
+
+.dp-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #2b6ed5;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid #0c1c3a;
+  border-radius: 4px;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.25s ease;
+}
+
+.dp-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.06) 30%, transparent 48%);
+}
+
+.dp-mini-window {
+  position: absolute;
+  left: 9%;
+  top: 14%;
+  width: 46%;
+  overflow: hidden;
+  background: #ece9d8;
+  border: 1.5px solid #0054e3;
+  border-radius: 4px 4px 2px 2px;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.35);
+}
+
+.dp-mini-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 3px 2px 5px;
+  background: linear-gradient(180deg, #4aa3ff, #0058e6);
+}
+
+.dp-mini-titlebar > span:first-child {
+  width: 34%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 2px;
+}
+
+.dp-mini-dots {
+  display: flex;
+  gap: 1.5px;
+}
+
+.dp-mini-dots i {
+  width: 4px;
+  height: 4px;
+  background: #ffffff;
+  border-radius: 1px;
+  opacity: 0.9;
+}
+
+.dp-mini-dots i:last-child {
+  background: #ff6a52;
+}
+
+.dp-mini-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.dp-mini-body i {
+  display: block;
+  height: 3px;
+  background: rgba(20, 50, 110, 0.35);
+  border-radius: 2px;
+}
+
+.dp-mini-body i:nth-child(1) { width: 82%; }
+.dp-mini-body i:nth-child(2) { width: 64%; }
+.dp-mini-body i:nth-child(3) { width: 74%; background: rgba(74, 163, 255, 0.75); }
+
+.dp-mini-taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 8px;
+  padding: 0 2px;
+  background: linear-gradient(180deg, #3f8cf3, #1c4fc4);
+}
+
+.dp-mini-taskbar i {
+  display: block;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 2px;
+}
+
+.dp-mini-taskbar i:first-child {
+  width: 18%;
+  background: #6fe07a;
+}
+
+.dp-mini-taskbar i:last-child {
+  width: 26%;
+  opacity: 0.55;
+}
+
+.dp-monitor-chin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 0 4px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #44597a;
+}
+
+.dp-monitor-led {
+  width: 6px;
+  height: 6px;
+  background: #4ff0ff;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #4ff0ff;
+}
+
+.dp-monitor-stand {
+  width: 38px;
+  height: 12px;
+  background: linear-gradient(180deg, #9fb2cc, #7088a8);
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+}
+
+.dp-monitor-base {
+  width: 110px;
+  height: 6px;
+  background: linear-gradient(180deg, #dfe7f2, #8da2c0);
+  border: 1px solid #5f789c;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 2px 4px rgba(0, 20, 60, 0.25);
+}
+
+.dp-caption {
+  margin: 0 0 5px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--os-text-muted);
+}
+
+.dp-caption b {
+  color: var(--os-text);
+}
+
+/* ---------- 主题单选列表 ---------- */
+
+.dp-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dp-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 8px;
+  cursor: pointer;
+  background: var(--os-surface);
+  border: 1px solid var(--os-border);
+  border-radius: var(--mat-card-radius);
+  box-shadow: var(--mat-card-shadow);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.dp-option:hover {
+  border-color: color-mix(in srgb, var(--os-accent) 55%, var(--os-border));
+}
+
+.dp-option.is-selected {
+  background: color-mix(in srgb, var(--os-accent) 8%, var(--os-surface));
+  border-color: var(--os-accent);
+  box-shadow: 0 0 0 1px var(--os-accent), var(--mat-card-shadow);
+}
+
+.dp-radio {
+  position: relative;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin: 2px 0 0;
+  cursor: pointer;
+  background: var(--os-input-bg);
+  border: 1px solid var(--os-input-border);
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.dp-radio:checked {
+  border-color: var(--os-accent);
+}
+
+.dp-radio:checked::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  background: radial-gradient(circle at 35% 30%, #ffffff, var(--os-accent) 55%, color-mix(in srgb, var(--os-accent) 70%, #000000));
+  border-radius: 50%;
+}
+
+.dp-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dp-option-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dp-option-name em {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  color: #ffffff;
+  vertical-align: 1px;
+  background: linear-gradient(180deg, var(--os-accent-2), var(--os-accent));
+  border-radius: 999px;
+}
+
+.dp-option-tagline {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--os-accent);
+}
+
+.dp-option-desc {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--os-text-muted);
+}
+
+.dp-swatches {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.dp-swatches i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.dp-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--os-border);
+  background: color-mix(in srgb, var(--os-surface) 40%, transparent);
+}
+
+.dp-actions .os-btn {
+  min-width: 72px;
+}
+
+@container (max-width: 420px) {
+  .dp-swatches {
+    display: none;
+  }
+
+  .dp-monitor {
+    width: min(200px, 82%);
+  }
+}

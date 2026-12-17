@@ -1,0 +1,28 @@
+// ============================================================
+// BackToTheFuture OS 2026 — scripts/apps/registry.js
+// 全部 8 个 v1 应用的元数据注册与统一挂载表
+// ============================================================
+
+import { app as timecheck } from './timecheck.js';
+import { app as butler } from './butler.js';
+import { app as lunarTravel } from './lunar-travel.js';
+import { app as skycar } from './skycar.js';
+import { app as futurenet } from './futurenet.js';
+import { app as recycle } from './recycle.js';
+import { app as display } from './display.js';
+import { app as about } from './about.js';
+
+export const registry = [
+  timecheck,
+  butler,
+  lunarTravel,
+  skycar,
+  futurenet,
+  recycle,
+  display,
+  about,
+];
+
+export function getApp(id) {
+  return registry.find((app) => app.id === id) || null;
+}

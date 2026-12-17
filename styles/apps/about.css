@@ -1,0 +1,140 @@
+/* ============================================================
+   关于本机 — 系统属性小窗口
+   ============================================================ */
+
+.ab-app {
+  container-type: inline-size;
+  color: var(--os-text);
+  background: linear-gradient(180deg, rgba(60, 140, 255, 0.14), transparent 120px);
+}
+
+.ab-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--os-border);
+  background: linear-gradient(135deg, rgba(36, 94, 219, 0.16), rgba(80, 200, 255, 0.08));
+}
+
+.ab-logo {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 3px 4px rgba(0, 30, 80, 0.35));
+}
+
+.ab-head-text {
+  min-width: 0;
+}
+
+.ab-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, var(--os-text) 30%, var(--os-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ab-version {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--os-accent);
+}
+
+.ab-tagline {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--os-text-muted);
+}
+
+.ab-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 4px;
+}
+
+.ab-section {
+  padding: 9px 11px 10px;
+  background: var(--os-surface);
+  border: 1px solid var(--os-border);
+  border-radius: var(--mat-card-radius);
+  box-shadow: var(--mat-card-shadow);
+}
+
+.ab-section-title {
+  margin-bottom: 7px;
+  padding-bottom: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--os-accent);
+  border-bottom: 1px dashed var(--os-border);
+}
+
+.ab-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+}
+
+.ab-spec {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ab-spec dt {
+  font-weight: 700;
+  color: var(--os-text-muted);
+}
+
+.ab-spec dd {
+  margin: 0;
+  color: var(--os-text);
+}
+
+.ab-copy {
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--os-text);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ab-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--os-border);
+  background: color-mix(in srgb, var(--os-surface) 38%, transparent);
+}
+
+@container (max-width: 360px) {
+  .ab-spec {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ab-title {
+    font-size: 17px;
+  }
+
+  .ab-tagline {
+    display: none;
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="电源">
+  <defs>
+    <radialGradient id="pwRed" cx=".35" cy=".28" r=".9">
+      <stop offset="0" stop-color="#ffd6cf"/>
+      <stop offset=".22" stop-color="#ff7a66"/>
+      <stop offset=".58" stop-color="#e02424"/>
+      <stop offset="1" stop-color="#7c0c0c"/>
+    </radialGradient>
+    <radialGradient id="pwShadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#061a3a" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#061a3a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="57" rx="20" ry="4.5" fill="url(#pwShadow)"/>
+  <circle cx="32" cy="31" r="22" fill="url(#pwRed)" stroke="#7a0d0d" stroke-width="1.6"/>
+  <ellipse cx="24" cy="17" rx="10" ry="4.6" fill="#ffffff" opacity=".55" transform="rotate(-24 24 17)"/>
+  <path d="M13 37 Q16 46 26 50" stroke="#ffd9d1" stroke-width="1.8" fill="none" opacity=".5" stroke-linecap="round"/>
+  <path d="M23 21.5 A13.5 13.5 0 1 0 41 21.5" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M32 15 V31" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M23 20.5 A13.5 13.5 0 0 0 19.5 35" fill="none" stroke="#ffd9d1" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+</svg>

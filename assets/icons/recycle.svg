@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="回收站">
+  <defs>
+    <linearGradient id="rcBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6f8ff" stop-opacity=".96"/>
+      <stop offset=".4" stop-color="#8fd4f5" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#3b8fd8" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="rcRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#bfe4f7"/>
+      <stop offset="1" stop-color="#5aa3d8"/>
+    </linearGradient>
+    <radialGradient id="rcShadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#061a3a" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#061a3a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="58" rx="20" ry="4" fill="url(#rcShadow)"/>
+  <path d="M17 22 H47 L43.5 53 Q43.2 56 40 56 H24 Q20.8 56 20.5 53 Z" fill="url(#rcBody)" stroke="#2e74b8" stroke-width="1.4"/>
+  <path d="M34 23 H44 L42 49 Q38 51 34 50 Z" fill="#1c5fb5" opacity=".18"/>
+  <path d="M25 23 L34 23 L26 55 H22.5 Z" fill="#ffffff" opacity=".38"/>
+  <path d="M39 23 L42 23 L39.5 49 L37 50 Z" fill="#ffffff" opacity=".2"/>
+  <rect x="14" y="15" width="36" height="8" rx="4" fill="url(#rcRim)" stroke="#2e74b8" stroke-width="1.4"/>
+  <rect x="17.5" y="16.4" width="24" height="2.2" rx="1.1" fill="#ffffff" opacity=".85"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".95">
+    <path d="M24 37 A8.5 8.5 0 0 1 38.5 32.5"/>
+    <path d="M40.5 38.5 A8.5 8.5 0 0 1 26 43"/>
+  </g>
+  <path d="M38.8 28 L39.8 33 L34.8 32.6 Z" fill="#ffffff"/>
+  <path d="M25.2 47 L24.2 42 L29.2 42.4 Z" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="开始">
+  <defs>
+    <linearGradient id="stTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6f6ff"/>
+      <stop offset=".55" stop-color="#39a8ff"/>
+      <stop offset="1" stop-color="#1666e0"/>
+    </linearGradient>
+    <linearGradient id="stRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe0f8"/>
+      <stop offset=".45" stop-color="#ff5ecf"/>
+      <stop offset="1" stop-color="#a02fe0"/>
+    </linearGradient>
+    <linearGradient id="stBottom" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset=".5" stop-color="#ffb02e"/>
+      <stop offset="1" stop-color="#ff6a2a"/>
+    </linearGradient>
+    <linearGradient id="stLeft" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#d9ffe9"/>
+      <stop offset=".5" stop-color="#3fdc9a"/>
+      <stop offset="1" stop-color="#0fa88a"/>
+    </linearGradient>
+    <radialGradient id="stGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#bfe9ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#bfe9ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#stGlow)" opacity=".8"/>
+  <path d="M32 5 L41.5 24.5 L32 32 L22.5 24.5 Z" fill="url(#stTop)" stroke="#e8fbff" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M59 32 L39.5 41.5 L32 32 L39.5 22.5 Z" fill="url(#stRight)" stroke="#ffe8fa" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M32 59 L22.5 39.5 L32 32 L41.5 39.5 Z" fill="url(#stBottom)" stroke="#fff6d6" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M5 32 L24.5 22.5 L32 32 L24.5 41.5 Z" fill="url(#stLeft)" stroke="#e2fff1" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="8" fill="#ffffff" opacity=".28"/>
+  <circle cx="32" cy="32" r="4.6" fill="#ffffff"/>
+  <path d="M32 9 L37.5 23" stroke="#ffffff" stroke-width="1.4" opacity=".7" stroke-linecap="round"/>
+  <path d="M28 41.5 L32 55" stroke="#ffffff" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>
+  <circle cx="52" cy="12" r="1.8" fill="#ffffff" opacity=".85"/>
+  <circle cx="11" cy="50" r="1.5" fill="#ffffff" opacity=".7"/>
+</svg>

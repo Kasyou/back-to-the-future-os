@@ -1,0 +1,15 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Python (本地预览服务器)
+__pycache__/
+*.pyc
+
+# Logs / 临时文件
+*.log
+*.tmp
