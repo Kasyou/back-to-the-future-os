@@ -1,0 +1,822 @@
+/* ============================================================
+   全息通讯 2003 — MSN Messenger / QQ 2003 分栏 × 全息蓝光玻璃
+   ============================================================ */
+
+.holo-app {
+  container-type: inline-size;
+  position: relative;
+  color: #d9f6ff;
+  font-family: Tahoma, Verdana, "Microsoft YaHei", sans-serif;
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 225, 255, 0.032) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 72% 0%, rgba(40, 150, 220, 0.28) 0%, transparent 58%),
+    linear-gradient(180deg, #071a34 0%, #051326 48%, #030b19 100%);
+}
+
+.holo-app *,
+.holo-app *::before,
+.holo-app *::after {
+  box-sizing: border-box;
+}
+
+.hm-layout {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---------- 左侧联系人列表 ---------- */
+
+.hm-side {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 196px;
+  min-width: 0;
+  min-height: 0;
+  background: linear-gradient(180deg, rgba(8, 40, 78, 0.86) 0%, rgba(4, 20, 46, 0.94) 100%);
+  border-right: 1px solid rgba(95, 210, 255, 0.36);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.hm-side-head {
+  flex-shrink: 0;
+  padding: 8px 10px 7px;
+  background:
+    linear-gradient(180deg, rgba(180, 240, 255, 0.26) 0%, rgba(60, 145, 210, 0.18) 45%, rgba(10, 40, 80, 0.2) 100%);
+  border-bottom: 1px solid rgba(110, 215, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.hm-brand-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #dffbff;
+  text-shadow: 0 0 8px rgba(80, 215, 255, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hm-brand-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6eff9b;
+  box-shadow: 0 0 8px #6eff9b;
+  animation: hm-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes hm-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.85); }
+}
+
+.hm-brand-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 9px;
+  color: #84b8d2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hm-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 7px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #2a8db8 #061426;
+}
+
+.hm-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 7px;
+  font-family: inherit;
+  color: #c9efff;
+  text-align: left;
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(34, 96, 152, 0.26) 0%, rgba(12, 46, 88, 0.3) 100%);
+  border: 1px solid rgba(90, 175, 225, 0.26);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.hm-contact:hover {
+  background: linear-gradient(180deg, rgba(50, 130, 195, 0.34) 0%, rgba(18, 62, 112, 0.38) 100%);
+  border-color: rgba(130, 225, 255, 0.5);
+}
+
+.hm-contact.is-active {
+  color: #f2fdff;
+  background: linear-gradient(90deg, rgba(55, 190, 250, 0.34) 0%, rgba(35, 108, 208, 0.22) 100%);
+  border-color: #7fe9ff;
+  box-shadow: 0 0 10px rgba(70, 210, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- 全息蓝光扫描头像 + 在线绿点 ---------- */
+
+.hm-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+}
+
+.hm-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f2ffff;
+  background: radial-gradient(circle at 36% 28%, #d2fbff 0%, #4ac7f2 38%, #1c6fbe 70%, #082e6b 100%);
+  border: 1px solid rgba(185, 245, 255, 0.78);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(70, 210, 255, 0.55), inset 0 0 10px rgba(170, 247, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  text-shadow: 0 1px 2px rgba(0, 20, 55, 0.65);
+}
+
+.hm-avatar[data-theme="teal"] {
+  background: radial-gradient(circle at 36% 28%, #ddfff7 0%, #47ddc7 38%, #128a97 70%, #053a5c 100%);
+}
+
+.hm-avatar[data-theme="gold"] {
+  background: radial-gradient(circle at 36% 28%, #fff6c8 0%, #ffd166 32%, #35b9d8 68%, #0a3f7c 100%);
+}
+
+.hm-avatar::before {
+  content: "";
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  top: -45%;
+  height: 42%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(210, 252, 255, 0.72), rgba(255, 255, 255, 0));
+  transform: skewY(-10deg);
+  animation: hm-scan 2.8s linear infinite;
+  pointer-events: none;
+}
+
+.hm-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0 1px, transparent 1px 3px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+@keyframes hm-scan {
+  0% { top: -45%; }
+  100% { top: 115%; }
+}
+
+.hm-avatar-glyph {
+  position: relative;
+  z-index: 1;
+}
+
+.hm-online-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  background: #6bff97;
+  border: 2px solid #06203a;
+  border-radius: 50%;
+  box-shadow: 0 0 7px #6bff97;
+}
+
+.hm-online-dot--inline {
+  position: static;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-width: 1px;
+  flex-shrink: 0;
+}
+
+.hm-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hm-contact-name {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hm-contact-sign,
+.hm-contact-preview {
+  font-size: 9px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hm-contact-sign {
+  color: #86bbd6;
+}
+
+.hm-contact-preview {
+  color: #5f93ad;
+}
+
+.hm-side-foot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 6px 9px;
+  font-size: 9px;
+  color: #6ea8c6;
+  border-top: 1px solid rgba(90, 180, 230, 0.22);
+  background: rgba(3, 14, 30, 0.55);
+}
+
+/* ---------- 右侧聊天区 ---------- */
+
+.hm-chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  background: linear-gradient(180deg, rgba(7, 29, 56, 0.78) 0%, rgba(4, 14, 32, 0.92) 100%);
+}
+
+.hm-chat-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  flex-shrink: 0;
+  padding: 7px 9px;
+  background: linear-gradient(180deg, rgba(58, 140, 205, 0.42) 0%, rgba(16, 62, 118, 0.36) 100%);
+  border-bottom: 1px solid rgba(105, 215, 255, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.hm-back {
+  display: none;
+  flex-shrink: 0;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  color: #d9f8ff;
+  white-space: nowrap;
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(210, 246, 255, 0.32), rgba(60, 130, 190, 0.34));
+  border: 1px solid rgba(150, 230, 255, 0.5);
+  border-radius: 999px;
+}
+
+.hm-peer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+.hm-peer .hm-avatar-wrap {
+  width: 34px;
+  height: 34px;
+}
+
+.hm-peer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.hm-peer-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f0fcff;
+  text-shadow: 0 0 8px rgba(80, 210, 255, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hm-peer-sign {
+  font-size: 9px;
+  color: #92c6df;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hm-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.hm-tool-btn {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  color: #dcf9ff;
+  white-space: nowrap;
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(222, 248, 255, 0.36) 0%, rgba(60, 130, 190, 0.34) 100%);
+  border: 1px solid rgba(150, 230, 255, 0.5);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58), 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: filter 0.12s ease, transform 0.1s ease;
+}
+
+.hm-tool-btn:hover:not(:disabled) {
+  filter: brightness(1.14);
+}
+
+.hm-tool-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.hm-tool-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.hm-tool-btn--nudge {
+  color: #fff7c8;
+  border-color: rgba(255, 222, 125, 0.62);
+}
+
+/* ---------- 聊天记录气泡 ---------- */
+
+.hm-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 10px 10px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #2a8db8 #061426;
+}
+
+.hm-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.hm-msg--me {
+  flex-direction: row-reverse;
+}
+
+.hm-msg--system {
+  justify-content: center;
+}
+
+.hm-msg-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #eaffff;
+  background: radial-gradient(circle at 35% 30%, #c6faff 0%, #2da6e6 50%, #0c3670 100%);
+  border: 1px solid rgba(180, 245, 255, 0.65);
+  border-radius: 50%;
+  box-shadow: 0 0 7px rgba(70, 210, 255, 0.4);
+}
+
+.hm-msg-avatar[data-theme="teal"] {
+  background: radial-gradient(circle at 35% 30%, #d9fff8 0%, #3fd6c4 50%, #07506f 100%);
+}
+
+.hm-msg-avatar[data-theme="gold"] {
+  background: radial-gradient(circle at 35% 30%, #fff5c4 0%, #ffd166 45%, #12639a 100%);
+  color: #102a4a;
+}
+
+.hm-msg--me .hm-msg-avatar {
+  color: #3c2200;
+  background: radial-gradient(circle at 35% 30%, #fff7c8 0%, #ffb64a 50%, #9b5a12 100%);
+  border-color: rgba(255, 230, 160, 0.8);
+}
+
+.hm-msg-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 78%;
+}
+
+.hm-msg--me .hm-msg-body {
+  align-items: flex-end;
+}
+
+.hm-msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8.5px;
+  color: #7aaac4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.hm-bubble {
+  max-width: 100%;
+  padding: 6px 9px 7px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #e6fbff;
+  word-break: break-word;
+  white-space: pre-wrap;
+  text-shadow: 0 1px 1px rgba(0, 10, 30, 0.4);
+  background: linear-gradient(180deg, rgba(32, 105, 165, 0.55) 0%, rgba(12, 56, 105, 0.68) 100%);
+  border: 1px solid rgba(110, 215, 255, 0.32);
+  border-radius: 4px 12px 12px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.hm-msg--me .hm-bubble {
+  background: linear-gradient(180deg, rgba(60, 160, 215, 0.55) 0%, rgba(24, 88, 155, 0.68) 100%);
+  border-color: rgba(160, 235, 255, 0.45);
+  border-radius: 12px 4px 12px 12px;
+}
+
+.hm-msg--system .hm-bubble {
+  padding: 3px 10px;
+  font-size: 9.5px;
+  color: #bfefff;
+  text-align: center;
+  text-shadow: none;
+  background: rgba(10, 40, 70, 0.66);
+  border-color: rgba(100, 200, 240, 0.28);
+  border-radius: 999px;
+  white-space: normal;
+}
+
+.hm-msg--glitch .hm-bubble {
+  font-family: var(--font-mono);
+  color: #ffd6a8;
+  text-shadow: 0 0 6px rgba(255, 140, 60, 0.5);
+  background: rgba(60, 25, 10, 0.58);
+  border-color: rgba(255, 170, 90, 0.55);
+}
+
+.hm-msg--coupon .hm-bubble {
+  background: linear-gradient(145deg, rgba(255, 225, 140, 0.22) 0%, rgba(40, 110, 170, 0.42) 100%);
+  border: 1px dashed rgba(255, 225, 150, 0.68);
+  border-radius: 10px;
+  box-shadow: inset 0 0 16px rgba(255, 220, 120, 0.12), 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.hm-msg--post-card .hm-bubble {
+  background: linear-gradient(145deg, rgba(80, 210, 255, 0.24) 0%, rgba(18, 75, 135, 0.56) 100%);
+  border-color: rgba(130, 235, 255, 0.56);
+  border-radius: 10px;
+}
+
+.hm-coupon-tag {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffe9a8;
+  background: rgba(255, 225, 140, 0.2);
+  border: 1px solid rgba(255, 225, 150, 0.5);
+  border-radius: 999px;
+}
+
+.hm-coupon-tag--blog {
+  color: #bff6ff;
+  background: rgba(80, 210, 255, 0.18);
+  border-color: rgba(130, 235, 255, 0.5);
+}
+
+.hm-action-btn {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin-top: 5px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #042033;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  background: linear-gradient(180deg, #d9fbff 0%, #5bdcf8 45%, #1a8dd2 100%);
+  border: 1px solid #d2f9ff;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 6px rgba(0, 150, 220, 0.35);
+  transition: filter 0.12s ease, transform 0.1s ease;
+}
+
+.hm-action-btn:hover {
+  filter: brightness(1.08);
+}
+
+.hm-action-btn:active {
+  transform: translateY(1px);
+}
+
+/* ---------- 乱码抖动覆盖层 ---------- */
+
+.hm-glitch-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(120, 240, 255, 0.09) 0 2px, transparent 2px 5px);
+}
+
+.hm-glitch-overlay span {
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffd38c;
+  text-shadow: 0 0 12px rgba(255, 150, 60, 0.8);
+  background: rgba(20, 8, 4, 0.64);
+  border: 1px solid rgba(255, 180, 100, 0.5);
+  transform: rotate(-2deg);
+}
+
+.holo-app.is-glitching .hm-glitch-overlay {
+  display: flex;
+}
+
+.holo-app.is-glitching .hm-messages {
+  animation: hm-glitch-shake 0.11s steps(2) infinite;
+  filter: hue-rotate(-25deg) saturate(1.45);
+}
+
+.holo-app.is-glitching .hm-chat-head {
+  filter: hue-rotate(-25deg);
+}
+
+@keyframes hm-glitch-shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3px, 1px) skewX(1deg); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, -1px) skewX(-1deg); }
+  100% { transform: translate(3px, 1px); }
+}
+
+/* ---------- 快捷回复、输入栏 ---------- */
+
+.hm-quick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 6px 10px 4px;
+  background: rgba(5, 20, 42, 0.55);
+  border-top: 1px solid rgba(90, 190, 235, 0.22);
+}
+
+.hm-quick-label {
+  margin-right: 2px;
+  font-size: 9px;
+  color: #6fa9c5;
+  white-space: nowrap;
+}
+
+.hm-quick-btn {
+  padding: 4px 9px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #d9f8ff;
+  text-align: left;
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(200, 245, 255, 0.2) 0%, rgba(40, 105, 160, 0.3) 100%);
+  border: 1px solid rgba(110, 215, 255, 0.42);
+  border-radius: 999px;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.hm-quick-btn:hover:not(:disabled) {
+  background: rgba(70, 180, 230, 0.28);
+  border-color: #8deeff;
+}
+
+.hm-quick-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.hm-quick-hint {
+  font-size: 9px;
+  color: #5c96b4;
+}
+
+.hm-form {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 7px 10px 9px;
+  background: rgba(4, 16, 34, 0.82);
+  border-top: 1px solid rgba(90, 190, 235, 0.28);
+}
+
+.hm-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 11.5px;
+  color: #e9fcff;
+  background: rgba(2, 12, 26, 0.8);
+  border: 1px solid rgba(100, 200, 240, 0.45);
+  border-radius: 999px;
+  outline: none;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.hm-input::placeholder {
+  color: #6c9cb5;
+}
+
+.hm-input:focus {
+  border-color: #8fefff;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55), 0 0 8px rgba(80, 210, 255, 0.3);
+}
+
+.hm-send {
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: #042033;
+  cursor: pointer;
+  background: linear-gradient(180deg, #e6fdff 0%, #6fe2fb 45%, #218fd4 100%);
+  border: 1px solid #d4faff;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 7px rgba(0, 170, 230, 0.35);
+}
+
+.hm-send:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- 窗口抖动 Nudge：当前窗口外框 0.45s 高频抖动 ---------- */
+
+.window-frame.is-holo-nudging {
+  animation: hm-window-nudge 0.45s linear both;
+}
+
+@keyframes hm-window-nudge {
+  0%, 100% { transform: translate(0, 0); }
+  8% { transform: translate(-8px, -5px); }
+  16% { transform: translate(7px, 5px); }
+  24% { transform: translate(-6px, 4px); }
+  32% { transform: translate(7px, -4px); }
+  40% { transform: translate(-5px, -5px); }
+  48% { transform: translate(6px, 3px); }
+  56% { transform: translate(-7px, 2px); }
+  64% { transform: translate(5px, -3px); }
+  72% { transform: translate(-4px, 4px); }
+  80% { transform: translate(4px, -2px); }
+  88% { transform: translate(-2px, 2px); }
+}
+
+/* ---------- 窄容器 / 移动端：联系人列表 ↔ 聊天区切换 ---------- */
+
+@container (max-width: 540px) {
+  .hm-side {
+    flex: 1 1 auto;
+    width: 100%;
+    border-right: none;
+  }
+
+  .hm-chat {
+    display: none;
+  }
+
+  .holo-app[data-pane="chat"] .hm-side {
+    display: none;
+  }
+
+  .holo-app[data-pane="chat"] .hm-chat {
+    display: flex;
+  }
+
+  .hm-back {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hm-chat-head {
+    padding: 6px 7px;
+    gap: 5px;
+  }
+
+  .hm-peer {
+    flex: 1 1 110px;
+    gap: 6px;
+  }
+
+  .hm-peer .hm-avatar-wrap {
+    width: 30px;
+    height: 30px;
+  }
+
+  .hm-peer-name {
+    font-size: 11px;
+  }
+
+  .hm-tools {
+    gap: 4px;
+  }
+
+  .hm-tool-btn {
+    padding: 4px 7px;
+    font-size: 9.5px;
+  }
+
+  .hm-msg-body {
+    max-width: 86%;
+  }
+
+  .hm-messages {
+    padding: 8px 8px 5px;
+  }
+
+  .hm-quick {
+    padding: 5px 8px 4px;
+  }
+
+  .hm-form {
+    padding: 6px 8px 8px;
+  }
+
+  .hm-glitch-overlay span {
+    font-size: 10px;
+    max-width: calc(100% - 20px);
+    text-align: center;
+  }
+}

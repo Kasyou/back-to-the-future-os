@@ -1,0 +1,464 @@
+/* ============================================================
+   经典扫雷 · 量子排雷 2026 — 2001–2003 凸起 3D 灰格 + 红色七段 LED
+   ============================================================ */
+
+.ms-app {
+  container-type: inline-size;
+  position: relative;
+  color: #1c1c1c;
+  font-family: Tahoma, Verdana, "Microsoft YaHei", sans-serif;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #dad7ce 0%, #c9c6bc 100%);
+}
+
+.ms-app *,
+.ms-app *::before,
+.ms-app *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- 顶部标题与难度 ---------- */
+
+.ms-top {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 7px 10px 6px;
+  background: linear-gradient(180deg, #f2f7ff 0%, #cfddee 48%, #a5bdd8 100%);
+  border-bottom: 1px solid #6d87a8;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.ms-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+.ms-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #0e2f5c;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.ms-subtitle {
+  font-size: 10px;
+  font-weight: 700;
+  color: #34577c;
+  white-space: nowrap;
+}
+
+.ms-diffs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ms-diff-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 4px 6px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #1b2f4a;
+  white-space: nowrap;
+  cursor: pointer;
+  background: linear-gradient(180deg, #ffffff 0%, #e9e9e1 50%, #cfcfc3 100%);
+  border: 1px solid #7c8798;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #9a9a8e;
+}
+
+.ms-diff-btn:hover {
+  filter: brightness(1.04);
+}
+
+.ms-diff-btn.is-active {
+  color: #042033;
+  background: linear-gradient(180deg, #c9f3ff 0%, #7ed4f2 50%, #3aa3d8 100%);
+  border-color: #1b6e9e;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.82), 0 0 0 1px rgba(80, 200, 250, 0.35);
+}
+
+.ms-diff-btn:focus-visible,
+.ms-mode-btn:focus-visible,
+.ms-face:focus-visible {
+  outline: 2px dotted #245edb;
+  outline-offset: 2px;
+}
+
+/* ---------- HUD：红色七段 LED + 居中笑脸 ---------- */
+
+.ms-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  margin: 9px 12px 0;
+  padding: 7px 10px;
+  background: #bdb9ae;
+  border-top: 2px solid #7f7b70;
+  border-left: 2px solid #7f7b70;
+  border-right: 2px solid #f7f5ee;
+  border-bottom: 2px solid #f7f5ee;
+  box-shadow: inset 1px 1px 0 #8f8b80, inset -1px -1px 0 #e8e5dc;
+}
+
+.ms-led {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 72px;
+  padding: 3px 6px 4px;
+  background: #120b0b;
+  border: 2px inset #6c6a63;
+  border-radius: 2px;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.9);
+}
+
+.ms-led-label {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.16em;
+  color: #a3655f;
+}
+
+.ms-led-digits {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ms-led-digit {
+  display: block;
+  width: 15px;
+  height: 25px;
+  overflow: visible;
+  filter: drop-shadow(0 0 2px rgba(255, 50, 40, 0.7));
+}
+
+.ms-seg {
+  fill: rgba(255, 65, 50, 0.1);
+}
+
+.ms-seg.is-on {
+  fill: #ff342b;
+  filter: drop-shadow(0 0 2.5px rgba(255, 60, 45, 0.95));
+}
+
+.ms-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  cursor: pointer;
+  background: linear-gradient(180deg, #ffffff 0%, #efeee6 45%, #c9c8bc 100%);
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #77736a;
+  border-bottom: 2px solid #77736a;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), inset 0 0 0 1px #d9d6ca;
+}
+
+.ms-face:hover {
+  filter: brightness(1.04);
+}
+
+.ms-face:active {
+  border-top-color: #77736a;
+  border-left-color: #77736a;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+  transform: translateY(1px);
+}
+
+.ms-face-glyph {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.ms-face[data-face="dead"] {
+  background: linear-gradient(180deg, #ffe0da 0%, #f0a79c 60%, #cf6f63 100%);
+}
+
+.ms-face[data-face="win"] {
+  background: linear-gradient(180deg, #fff7c2 0%, #ffe27a 55%, #e4b84a 100%);
+  box-shadow: 0 0 10px rgba(255, 210, 80, 0.6), 0 2px 4px rgba(0, 0, 0, 0.28);
+}
+
+.ms-face-ring {
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(60, 80, 110, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ---------- 工具栏：模式切换 + 最佳纪录 ---------- */
+
+.ms-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  flex-shrink: 0;
+  padding: 7px 12px 4px;
+}
+
+.ms-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b2b46;
+  cursor: pointer;
+  background: linear-gradient(180deg, #e9fbff 0%, #a9e4f7 45%, #5bb8dc 100%);
+  border: 1px solid #2a7da8;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 5px rgba(20, 80, 120, 0.3);
+}
+
+.ms-mode-btn.is-flag {
+  color: #4a2a00;
+  background: linear-gradient(180deg, #fff4c7 0%, #ffd76a 45%, #e8a52c 100%);
+  border-color: #a86a12;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 9px rgba(255, 190, 60, 0.45), 0 2px 5px rgba(120, 70, 0, 0.28);
+}
+
+.ms-mode-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.ms-best {
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #3d464f;
+  white-space: nowrap;
+  background: #e6e3d8;
+  border: 1px inset #b5b1a5;
+}
+
+/* ---------- 棋盘与 3D 凸起灰格 ---------- */
+
+.ms-board-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 10px 2px;
+  overflow: hidden;
+}
+
+.ms-board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 9), var(--cell, 26px));
+  grid-template-rows: repeat(var(--rows, 9), var(--cell, 26px));
+  gap: 1px;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 3px;
+  background: #8d897e;
+  border-top: 2px solid #747066;
+  border-left: 2px solid #747066;
+  border-right: 2px solid #f4f2ea;
+  border-bottom: 2px solid #f4f2ea;
+  box-shadow: inset 1px 1px 0 #6c685f;
+}
+
+.ms-cell {
+  display: grid;
+  place-items: center;
+  width: var(--cell, 26px);
+  height: var(--cell, 26px);
+  padding: 0;
+  overflow: hidden;
+  font-family: "Lucida Console", Consolas, "Courier New", monospace;
+  font-size: calc(var(--cell, 26px) * 0.56);
+  font-weight: 700;
+  line-height: 1;
+  color: #111111;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(135deg, #f6f4ec 0%, #e3e0d5 44%, #c9c5b7 100%);
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #858176;
+  border-bottom: 2px solid #858176;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.ms-cell:hover:not(:disabled):not(.is-revealed) {
+  filter: brightness(1.06);
+}
+
+.ms-cell:active:not(:disabled):not(.is-revealed) {
+  border-top-color: #858176;
+  border-left-color: #858176;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+.ms-cell:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.ms-cell.is-revealed {
+  cursor: default;
+  background: #d7d3c6;
+  border: 1px solid #9a9689;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.ms-cell.is-revealed:not(.is-mine):not(.is-wrong) {
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0 2px, transparent 2px 5px), #d7d3c6;
+}
+
+.ms-cell.ms-n1 { color: #0b2fd6; }
+.ms-cell.ms-n2 { color: #127a1e; }
+.ms-cell.ms-n3 { color: #ce1616; }
+.ms-cell.ms-n4 { color: #14146f; }
+.ms-cell.ms-n5 { color: #7d1616; }
+.ms-cell.ms-n6 { color: #0e7a7a; }
+.ms-cell.ms-n7 { color: #111111; }
+.ms-cell.ms-n8 { color: #5b5b5b; }
+
+.ms-cell.is-flagged,
+.ms-cell.is-question {
+  font-size: calc(var(--cell, 26px) * 0.56);
+}
+
+.ms-cell.is-flagged {
+  color: #7a2f00;
+}
+
+.ms-cell.is-question {
+  color: #0e3f9a;
+  background: linear-gradient(135deg, #f4f1e8, #d6d1c2);
+}
+
+.ms-cell.is-mine {
+  color: #1b1b1b;
+  font-size: calc(var(--cell, 26px) * 0.58);
+  background: #ddd9cc;
+}
+
+.ms-cell.is-exploded {
+  background: radial-gradient(circle at 50% 50%, #ffb199 0%, #ff3b30 62%, #b71c1c 100%);
+  border-color: #8f100c;
+  box-shadow: inset 0 0 6px rgba(255, 240, 200, 0.45);
+}
+
+.ms-cell.is-wrong {
+  font-size: calc(var(--cell, 26px) * 0.5);
+  color: #c62828;
+  background: #f3d6d1;
+}
+
+.ms-hint {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 2px 12px 8px;
+  overflow: hidden;
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: #55534c;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 窄容器（最小窗口 340px / 移动端 390px） ---------- */
+
+@container (max-width: 430px) {
+  .ms-top {
+    padding: 6px 8px 5px;
+    gap: 4px;
+  }
+
+  .ms-title-row {
+    gap: 1px 6px;
+  }
+
+  .ms-title {
+    font-size: 10px;
+  }
+
+  .ms-subtitle {
+    font-size: 9.5px;
+  }
+
+  .ms-diff-btn {
+    padding: 5px 5px;
+    font-size: 10px;
+  }
+
+  .ms-hud {
+    margin: 7px 8px 0;
+    padding: 6px 8px;
+  }
+
+  .ms-led {
+    min-width: 66px;
+    padding: 3px 5px;
+  }
+
+  .ms-led-digit {
+    width: 13px;
+    height: 22px;
+  }
+
+  .ms-face {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ms-face-glyph {
+    font-size: 20px;
+  }
+
+  .ms-toolbar {
+    padding: 6px 8px 3px;
+  }
+
+  .ms-mode-btn {
+    padding: 5px 9px;
+    font-size: 10.5px;
+  }
+
+  .ms-best {
+    font-size: 9.5px;
+  }
+
+  .ms-board-wrap {
+    padding: 3px 6px 2px;
+  }
+
+  .ms-hint {
+    display: none;
+  }
+}
