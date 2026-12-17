@@ -164,11 +164,12 @@ BackToTheFuture/
 - 宽屏 / 平板 / 手机三种视口下无横向溢出，移动端单击打开且窗口全屏可用。
 - 所有图标、壁纸、音效为原创绘制/生成或实时合成。
 
-## 9. 待定 / 后续
+## 9. 后续
 
 - 二期内容与真实 Agent 接入方式。
-- 部署与仓库（是否进 Workbench / GitHub Pages）。
-- 预览图（preview.png）未生成，仍属非目标，需要时再补。
+- v1 已发布：GitHub 仓库 [`Kasyou/backtothefuture`](https://github.com/Kasyou/backtothefuture)（`main` 分支 + GitHub Pages legacy `/`，MIT），线上地址 <https://kasyou.github.io/backtothefuture/>。
+- 本仓库独立于 `RandomProject`，暂未加入 Workbench 索引。
+- 预览图 `preview.png` 已于发布时补齐（README 与仓库展示用）。
 
 ## 变更记录
 
@@ -176,3 +177,4 @@ BackToTheFuture/
 - 2026-12-17 细化交互与视觉规范：确定选项 B 壁纸路线与双层主题 CSS 变量体系；简化开机流程并明确 `sessionStorage` 刷新/重开策略、首屏自动打开 `TimeCheck 2026` 与托盘气泡、关机「重新通电」；定稿窗口四边四角缩放、单例、内存状态保留及移动端单击打开；补全 `timecheck` 叙事定位、`display` 系统应用及 `BTF.registerAgent` 的 `context` 快照与开发者说明面板。
 - 2026-12-17 完成视觉资产与开发交接包：生成 3 张主题壁纸（`assets/wallpapers/*.jpg`）与 6 张应用内概念配图（`assets/apps/*.jpg`），编写交接规格文档 `IMPLEMENTATION.md`（含接口契约与 OpenCode 四阶段开发 Prompt）。
 - 2026-12-17 完成 v1 全部开发：`index.html`、4 个系统样式 + 8 个应用样式、13 个原创 SVG 图标、OS 模块（state / audio / theme / dialogs / wm / desktop / startmenu）、8 个应用、Agent Bridge 与本地管家、`README.md`、`.gitignore`；实现要点：显示属性底部操作栏固定 + 选项区滚动、Esc 等效取消；最大化标题栏拖拽超过阈值才自动还原（避免单击误还原）；开始菜单层级高于托盘气泡；Windows 下 Python 静态服务器 `.js` MIME 问题在 README 给出修正命令。验收：6 组浏览器自动化共 222 项检查全部通过，`assets/wallpapers/*.jpg` 与 `assets/apps/*.jpg` 未改动。
+- 2026-12-17 发布 v1：补齐 `LICENSE`（MIT）与 `preview.png`，README 增加线上入口、预览图与 License；初始化 git 仓库（`main`）并推送至 GitHub `Kasyou/backtothefuture`，启用 GitHub Pages legacy `/`（HTTPS）；线上验证通过（桌面 1440×900 与手机 390×844 均无控制台报错、无横向溢出，全部请求 200）。
