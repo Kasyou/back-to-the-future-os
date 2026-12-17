@@ -22,7 +22,7 @@ function safeExternal(url) {
 }
 
 function buildOwnerHtml() {
-  const nickname = escapeText(profile.nickname || 'Kasyou');
+  const nickname = escapeText(profile.nickname || 'Jamie');
   const signature = escapeText(profile.signature || '');
   const avatar = escapeText(profile.avatar || 'assets/icons/avatar-default.svg');
   const paragraphs = String(profile.about || '')
@@ -38,6 +38,12 @@ function buildOwnerHtml() {
       return `<a class="ab-owner-link" href="${url}"${blank}>${escapeText(item.label || 'Link')}</a>`;
     })
     .join('');
+  const portfolioRaw = String(profile.portfolioUrl || '').trim();
+  const portfolioHref = /^https?:\/\//i.test(portfolioRaw) ? escapeText(portfolioRaw) : '';
+  const portfolioTitle = escapeText(profile.portfolioTitle || '我的作品站');
+  const portfolioLink = portfolioHref
+    ? `<a class="ab-owner-link ab-owner-portfolio" href="${portfolioHref}" target="_blank" rel="noopener noreferrer" title="在新标签打开个人作品站">${portfolioTitle} ↗</a>`
+    : '';
 
   return `
     <section class="ab-section ab-owner" aria-label="当前机主 About Me">
@@ -49,6 +55,7 @@ function buildOwnerHtml() {
           <span class="ab-owner-sign">${signature}</span>
           <div class="ab-owner-links">
             ${socials}
+            ${portfolioLink}
             <button type="button" class="os-btn ab-owner-blog">阅读我的日志 →</button>
           </div>
         </div>
@@ -56,6 +63,19 @@ function buildOwnerHtml() {
       ${paragraphs}
     </section>
   `;
+}
+
+// 版本号连点彩蛋：连续点击 5 次触发时空悖论蓝屏
+const VERSION_CLICK_RESET_MS = 1300;
+let versionClickCount = 0;
+let versionClickTimer = 0;
+
+function resetVersionClicks() {
+  versionClickCount = 0;
+  if (versionClickTimer) {
+    window.clearTimeout(versionClickTimer);
+    versionClickTimer = 0;
+  }
 }
 
 export const app = {
@@ -124,10 +144,33 @@ export const app = {
       ctx.openApp('blog');
     });
 
+    // 连续点击版本号 5 次 → 时空悖论蓝屏彩蛋
+    resetVersionClicks();
+    const versionEl = root.querySelector('.ab-version');
+    if (versionEl) {
+      versionEl.addEventListener('click', () => {
+        versionClickCount += 1;
+        if (versionClickTimer) {
+          window.clearTimeout(versionClickTimer);
+          versionClickTimer = 0;
+        }
+        if (versionClickCount >= 5) {
+          resetVersionClicks();
+          if (typeof ctx.triggerBsod === 'function') ctx.triggerBsod();
+          return;
+        }
+        versionClickTimer = window.setTimeout(() => {
+          versionClickCount = 0;
+          versionClickTimer = 0;
+        }, VERSION_CLICK_RESET_MS);
+      });
+    }
+
     container.appendChild(root);
   },
 
   unmount(container) {
+    resetVersionClicks();
     container.replaceChildren();
   },
 };

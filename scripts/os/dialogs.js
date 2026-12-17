@@ -1,10 +1,12 @@
 // ============================================================
 // BackToTheFuture OS 2026 — scripts/os/dialogs.js
-// 复古系统确认 / 提示模态弹窗（替代原生 alert / confirm）与轻提示 toast
+// 复古系统确认 / 提示模态弹窗（替代原生 alert / confirm）、轻提示 toast、
+// 幽默版「时空悖论蓝屏（BSOD）」全屏彩蛋
 // 依赖：state.js、audio.js
 // ============================================================
 
 import { playSound } from './audio.js';
+import { state } from './state.js';
 
 const ICON_GLYPH = {
   info: 'i',
@@ -161,4 +163,89 @@ export function showToast(text, duration = 2600) {
     toast.classList.add('is-leaving');
     window.setTimeout(() => toast.remove(), 320);
   }, Math.max(600, duration));
+}
+
+// ============================================================
+// 时空悖论蓝屏（BSOD）彩蛋
+// 纯蓝底白字等宽字体全屏覆盖层；按任意键或点击画面立即关闭返回桌面，
+// 不关闭任何已开窗口、不修改任何应用内存态。
+// ============================================================
+
+let activeBsod = null;
+
+export function isBsodOpen() {
+  return Boolean(activeBsod);
+}
+
+/** 立即关闭蓝屏（关机 / 重新通电等系统流程调用） */
+export function hideBsod({ silent = true } = {}) {
+  if (!activeBsod) return false;
+  activeBsod.close(silent);
+  return true;
+}
+
+/**
+ * 显示幽默版「时空悖论蓝屏」。
+ * @returns {boolean} 是否成功触发（未进入桌面 / 关机中 / 已经显示时返回 false）
+ */
+export function showBsod() {
+  if (activeBsod) return false;
+  if (!state.booted || state.shuttingDown) return false;
+  if (!document.body) return false;
+
+  const el = document.createElement('div');
+  el.className = 'bsod-screen';
+  el.setAttribute('role', 'alertdialog');
+  el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-label', '时空悖论蓝屏');
+  el.tabIndex = -1;
+  el.innerHTML = `
+    <div class="bsod-inner">
+      <div class="bsod-brand">BackToTheFuture OS</div>
+      <p class="bsod-lead">A time paradox has been detected — ERROR: TIME_PARADOX_2026</p>
+      <p class="bsod-msg">检测到 2026 年飞行汽车与月球酒店尚未普及，<br>2003 概念机逻辑校验溢出。</p>
+      <p class="bsod-joke">别担心，这不是您的操作问题——只是 2003 年的想象力又一次跑赢了 2026 年的物流。<br>时间线正在执行安全回滚：所有窗口、日志与还没发出去的吐槽都已完整保留。</p>
+      <div class="bsod-tech">
+        <p>*** STOP: 0x2026C0DE (0x000003E7, 0x00F1A7CA8, 0x2003BEEF, 0x2026DEAD)</p>
+        <p>*** BTFOS.SYS · TEMPORAL_PARADOX_GUARD · FAILSAFE_ROLLBACK_OK</p>
+        <p>*** 正在校验 2003 基准站 ↔ 2026 现实信号 … 校验失败：未来到货延迟 23 年</p>
+      </div>
+      <p class="bsod-hint">按任意键或点击画面安全返回 2026 桌面（所有窗口与日志进度完好无损）</p>
+    </div>
+  `;
+
+  let closed = false;
+
+  function close(withSound = true) {
+    if (closed) return;
+    closed = true;
+    window.removeEventListener('keydown', onKey, true);
+    el.removeEventListener('click', onClick);
+    el.remove();
+    if (activeBsod && activeBsod.el === el) activeBsod = null;
+    if (withSound) playSound('click');
+  }
+
+  function onKey(event) {
+    // 任意键关闭，并阻止按键继续传给下层窗口 / 输入框 / 弹窗
+    event.preventDefault();
+    event.stopPropagation();
+    close(true);
+  }
+
+  function onClick() {
+    close(true);
+  }
+
+  window.addEventListener('keydown', onKey, true);
+  el.addEventListener('click', onClick);
+  document.body.appendChild(el);
+  activeBsod = { el, close };
+  playSound('error');
+
+  window.setTimeout(() => {
+    if (!closed) el.focus({ preventScroll: true });
+  }, 30);
+
+  return true;
 }

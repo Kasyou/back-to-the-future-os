@@ -23,6 +23,7 @@ export function createWindowManager(deps) {
     setTheme,
     setMuted,
     shutdown,
+    showBsod,
     getAgentBridge,
   } = deps || {};
 
@@ -49,6 +50,7 @@ export function createWindowManager(deps) {
       playSound: (type) => playSound(type),
       showDialog: (options) => showDialog(options),
       showToast: (text, duration) => showToast(text, duration),
+      triggerBsod: () => (typeof showBsod === 'function' ? showBsod() : false),
       agentBridge: typeof getAgentBridge === 'function' ? getAgentBridge() : null,
     };
   }

@@ -1,0 +1,595 @@
+/* ============================================================
+   BackToTheFuture OS 2026 — widgets.css
+   Longhorn 风格桌面右侧透明玻璃挂件（时钟 / 主题胶囊 / 气象波形 / 最新日志）
+   · 随 luna / chrome / aero 三套主题变换玻璃高光、圆角、模糊与配色
+   · ≤768px 自动隐藏，避免遮挡移动端网格启动器
+   ============================================================ */
+
+.desktop-widgets,
+:root[data-theme="luna"] .desktop-widgets {
+  /* 默认 = Luna 2001：经典高光玻璃 */
+  --wg-text: #f5fbff;
+  --wg-muted: rgba(226, 243, 255, 0.78);
+  --wg-accent: #8fe4ff;
+  --wg-accent-2: #ffd76a;
+  --wg-glass-bg: linear-gradient(155deg, rgba(222, 244, 255, 0.44) 0%, rgba(84, 154, 242, 0.3) 46%, rgba(18, 68, 178, 0.38) 100%);
+  --wg-glass-border: rgba(255, 255, 255, 0.56);
+  --wg-glass-edge: rgba(56, 134, 255, 0.5);
+  --wg-highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.2) 28%, rgba(255, 255, 255, 0) 56%);
+  --wg-radius: 16px;
+  --wg-blur: blur(12px) saturate(1.25);
+  --wg-shadow: 0 10px 26px rgba(4, 28, 90, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.68), inset 0 -1px 0 rgba(10, 50, 140, 0.3);
+  --wg-glow: #62d6ff;
+  --wg-glow-soft: rgba(98, 214, 255, 0.35);
+  --wg-dial-a: #3479db;
+  --wg-dial-b: #123f96;
+  --wg-dial-c: #071d4f;
+  --wg-dial-rim: rgba(210, 240, 255, 0.62);
+  --wg-bezel-a: #ffffff;
+  --wg-bezel-b: #a9d1ff;
+  --wg-bezel-c: #2a66c8;
+  --wg-tick: rgba(220, 243, 255, 0.62);
+  --wg-tick-major: rgba(255, 255, 255, 0.95);
+  --wg-numeral: rgba(255, 255, 255, 0.92);
+  --wg-hand-hour: #f6fbff;
+  --wg-hand-minute: #ffffff;
+  --wg-second: #7ff0ff;
+  --wg-second-glow: rgba(100, 226, 255, 0.9);
+  --wg-orbit: rgba(255, 255, 255, 0.36);
+  --wg-halo: rgba(150, 226, 255, 0.45);
+  --wg-pin-outer: #d8efff;
+  --wg-pin-inner: #1d62d8;
+  --wg-live: #8dffae;
+  --wg-wave-a: #5fe4ff;
+  --wg-wave-b: #3f8cff;
+  --wg-wave-c: #dcf7ff;
+
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 246px;
+  max-height: calc(100% - var(--taskbar-h) - 26px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  pointer-events: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  color: var(--wg-text);
+  font-family: var(--font-ui);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.desktop-widgets::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Chrome 2003：液态铬金属 + 靛蓝银高光 ---------- */
+
+:root[data-theme="chrome"] .desktop-widgets {
+  --wg-text: #f1f6ff;
+  --wg-muted: rgba(212, 227, 255, 0.76);
+  --wg-accent: #9bc4ff;
+  --wg-accent-2: #c8a4ff;
+  --wg-glass-bg: linear-gradient(150deg, rgba(226, 240, 255, 0.34) 0%, rgba(86, 112, 186, 0.36) 34%, rgba(24, 34, 82, 0.6) 72%, rgba(10, 16, 44, 0.68) 100%);
+  --wg-glass-border: rgba(208, 228, 255, 0.52);
+  --wg-glass-edge: rgba(124, 158, 255, 0.62);
+  --wg-highlight: linear-gradient(112deg, rgba(255, 255, 255, 0) 10%, rgba(255, 255, 255, 0.55) 26%, rgba(255, 255, 255, 0.08) 40%, rgba(255, 255, 255, 0.36) 56%, rgba(255, 255, 255, 0) 74%);
+  --wg-radius: 11px;
+  --wg-blur: blur(9px) saturate(1.32);
+  --wg-shadow: 0 12px 28px rgba(3, 8, 32, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.62), inset 0 -1px 0 rgba(10, 16, 50, 0.55);
+  --wg-glow: #8fb8ff;
+  --wg-glow-soft: rgba(130, 164, 255, 0.38);
+  --wg-dial-a: #6386ca;
+  --wg-dial-b: #2b3f82;
+  --wg-dial-c: #0c1438;
+  --wg-dial-rim: rgba(210, 228, 255, 0.6);
+  --wg-bezel-a: #ffffff;
+  --wg-bezel-b: #c2d5f5;
+  --wg-bezel-c: #56699e;
+  --wg-tick: rgba(214, 228, 255, 0.6);
+  --wg-tick-major: rgba(255, 255, 255, 0.96);
+  --wg-numeral: rgba(244, 248, 255, 0.94);
+  --wg-hand-hour: #f4f8ff;
+  --wg-hand-minute: #ffffff;
+  --wg-second: #cfb8ff;
+  --wg-second-glow: rgba(176, 144, 255, 0.9);
+  --wg-orbit: rgba(210, 228, 255, 0.38);
+  --wg-halo: rgba(170, 192, 255, 0.42);
+  --wg-pin-outer: #e3edff;
+  --wg-pin-inner: #3c55a8;
+  --wg-live: #b8a4ff;
+  --wg-wave-a: #8fe0ff;
+  --wg-wave-b: #8a7dff;
+  --wg-wave-c: #eef5ff;
+}
+
+/* ---------- Aero 2006：Frutiger Aero 全透水滴毛玻璃 ---------- */
+
+:root[data-theme="aero"] .desktop-widgets {
+  --wg-text: #f2ffff;
+  --wg-muted: rgba(220, 250, 255, 0.8);
+  --wg-accent: #8ff5ea;
+  --wg-accent-2: #d8ffb0;
+  --wg-glass-bg: linear-gradient(155deg, rgba(236, 255, 255, 0.48) 0%, rgba(88, 206, 226, 0.28) 40%, rgba(10, 104, 140, 0.42) 100%);
+  --wg-glass-border: rgba(255, 255, 255, 0.66);
+  --wg-glass-edge: rgba(128, 244, 238, 0.58);
+  --wg-highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.28) 24%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0) 60%);
+  --wg-radius: 20px;
+  --wg-blur: blur(18px) saturate(1.5);
+  --wg-shadow: 0 14px 34px rgba(0, 48, 76, 0.33), inset 0 1px 0 rgba(255, 255, 255, 0.72), inset 0 -1px 0 rgba(0, 58, 82, 0.38);
+  --wg-glow: #6ff0e0;
+  --wg-glow-soft: rgba(111, 240, 224, 0.36);
+  --wg-dial-a: #1f9db4;
+  --wg-dial-b: #0d5c82;
+  --wg-dial-c: #052a46;
+  --wg-dial-rim: rgba(214, 252, 255, 0.62);
+  --wg-bezel-a: #ffffff;
+  --wg-bezel-b: #cdf8ff;
+  --wg-bezel-c: #2f93b2;
+  --wg-tick: rgba(226, 252, 255, 0.62);
+  --wg-tick-major: rgba(255, 255, 255, 0.96);
+  --wg-numeral: rgba(250, 255, 255, 0.94);
+  --wg-hand-hour: #f4ffff;
+  --wg-hand-minute: #ffffff;
+  --wg-second: #b9ffe9;
+  --wg-second-glow: rgba(120, 255, 232, 0.9);
+  --wg-orbit: rgba(226, 255, 255, 0.4);
+  --wg-halo: rgba(150, 250, 242, 0.46);
+  --wg-pin-outer: #e6ffff;
+  --wg-pin-inner: #12849e;
+  --wg-live: #b8ff9c;
+  --wg-wave-a: #6ff4e4;
+  --wg-wave-b: #3bb9ff;
+  --wg-wave-c: #e6fffb;
+}
+
+.wg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 2px;
+}
+
+.wg-card {
+  position: relative;
+  overflow: hidden;
+  padding: 11px 12px 12px;
+  color: var(--wg-text);
+  background: var(--wg-glass-bg);
+  border: 1px solid var(--wg-glass-border);
+  border-radius: var(--wg-radius);
+  box-shadow: var(--wg-shadow), 0 0 0 1px var(--wg-glass-edge);
+  backdrop-filter: var(--wg-blur);
+  -webkit-backdrop-filter: var(--wg-blur);
+  transition: background 0.35s ease, border-color 0.35s ease, border-radius 0.35s ease, box-shadow 0.35s ease;
+}
+
+.wg-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--wg-highlight);
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.wg-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.wg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 16px;
+  margin-bottom: 7px;
+  color: var(--wg-muted);
+  line-height: 1.2;
+}
+
+.wg-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--wg-muted);
+  white-space: nowrap;
+}
+
+.wg-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--wg-text);
+  text-shadow: 0 1px 2px rgba(0, 18, 48, 0.5);
+  white-space: nowrap;
+}
+
+.wg-year {
+  padding: 1px 7px 2px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--wg-text);
+  background: rgba(255, 255, 255, 0.17);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.wg-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wg-live);
+  box-shadow: 0 0 8px var(--wg-live);
+  animation: wg-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes wg-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.86); }
+}
+
+/* ---------- 1. 发光轨道指针大时钟 ---------- */
+
+.wg-clock-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 2px;
+}
+
+.wg-clock-svg {
+  display: block;
+  width: 164px;
+  height: 164px;
+  overflow: visible;
+  filter: drop-shadow(0 7px 15px rgba(0, 18, 56, 0.38)) drop-shadow(0 0 10px var(--wg-glow-soft));
+}
+
+.wg-stop-dial-a { stop-color: var(--wg-dial-a); }
+.wg-stop-dial-b { stop-color: var(--wg-dial-b); }
+.wg-stop-dial-c { stop-color: var(--wg-dial-c); }
+.wg-stop-bezel-a { stop-color: var(--wg-bezel-a); }
+.wg-stop-bezel-b { stop-color: var(--wg-bezel-b); }
+.wg-stop-bezel-c { stop-color: var(--wg-bezel-c); }
+
+.wg-clock-halo {
+  fill: none;
+  stroke: var(--wg-halo);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 5;
+  opacity: 0.7;
+}
+
+.wg-clock-orbit {
+  fill: none;
+  stroke: var(--wg-orbit);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 6;
+  opacity: 0.8;
+}
+
+.wg-clock-bezel {
+  fill: none;
+  stroke: url(#wgBezelGrad);
+  stroke-width: 5.6;
+}
+
+.wg-clock-dial {
+  stroke: var(--wg-dial-rim);
+  stroke-width: 1;
+}
+
+.wg-clock-inner-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1;
+}
+
+.wg-tick {
+  stroke: var(--wg-tick);
+  stroke-linecap: round;
+}
+
+.wg-tick--major {
+  stroke: var(--wg-tick-major);
+}
+
+.wg-numerals text {
+  fill: var(--wg-numeral);
+  font-family: Tahoma, Verdana, "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  paint-order: stroke;
+  stroke: rgba(0, 18, 54, 0.35);
+  stroke-width: 1.6px;
+}
+
+.wg-hand {
+  stroke-linecap: round;
+}
+
+.wg-hand-hour {
+  stroke: var(--wg-hand-hour);
+  stroke-width: 4.2;
+  filter: drop-shadow(0 1px 2px rgba(0, 15, 45, 0.5));
+}
+
+.wg-hand-minute {
+  stroke: var(--wg-hand-minute);
+  stroke-width: 2.8;
+  filter: drop-shadow(0 1px 2px rgba(0, 15, 45, 0.5));
+}
+
+.wg-hand-second {
+  stroke: var(--wg-second);
+  stroke-width: 1.4;
+}
+
+.wg-hand-second-glow {
+  stroke: var(--wg-second-glow);
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  opacity: 0.62;
+  filter: blur(1.3px);
+}
+
+.wg-pin-outer {
+  fill: var(--wg-pin-outer);
+  stroke: rgba(0, 20, 64, 0.35);
+  stroke-width: 1;
+}
+
+.wg-pin-inner {
+  fill: var(--wg-pin-inner);
+}
+
+.wg-pin-dot {
+  fill: #ffffff;
+}
+
+.wg-clock-date {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 1px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--wg-text);
+  text-shadow: 0 1px 2px rgba(0, 15, 45, 0.55);
+  white-space: nowrap;
+}
+
+.wg-date-sep {
+  opacity: 0.55;
+}
+
+.wg-date-week {
+  color: var(--wg-accent);
+}
+
+/* ---------- 2. 一键时空视觉切换胶囊 ---------- */
+
+.wg-theme-pill {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(4, 20, 55, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 2px 5px rgba(0, 8, 34, 0.42), inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.wg-theme-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  min-height: 38px;
+  padding: 5px 2px 4px;
+  overflow: hidden;
+  color: var(--wg-text);
+  line-height: 1.12;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wg-theme-btn::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 1px;
+  height: 44%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.wg-theme-year {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.wg-theme-name {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.wg-theme-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+  transform: translateY(-1px);
+}
+
+.wg-theme-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.wg-theme-btn.is-active {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.64);
+  background: var(--wg-tb-active);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68), inset 0 -2px 3px rgba(0, 12, 48, 0.28), 0 3px 9px rgba(0, 16, 56, 0.4);
+  text-shadow: 0 1px 2px rgba(0, 20, 64, 0.68);
+}
+
+.wg-theme-btn[data-wg-theme="luna"] {
+  --wg-tb-active: linear-gradient(180deg, #7fdcff 0%, #2f7ff0 46%, #1b50bd 100%);
+}
+
+.wg-theme-btn[data-wg-theme="chrome"] {
+  --wg-tb-active: linear-gradient(180deg, #f1f7ff 0%, #9db8ee 26%, #4c62bd 64%, #2a387f 100%);
+}
+
+.wg-theme-btn[data-wg-theme="aero"] {
+  --wg-tb-active: linear-gradient(180deg, #aefaf0 0%, #35c6da 38%, #0d94b0 72%, #0a7e8e 100%);
+}
+
+/* ---------- 3. 轨道气象 & 量子信号波形 ---------- */
+
+.wg-quantum {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--wg-wave-c);
+  white-space: nowrap;
+}
+
+.wg-quantum-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--wg-wave-c);
+  box-shadow: 0 0 7px var(--wg-wave-a);
+  animation: wg-pulse 1.8s ease-in-out infinite;
+}
+
+.wg-wave-canvas {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-bottom: 7px;
+  background: linear-gradient(180deg, rgba(4, 22, 52, 0.26), rgba(4, 22, 52, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 4px rgba(0, 10, 30, 0.25);
+}
+
+.wg-weather-line {
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--wg-text);
+  text-shadow: 0 1px 2px rgba(0, 15, 45, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 4. 机主最新日志速览卡 ---------- */
+
+.wg-post-glyph {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--wg-accent);
+}
+
+.wg-post-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 7px 9px 8px;
+  color: var(--wg-text);
+  text-align: left;
+  background: rgba(4, 20, 52, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: calc(var(--wg-radius) - 6px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.wg-post-card:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: var(--wg-accent);
+  transform: translateY(-1px);
+}
+
+.wg-post-card:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.wg-post-card:disabled {
+  cursor: default;
+  opacity: 0.82;
+}
+
+.wg-post-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9.5px;
+  color: var(--wg-muted);
+  line-height: 1.3;
+}
+
+.wg-post-cat {
+  padding: 1px 6px;
+  font-weight: 700;
+  color: var(--wg-text);
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+}
+
+.wg-post-date {
+  letter-spacing: 0.04em;
+}
+
+.wg-post-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--wg-text);
+  text-shadow: 0 1px 2px rgba(0, 15, 45, 0.45);
+  word-break: break-word;
+}
+
+/* ---------- 移动端：自动隐藏挂件，避免遮挡网格启动器 ---------- */
+
+@media (max-width: 768px) {
+  .desktop-widgets {
+    display: none !important;
+  }
+}

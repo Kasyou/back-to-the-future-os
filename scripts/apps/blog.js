@@ -259,7 +259,7 @@ export const app = {
 
     function buildShell() {
       mainEl = null;
-      const nickname = escapeHtml(profile.nickname || 'Kasyou');
+      const nickname = escapeHtml(profile.nickname || 'Jamie');
       const signature = escapeHtml(profile.signature || '');
       const avatar = escapeHtml(profile.avatar || 'assets/icons/avatar-default.svg');
       const socials = Array.isArray(profile.socials) ? profile.socials : [];

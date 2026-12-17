@@ -15,10 +15,11 @@ import {
   isAudioUnlocked,
 } from './os/audio.js';
 import { createThemeManager, THEMES, isValidTheme, getThemeMeta } from './os/theme.js';
-import { showDialog, showToast } from './os/dialogs.js';
+import { showDialog, showToast, showBsod, hideBsod } from './os/dialogs.js';
 import { createWindowManager } from './os/wm.js';
 import { createDesktop } from './os/desktop.js';
 import { createStartMenu } from './os/startmenu.js';
+import { createWidgets } from './os/widgets.js';
 import { registry, getApp } from './apps/registry.js';
 import { createAgentBridge } from './agent/bridge.js';
 import { createLocalButler } from './agent/local-butler.js';
@@ -174,6 +175,13 @@ bridge = createAgentBridge({
       requestShutdown();
       return { ok: true, detail: '正在关闭时间机器' };
     },
+    bsod: () => {
+      const ok = showBsod();
+      return {
+        ok,
+        detail: ok ? '时空悖论蓝屏已触发（按任意键或点击画面即可安全返回桌面）' : '时空悖论蓝屏当前无法触发',
+      };
+    },
   },
 });
 
@@ -185,7 +193,24 @@ wm = createWindowManager({
   setTheme: (themeId) => themeManager.setTheme(themeId),
   setMuted,
   shutdown: requestShutdown,
+  showBsod,
   getAgentBridge: () => bridge,
+});
+
+// 桌面右侧 Longhorn 风格透明玻璃挂件（时钟 / 主题胶囊 / 气象波形 / 最新日志）
+const widgets = createWidgets({
+  openApp: (appId, params) => wm.openApp(appId, params),
+  setTheme: (themeId) => {
+    if (!isValidTheme(themeId)) return false;
+    if (state.theme === themeId) {
+      playSound('click');
+      return true;
+    }
+    const ok = themeManager.setTheme(themeId);
+    if (ok) playSound('click');
+    return ok;
+  },
+  playSound,
 });
 
 createDesktop({
@@ -194,6 +219,8 @@ createDesktop({
   playSound,
   showToast,
   onRefresh: () => themeManager.refresh(),
+  getWidgetsVisible: () => widgets.isVisible(),
+  toggleWidgets: () => widgets.toggle(),
 });
 
 startMenu = createStartMenu({
@@ -355,6 +382,7 @@ function runBootFlow({ route = null } = {}) {
 function requestShutdown() {
   if (state.shuttingDown || !state.booted) return false;
   clearFocusTimers();
+  hideBsod();
   // 静默关闭所有窗口（保留 state.appStates 内存态）
   wm.closeAll({ silent: true });
   resetWindowRuntime();

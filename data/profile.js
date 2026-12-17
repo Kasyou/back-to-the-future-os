@@ -2,7 +2,8 @@
 // BackToTheFuture OS 2026 — data/profile.js
 // 机主 / 博主配置：只改这一个文件，即可全站更新
 //   · 博客「我的日志」：名片卡、横幅、头像、社交链接（GitHub）
-//   · 关于本机「当前机主 · About Me」区块
+//   · 关于本机「当前机主 · About Me」区块与个人作品站入口
+//   · 桌面 .lnk 快捷方式「个人作品站」（portfolioTitle / portfolioUrl）
 //   · 未来网：机主的 GitHub 入口（可选 friends 友链默认留空）
 //   · tools/sync_posts.py 生成 rss.xml 时读取 site 区块
 // 注意：site 区块请保持双引号 key/value 与 JSON 兼容的写法（末尾不要多逗号），
@@ -15,12 +16,12 @@ export const profile = {
     "title": "我的日志 · BackToTheFuture OS 2026",
     "url": "https://kasyou.github.io/backtothefuture/",
     "description": "一台 2003 年未来概念机里的个人博客：技术折腾与思考随笔，记录回到过去想象中的未来。",
-    "author": "Kasyou",
+    "author": "Jamie",
     "language": "zh-CN"
   },
 
   // 昵称与一句话签名
-  nickname: "Kasyou",
+  nickname: "Jamie",
   signature: "把未来过成过去想象中的样子。",
 
   // About Me 简介（支持多段，用 \n 分段）
@@ -34,6 +35,10 @@ export const profile = {
   socials: [
     { label: "GitHub", url: "https://github.com/Kasyou" },
   ],
+
+  // 个人作品站：桌面 .lnk 快捷方式与「关于本机」共用；换成自己的作品站网址即可
+  portfolioTitle: "Jamie · 作品站",
+  portfolioUrl: "https://jamie-protfolio.netlify.app/",
 
   // 友链：默认留空；如以后填写，会显示在未来网「友情链接」的真实友链区块（博客侧栏不展示友链）
   friends: [],

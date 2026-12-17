@@ -15,6 +15,8 @@
 - 所有图标、界面、音效均为原创绘制或 Web Audio 实时合成（不使用微软原版素材或商标）
 - 3 套双层主题（Luna 2001 / Chrome 2003 / Aero 2006）+ 3 张原创高清壁纸
 - 9 个应用：双栖个人博客「我的日志」+ 8 个 v1 概念应用 + 可交互窗口管理器 + 可接入外部 Agent 的机器人管家
+- Longhorn 风格桌面右侧透明玻璃挂件：发光轨道指针大时钟、一键主题切换胶囊、2026 轨道气象与量子信号波形、机主最新日志速览（随三套主题变换玻璃质感，≤768px 自动隐藏）
+- 桌面交互升级：橡皮筋蓝框多选、图标自由拖拽 + 网格吸附 + 位置记忆（`localStorage`）、右键显示 / 隐藏未来挂件；托盘量子网络「全息地球仪」连接浮窗；个人作品站 `.lnk` 快捷方式；幽默版「时空悖论蓝屏」彩蛋
 - 零依赖内容管线：Markdown 文章 → `python tools/sync_posts.py` → `posts/index.json` + 标准 `rss.xml`
 
 ## 快速开始
@@ -40,10 +42,20 @@ python -m http.server 4173
 1. **开机**：纯黑底通电徽标（四色圆润丝带交织成的「时光之环」）+ 滚动进度条约 2.2 秒自动进入桌面；点击画面可加速跳过并奏响开机和弦（首次交互解锁 Web Audio）。同一标签页刷新会跳过开机；关闭标签页重新打开或关机后「重新通电」会重播开机。
 2. **干净桌面 + 欢迎气泡**：普通访问（根路径）进入桌面后**不会自动打开任何窗口**，让你看到完整干净的未来版 Bliss 桌面；右下角托盘弹出轻量欢迎气泡，点击即可打开「我的日志」。
 3. **文章直达链接**：访问 `/#/post/<slug>`（例如 `/#/post/letter-to-2026`）或 `/#/blog` 时会**跳过开机动画**，直接进入桌面并打开博客定位到文章（或列表）；浏览器前进 / 后退在博客内同样可用。
-4. **桌面**：桌面第 1 枚图标是「我的日志」，双击图标打开应用（≤ 768px 的移动端单击直接打开）；桌面空白处右键可「刷新 / 排列图标 / 显示属性 / 关于本机」。
-5. **窗口**：拖拽标题栏移动、四边及四角 8 向缩放（贴边缩放热区向外多探出 2px，拖动时整页禁止选中文字）、双击标题栏最大化、最小化、关闭；每个应用都是单例，关闭后重新打开会保留之前的状态（当前文章、筛选、字号、对话记录、预订记录、选装配置、访客计数……）。
-6. **开始菜单 / 任务栏**：开始按钮 → 左侧「未来程序」（第 1 项「我的日志」）、右侧「我的时空」（显示属性、关于本机、关机）；托盘有音量开关、量子网络、永远显示 2026 的时钟。
-7. **关机 / 重新通电**：开始菜单或对管家说「关机」→「现在可以安全地关闭时间机器了」→ 点击「重新通电」再次体验开机动画（关机画面直接刷新也会重播开机）。
+4. **桌面**：桌面第 1 枚图标是「我的日志」，最后一枚是个人作品站 `.lnk` 快捷方式（双击在新标签打开 `profile.portfolioUrl`；≤ 768px 的移动端单击直接打开）。桌面空白处右键可「刷新 / 排列图标 / 显示或隐藏未来挂件 / 显示属性 / 关于本机」。
+   - **橡皮筋框选**（桌面端 >768px）：在空白处按住左键拖动，出现 XP 风格半透明浅蓝选框，实时选中框内多个图标；拖动时整页禁止选中文字。
+   - **图标自由拖拽**：按住图标移动超过 6px 才算拖拽（不破坏单击选中、双击打开）；释放后按固定网格（96×98）吸附并自动避开已占用格，不会叠在一起，也不会超出任务栏上方区域；自定义坐标保存在 `localStorage`（`btf_desktop_icon_positions`），刷新不丢。
+   - **排列图标**：清除自定义位置，把所有图标整齐归位到左侧默认纵列。
+5. **右侧未来挂件**（`scripts/os/widgets.js` + `styles/widgets.css`）：Longhorn 风格半透明毛玻璃挂件组，随 Luna / Chrome / Aero 主题变换玻璃高光、圆角、模糊度与配色：
+   - 发光轨道指针大时钟（SVG 实时走针 + 柔和发光秒针 + 2026 日期与星期）；
+   - 一键「时空视觉切换」胶囊：`2001 Luna` / `2003 Chrome` / `2006 Aero`；
+   - 2026 轨道气象 & 量子信号波形（Canvas 实时流动脉冲波）；
+   - 机主最新日志速览卡：读取 `posts/index.json` 展示最新文章标题与日期，点击直接打开 `blog` 并定位到该文章；
+   - 右键菜单可「隐藏 / 显示未来挂件」，偏好持久化到 `localStorage`（`btf_future_widgets_visible`）；≤768px 自动隐藏，不遮挡网格启动器。
+6. **窗口**：拖拽标题栏移动、四边及四角 8 向缩放（贴边缩放热区向外多探出 2px，拖动时整页禁止选中文字）、双击标题栏最大化、最小化、关闭；每个应用都是单例，关闭后重新打开会保留之前的状态（当前文章、筛选、字号、对话记录、预订记录、选装配置、访客计数……）。
+7. **开始菜单 / 任务栏**：开始按钮 → 左侧「未来程序」（第 1 项「我的日志」）、右侧「我的时空」（显示属性、关于本机、关机）；托盘有音量开关、量子网络、永远显示 2026 的时钟。点击「量子网络」图标会弹出半透明全息浮窗：纯 Canvas 实时旋转的青蓝色线框全息地球仪与轨道光环，显示「时空链路状态：2003 基准站 ↔ 2026 现实信号 · 量子同步在线」「延迟：0.04 ms」「当前主题材质」；点击外部、再次点击图标或按 `Esc` 关闭。
+8. **关机 / 重新通电**：开始菜单或对管家说「关机」→「现在可以安全地关闭时间机器了」→ 点击「重新通电」再次体验开机动画（关机画面直接刷新也会重播开机）。
+9. **时空悖论蓝屏彩蛋**：对机器人管家说「蓝屏 / BSOD / 毁灭吧 / 时间悖论」（先回复一句调侃再触发），或在「关于本机」里连续点击版本号文字 5 次（1.3 秒内连续才算），会进入纯蓝底白字等宽字体的幽默蓝屏（`ERROR: TIME_PARADOX_2026`）。按任意键或点击画面立即关闭回到桌面，不关闭任何已开窗口、不丢失任何状态。
 
 ## 应用清单
 
@@ -57,7 +69,7 @@ python -m http.server 4173
 | **未来网** | IE6 时代浏览器外壳 + 2000 年代中文门户页：CSS 滚动公告、8 条「2003 年的未来新闻」、像素风访客计数器（每次打开 +1）、闪烁的「建站中」徽章；首页带「机主最新日志」直链卡片，友情链接页提供机主 GitHub 入口（`data/profile.js` 的 `socials`；`friends` 非空时才额外显示真实友链） |
 | **回收站** | 6 个虚构彩蛋文件，双击预览 2003 年脑洞正文；「清空回收站」先问「这些未来还没有过时，确定删除？」，可「还原这些梦想」 |
 | **显示属性** | 三套主题单选即时预览并切换（外骨骼 + 材质双层差异 + 壁纸 + Canvas 动效联动），支持应用 / 取消 / 确定 |
-| **关于本机** | 系统版本 `Version 2003 (Build 2026.12)`、虚构硬件规格、**当前机主 · About Me**（读取 `data/profile.js`）与原创声明 |
+| **关于本机** | 系统版本 `Version 2003 (Build 2026.12)`、虚构硬件规格、**当前机主 · About Me**（读取 `data/profile.js`，含 GitHub 与个人作品站链接）与原创声明；连续点击版本号 5 次触发时空悖论蓝屏彩蛋 |
 
 ## 双栖个人博客「我的日志」
 
@@ -103,9 +115,10 @@ pinned: false
 `data/profile.js` 集中存放机主配置，改这一个文件即可全站更新：
 
 - `site`：站点标题、网址、描述、作者、语言（`tools/sync_posts.py` 也会读取它生成 RSS）
-- `nickname` / `signature` / `about`：昵称、一句话签名、About Me 简介
+- `nickname` / `signature` / `about`：昵称（当前为 `Jamie`）、一句话签名、About Me 简介
 - `avatar` / `banner`：头像与博客横幅（默认指向原创头像与 `assets/wallpapers/aero.jpg`）
 - `socials`：社交链接（默认只保留自己的 GitHub：`https://github.com/Kasyou`）
+- `portfolioTitle` / `portfolioUrl`：个人作品站标题与网址（当前 `Jamie · 作品站` → `https://jamie-protfolio.netlify.app/`）；桌面 `.lnk` 快捷方式与「关于本机」的 About Me 链接都读取这两个字段
 - `friends`：可选友链数组，默认留空 `[]`；非空时才会出现在「未来网 → 友情链接」（博客侧栏不展示友链）
 
 ## 三套主题
@@ -132,6 +145,7 @@ pinned: false
 - 切换主题：「切换到 Aero」「换成铬金属」「回到经典 XP / Luna」
 - 声音：「静音」「打开声音 / 取消静音」
 - 关机：「关机」「关闭时间机器」
+- 彩蛋：「蓝屏」「BSOD」「毁灭吧」「时间悖论」→ 先调侃一句，再触发时空悖论蓝屏（动作 `bsod`）
 - 闲聊：「现在几几年」「你是谁」「2026 年有飞行汽车吗」「帮助」
 
 在浏览器控制台可以把管家换成任意外部适配器：
@@ -159,7 +173,7 @@ window.BTF.resetAgent();   // 切回默认 local-butler
 ```
 
 - 每次调用 `send` 前系统自动注入最新 `context` 快照；返回的 `actions` 由系统统一路由。
-- 支持的动作：`{ type: 'open-app', app, params? }`、`{ type: 'close-app', app }`、`{ type: 'set-theme', theme }`、`{ type: 'set-muted', muted }`、`{ type: 'shutdown' }`。
+- 支持的动作：`{ type: 'open-app', app, params? }`、`{ type: 'close-app', app }`、`{ type: 'set-theme', theme }`、`{ type: 'set-muted', muted }`、`{ type: 'shutdown' }`、`{ type: 'bsod' }`。
 - 管家窗口底部的「适配器状态 / 开发者接口说明」面板可查看当前适配器并一键复制接入示例；适配器切换时管家会收到状态通知并在对话里提示。
 
 ## 目录结构
@@ -175,7 +189,7 @@ BackToTheFuture/
 ├─ preview.png                # 仓库预览图
 ├─ .gitignore
 ├─ data/
-│  └─ profile.js              # 博主配置（昵称 / 签名 / About Me / GitHub / 横幅 / 头像；可选 friends 默认留空）
+│  └─ profile.js              # 博主配置（昵称 / 签名 / About Me / GitHub / 作品站 / 横幅 / 头像；可选 friends 默认留空）
 ├─ posts/
 │  ├─ index.json              # 文章索引（由 sync_posts.py 生成）
 │  ├─ 2003-future-os.md       # 示例文章 · 技术折腾
@@ -185,27 +199,28 @@ BackToTheFuture/
 ├─ styles/
 │  ├─ base.css                # Reset、字体栈、基础工具类、滚动条、响应式
 │  ├─ themes.css              # 三套主题 --os-* / --mat-* 双层变量
-│  ├─ desktop.css             # 开机/关机画面、壁纸与动效层、图标、任务栏、开始菜单、右键菜单、气泡
+│  ├─ desktop.css             # 开机/关机画面、壁纸与动效层、图标/自由拖拽/橡皮筋、任务栏、开始菜单、右键菜单、全息网络浮窗、蓝屏彩蛋
+│  ├─ widgets.css             # 右侧 Longhorn 玻璃挂件（主题变量、时钟、主题胶囊、气象波形、最新日志）
 │  ├─ windows.css             # 窗口外框、标题栏、三按钮、8 向缩放热区、系统对话框
 │  └─ apps/                   # 9 个应用样式（blog.css + 8 个 v1 应用）
 ├─ scripts/
-│  ├─ main.js                 # 开机/刷新/关机生命周期、Hash 路由、OS 装配、window.BTF
-│  ├─ os/                     # state / audio / theme / dialogs / wm / desktop / startmenu
+│  ├─ main.js                 # 开机/刷新/关机生命周期、Hash 路由、OS 装配、挂件/彩蛋接入、window.BTF
+│  ├─ os/                     # state / audio / theme / dialogs / wm / desktop / startmenu / widgets
 │  ├─ lib/                    # markdown.js（零依赖安全 Markdown 渲染器）
 │  ├─ apps/                   # registry + 9 个应用模块（blog.js + 8 个 v1 应用）
 │  └─ agent/                  # bridge.js（注册中心与动作路由）+ local-butler.js（默认离线适配器）
 └─ assets/
-   ├─ icons/                  # 15 个原创 SVG：13 个应用/系统图标 + blog.svg + avatar-default.svg（start.svg 为时光之环徽标）
+   ├─ icons/                  # 16 个原创 SVG：应用/系统图标 + blog.svg + avatar-default.svg + portfolio.svg（start.svg 为时光之环徽标）
    ├─ wallpapers/             # luna.jpg / chrome.jpg / aero.jpg
    └─ apps/                   # lunar-*.jpg ×3、skycar-*.jpg ×3
 ```
 
-依赖方向是单向的：`state.js` 是最底层；`apps/*.js` 不直接 import 窗口管理器或主题管理器，只通过 `mount(container, ctx)` 注入的 `ctx`（`getState / setState / openApp / closeSelf / setTheme / getTheme / setMuted / isMuted / shutdown / playSound / showDialog / showToast / agentBridge`）调用系统能力；模块之间通过 `state.js` 的轻量事件总线通信。
+依赖方向是单向的：`state.js` 是最底层；`apps/*.js` 不直接 import 窗口管理器或主题管理器，只通过 `mount(container, ctx)` 注入的 `ctx`（`getState / setState / openApp / closeSelf / setTheme / getTheme / setMuted / isMuted / shutdown / playSound / showDialog / showToast / triggerBsod / agentBridge`）调用系统能力；模块之间通过 `state.js` 的轻量事件总线通信。`widgets.js` 只依赖 `state.js`，通过 `main.js` 注入的 `openApp / setTheme / playSound` 回调工作。
 
 ## 交互与兼容说明
 
 - 推荐使用最新版 Chrome / Edge / Firefox / Safari。
-- 移动端（`≤ 768px`）：桌面图标变为网格启动器，单击直接打开应用；窗口强制全屏（隐藏最大化与缩放手柄）；任务栏保留。博客在窄屏下把侧栏折成顶部紧凑条，阅读文章时自动收起侧栏，专注阅读覆盖层同样适配手机。
+- 移动端（`≤ 768px`）：右侧未来挂件自动隐藏；桌面图标变为网格启动器，单击直接打开应用（包括作品站快捷方式）；不启用橡皮筋框选与图标自由拖拽；窗口强制全屏（隐藏最大化与缩放手柄）；任务栏保留，全息网络浮窗与蓝屏同样适配 390px 手机且无横向溢出。博客在窄屏下把侧栏折成顶部紧凑条，阅读文章时自动收起侧栏，专注阅读覆盖层同样适配手机。
 - Hash 路由：`#/post/<slug>` 与 `#/blog` 直达链接会在首次打开时跳过开机动画；博客内导航会同步 hash 与 `document.title`，支持浏览器前进 / 后退。
 - 点击开机画面或桌面任意位置后解锁 Web Audio；静音开关在托盘与管家指令中都可控制。
 - 若浏览器禁用了 `sessionStorage`，刷新后会重新播放开机动画（功能不受影响）。
