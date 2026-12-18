@@ -7,6 +7,7 @@
 
 import profile from '../../data/profile.js';
 import { renderMarkdown, escapeHtml } from '../lib/markdown.js';
+import { isGiscusConfigured, mountGiscus } from '../lib/giscus.js';
 
 const ALL = '全部';
 const DEFAULT_CATEGORIES = ['技术折腾', '思考随笔'];
@@ -555,6 +556,13 @@ export const app = {
                 <button type="button" class="blog-tool" data-copy-link>复制直达链接</button>
               </div>
             </footer>
+            <section class="blog-comments" aria-label="文章评论区">
+              <header class="blog-comments-head">
+                <h2 class="blog-comments-title">文章评论</h2>
+                <span class="blog-comments-sub">独立评论线程：<code>post:${escapeHtml(meta.slug)}</code> · 使用 GitHub 账号登录互动</span>
+              </header>
+              <div class="blog-comments-shell" data-blog-giscus></div>
+            </section>
           </article>
         </div>
       `;
@@ -564,6 +572,14 @@ export const app = {
       const articleEl = mainEl.querySelector('.blog-article');
       if (articleEl) {
         enhanceArticle(articleEl, { scrollEl: mainEl, idPrefix: 'post' });
+      }
+      const commentsShell = mainEl.querySelector('[data-blog-giscus]');
+      if (commentsShell) {
+        if (isGiscusConfigured(profile.giscus)) {
+          mountGiscus(commentsShell, profile.giscus, { term: `post:${meta.slug}` });
+        } else {
+          commentsShell.innerHTML = '<p class="blog-comments-empty">尚未配置 Giscus 评论参数（见 data/profile.js）。</p>';
+        }
       }
       updateBackTop();
     }

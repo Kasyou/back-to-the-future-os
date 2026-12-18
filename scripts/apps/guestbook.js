@@ -11,6 +11,7 @@
 // ============================================================
 
 import profile from '../../data/profile.js';
+import { isGiscusConfigured, mountGiscus } from '../lib/giscus.js';
 
 export const GUESTBOOK_STORAGE_KEY = 'btf_guestbook_entries_v1';
 
@@ -120,8 +121,7 @@ export const app = {
 
   mount(container, ctx) {
     const giscus = profile && profile.giscus && typeof profile.giscus === 'object' ? profile.giscus : {};
-    const giscusRepoId = String(giscus.repoId || '').trim();
-    const giscusEnabled = Boolean(giscusRepoId);
+    const giscusEnabled = isGiscusConfigured(giscus);
     let localEntries = readLocalGuestbookEntries();
     let activeTab = giscusEnabled ? 'giscus' : 'local';
     let giscusLoaded = false;
@@ -343,40 +343,16 @@ export const app = {
     nickInput.addEventListener('input', () => showError(''));
     textInput.addEventListener('input', () => showError(''));
 
-    // ---------- Giscus 模式（profile.giscus.repoId 非空时启用） ----------
+    // ---------- Giscus 模式（profile.giscus 四项参数配置完整时启用，固定映射 guestbook） ----------
 
     function loadGiscus() {
       if (!giscusEnabled || giscusLoaded) return;
-      giscusLoaded = true;
-      giscusShell.replaceChildren();
-      const script = document.createElement('script');
-      script.src = 'https://giscus.app/client.js';
-      script.async = true;
-      script.crossOrigin = 'anonymous';
-      const attrs = {
-        'data-repo': giscus.repo || '',
-        'data-repo-id': giscus.repoId || '',
-        'data-category': giscus.category || '',
-        'data-category-id': giscus.categoryId || '',
-        'data-mapping': giscus.mapping || 'pathname',
-        'data-strict': '0',
-        'data-reactions-enabled': '1',
-        'data-emit-metadata': '0',
-        'data-input-position': 'top',
-        'data-theme': 'light',
-        'data-lang': 'zh-CN',
-        'data-loading': 'lazy',
-      };
-      for (const [key, value] of Object.entries(attrs)) script.setAttribute(key, String(value));
-      script.addEventListener('error', () => {
-        giscusLoaded = false;
-        giscusShell.replaceChildren();
-        const note = document.createElement('p');
-        note.className = 'gb-giscus-error';
-        note.textContent = 'Giscus 脚本加载失败，请检查网络连接或 data/profile.js 中的 giscus 配置。';
-        giscusShell.appendChild(note);
+      giscusLoaded = mountGiscus(giscusShell, giscus, {
+        term: 'guestbook',
+        onError: () => {
+          giscusLoaded = false;
+        },
       });
-      giscusShell.appendChild(script);
     }
 
     function setTab(tab, { silent = false } = {}) {

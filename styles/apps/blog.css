@@ -2269,3 +2269,78 @@ ol.md-list {
     justify-content: space-between;
   }
 }
+
+/* ---------- 文章底部独立评论区（Giscus） ---------- */
+
+.blog-comments {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--os-border);
+}
+
+.blog-comments-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.blog-comments-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--os-text);
+}
+
+.blog-comments-sub {
+  font-size: 11px;
+  color: var(--os-text-muted);
+}
+
+.blog-comments-sub code {
+  padding: 1px 5px;
+  font-size: 10.5px;
+  font-family: Consolas, "Courier New", monospace;
+  color: var(--os-accent);
+  background: color-mix(in srgb, var(--os-accent) 9%, var(--os-surface));
+  border: 1px solid color-mix(in srgb, var(--os-accent) 26%, var(--os-border));
+  border-radius: 4px;
+}
+
+.blog-comments-shell {
+  min-height: 110px;
+  padding: 10px 12px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--os-surface) 94%, #ffffff);
+  border: 1px solid var(--os-border);
+  border-radius: var(--mat-card-radius);
+  box-shadow: var(--mat-card-shadow);
+}
+
+.blog-comments-shell iframe {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  border: 0;
+}
+
+.blog-comments-empty,
+.giscus-error {
+  margin: 12px 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--os-text-muted);
+  text-align: center;
+}
+
+.giscus-error {
+  color: #a8261a;
+}
+
+@media (max-width: 680px) {
+  .blog-comments-shell {
+    padding: 8px;
+  }
+}

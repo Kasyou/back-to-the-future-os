@@ -52,19 +52,17 @@ export const profile = {
     qqPlaylistTitle: "千禧年到 09 年巅峰金曲 100 首 (QQ音乐)",
   },
 
-  // 时光留言板：本地留言簿 / GitHub 全网留言（Giscus）二合一
-  // 默认 repoId 为空：显示「复古本地草稿板」（留言保存在这台设备的 localStorage，零后端零成本）。
-  // 以后部署到 GitHub Pages 想启用全网留言时：
-  //   1. 仓库安装 Giscus App（https://github.com/apps/giscus），并确保仓库 Discussions 已开启；
-  //   2. 打开 https://giscus.app ，填入仓库名，选择 Discussion 分类（例如 Announcements / General）；
-  //   3. 把页面生成的 repo / repoId / category / categoryId 填到下面四项（mapping 可保持 "pathname"）。
-  // 填好并重新部署后，留言板会自动加载官方 https://giscus.app/client.js，同时仍保留顶部「复古本地草稿板」切换标签。
+  // 时光留言板 & 博客文章独立评论区：GitHub Discussions 全网留言（Giscus）
+  // 使用 mapping: "specific" + strict: "1"，使「时光留言板（guestbook）」与每篇文章（post:<slug>）严格隔离。
+  // 已开启 Kasyou/back-to-the-future-os 的 Discussions 并填入真实参数；
+  // 确保仓库已安装 Giscus App（https://github.com/apps/giscus）即可在全网生效。
   giscus: {
-    repo: "",
-    repoId: "",
-    category: "",
-    categoryId: "",
-    mapping: "pathname",
+    repo: "Kasyou/back-to-the-future-os",
+    repoId: "R_kgDOWXDv_w",
+    category: "General",
+    categoryId: "DIC_kwDOWXDv_84DNwzV",
+    mapping: "specific",
+    strict: "1",
   },
 
   // 友链：默认留空；如以后填写，会显示在未来网「友情链接」的真实友链区块（博客侧栏不展示友链）
