@@ -16,7 +16,7 @@ export const profile = {
   // 站点信息（RSS 标题 / 链接 / 描述 / 作者 / 语言）
   site: {
     "title": "我的日志 · BackToTheFuture OS 2026",
-    "url": "https://kasyou.github.io/backtothefuture/",
+    "url": "https://jamie-os-2026.netlify.app/",
     "description": "一台 2003 年未来概念机里的个人博客：技术折腾与思考随笔，记录回到过去想象中的未来。",
     "author": "Jamie",
     "language": "zh-CN"
