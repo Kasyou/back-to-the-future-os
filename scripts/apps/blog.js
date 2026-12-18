@@ -10,7 +10,7 @@ import { renderMarkdown, escapeHtml } from '../lib/markdown.js';
 import { isGiscusConfigured, mountGiscus } from '../lib/giscus.js';
 
 const ALL = '全部';
-const DEFAULT_CATEGORIES = ['技术折腾', '思考随笔'];
+const DEFAULT_CATEGORIES = ['作品展示', '技术折腾', '思考随笔'];
 const FONT_SIZES = ['sm', 'md', 'lg'];
 const DEFAULT_TITLE = 'BackToTheFuture OS 2026 — 回到过去想象中的未来';
 

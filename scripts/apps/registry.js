@@ -20,6 +20,26 @@ import { app as guestbook } from './guestbook.js';
 import { app as display } from './display.js';
 import { app as about } from './about.js';
 
+// 桌面端（>768px）自适应默认尺寸比例：defaultSize 作为下限，按工作区宽高比例放大并受上限约束。
+// 仅用于主要内容窗口；display / about / recycle / minesweeper / player 等小工具窗口保持固定中小尺寸。
+const DESKTOP_RATIO_PRESETS = {
+  // 博客：width = clamp(840, work.width * 0.66, 1140)，height = clamp(580, work.height * 0.84, 800)
+  blog: { widthRatio: 0.66, heightRatio: 0.84, maxWidth: 1140, maxHeight: 800 },
+  timecheck: { widthRatio: 0.58, heightRatio: 0.8, maxWidth: 1000, maxHeight: 740 },
+  'showcase-folder': { widthRatio: 0.58, heightRatio: 0.78, maxWidth: 1000, maxHeight: 740 },
+  butler: { widthRatio: 0.56, heightRatio: 0.78, maxWidth: 960, maxHeight: 740 },
+  'lunar-travel': { widthRatio: 0.6, heightRatio: 0.8, maxWidth: 1040, maxHeight: 740 },
+  skycar: { widthRatio: 0.61, heightRatio: 0.8, maxWidth: 1040, maxHeight: 740 },
+  futurenet: { widthRatio: 0.58, heightRatio: 0.79, maxWidth: 1000, maxHeight: 740 },
+  'holo-messenger': { widthRatio: 0.58, heightRatio: 0.78, maxWidth: 1000, maxHeight: 740 },
+  guestbook: { widthRatio: 0.56, heightRatio: 0.78, maxWidth: 960, maxHeight: 740 },
+};
+
+function withDefaultRatio(app) {
+  const defaultRatio = DESKTOP_RATIO_PRESETS[app.id];
+  return defaultRatio ? { ...app, defaultRatio } : app;
+}
+
 export const registry = [
   blog,
   timecheck,
@@ -35,7 +55,7 @@ export const registry = [
   guestbook,
   display,
   about,
-];
+].map(withDefaultRatio);
 
 export function getApp(id) {
   return registry.find((app) => app.id === id) || null;

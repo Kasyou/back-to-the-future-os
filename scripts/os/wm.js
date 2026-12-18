@@ -441,8 +441,26 @@ export function createWindowManager(deps) {
     const defaultW = app.defaultSize?.width ?? 640;
     const defaultH = app.defaultSize?.height ?? 460;
 
-    let width = Math.max(Math.min(min.width, work.width), Math.min(defaultW, work.width - (mobile ? 0 : 16)));
-    let height = Math.max(Math.min(min.height, work.height), Math.min(defaultH, work.height - (mobile ? 0 : 16)));
+    // 桌面端自适应默认尺寸：defaultRatio 以 defaultSize 为下限，
+    // 按工作区宽高比例放大，并受 maxWidth / maxHeight 上限约束；小工具窗口不设 defaultRatio，保持原尺寸。
+    const ratio = app.defaultRatio && typeof app.defaultRatio === 'object' ? app.defaultRatio : null;
+    let targetW = defaultW;
+    let targetH = defaultH;
+    if (!mobile && ratio) {
+      const widthRatio = Number(ratio.widthRatio);
+      const heightRatio = Number(ratio.heightRatio);
+      const maxWidth = Number(ratio.maxWidth);
+      const maxHeight = Number(ratio.maxHeight);
+      if (Number.isFinite(widthRatio) && widthRatio > 0) targetW = Math.max(defaultW, work.width * widthRatio);
+      if (Number.isFinite(heightRatio) && heightRatio > 0) targetH = Math.max(defaultH, work.height * heightRatio);
+      if (Number.isFinite(maxWidth) && maxWidth > 0) targetW = Math.min(targetW, maxWidth);
+      if (Number.isFinite(maxHeight) && maxHeight > 0) targetH = Math.min(targetH, maxHeight);
+    }
+
+    let width = Math.max(Math.min(min.width, work.width), Math.min(targetW, work.width - (mobile ? 0 : 16)));
+    let height = Math.max(Math.min(min.height, work.height), Math.min(targetH, work.height - (mobile ? 0 : 16)));
+    width = Math.round(width);
+    height = Math.round(height);
     let left = 0;
     let top = 0;
 
@@ -451,8 +469,26 @@ export function createWindowManager(deps) {
       height = work.height;
     } else {
       const cascade = (state.windows.size % 7) * 28;
-      left = Math.round(Math.max(8, Math.min(work.width - width - 8, (work.width - width) / 2 - 40 + cascade)));
-      top = Math.round(Math.max(8, Math.min(work.height - height - 8, (work.height - height) / 2 - 34 + cascade)));
+      if (ratio) {
+        // 主内容窗口：落在左侧桌面图标与右侧未来挂件（246px + 边距）之间，
+        // 可用区居中后略向右偏 20px 平衡右侧挂件留白，并避免侵入挂件区域。
+        const leftZone = 110;
+        const rightZone = work.width - 280;
+        const usableW = rightZone - leftZone;
+        let desiredLeft;
+        if (usableW >= width) {
+          desiredLeft = leftZone + (usableW - width) / 2 + 20 + cascade;
+          desiredLeft = Math.min(desiredLeft, rightZone - width);
+        } else {
+          desiredLeft = (work.width - width) / 2 - 40 + cascade;
+        }
+        const desiredTop = (work.height - height) / 2 - 24 + cascade;
+        left = Math.round(Math.max(8, Math.min(work.width - width - 8, desiredLeft)));
+        top = Math.round(Math.max(8, Math.min(work.height - height - 8, desiredTop)));
+      } else {
+        left = Math.round(Math.max(8, Math.min(work.width - width - 8, (work.width - width) / 2 - 40 + cascade)));
+        top = Math.round(Math.max(8, Math.min(work.height - height - 8, (work.height - height) / 2 - 34 + cascade)));
+      }
     }
 
     const dom = buildWindowDom(app);

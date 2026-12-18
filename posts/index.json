@@ -2,6 +2,7 @@
   "generatedBy": "tools/sync_posts.py",
   "site": "我的日志 · BackToTheFuture OS 2026",
   "categories": [
+    "作品展示",
     "技术折腾",
     "思考随笔"
   ],
@@ -25,6 +26,78 @@
       "file": "posts/2003-future-os.md"
     },
     {
+      "slug": "workbench",
+      "title": "Workbench：十件零账号、零依赖的浏览器创意小乐器",
+      "date": "2026-12-16",
+      "category": "作品展示",
+      "tags": [
+        "Workbench",
+        "创意编程",
+        "零依赖",
+        "Web Audio",
+        "Canvas"
+      ],
+      "summary": "一座存放十件浏览器小工具的陈列架——玩沙粒、数字、色彩、星轨、和弦、水墨、诗句、水波、节拍与织布。不用登录、不用安装、没有追踪。",
+      "pinned": false,
+      "readingTime": 2,
+      "wordCount": 769,
+      "file": "posts/workbench.md"
+    },
+    {
+      "slug": "vibeview",
+      "title": "VibeView：给 Claude Code 外接一块实时渲染架构图的浏览器白板",
+      "date": "2026-12-15",
+      "category": "作品展示",
+      "tags": [
+        "VibeView",
+        "Claude Code",
+        "MCP",
+        "Go",
+        "Mermaid"
+      ],
+      "summary": "Claude Code 很擅长写代码，但它的思考和架构说明总被困在狭长的聊天框里。我用 Go 写了一个零外部依赖的本地 MCP 工具，让 AI 直接把流程图、对比表和设计预览推到旁边的浏览器白板上。",
+      "pinned": false,
+      "readingTime": 2,
+      "wordCount": 782,
+      "file": "posts/vibeview.md"
+    },
+    {
+      "slug": "mcpx",
+      "title": "MCPX：一个 TypeScript 函数就是一个 MCP Tool",
+      "date": "2026-12-14",
+      "category": "作品展示",
+      "tags": [
+        "MCPX",
+        "MCP",
+        "TypeScript",
+        "开发者体验",
+        "框架"
+      ],
+      "summary": "官方 MCP SDK 写工具要反复处理 Transport、JSON-RPC 和 Zod 样板代码。我做了 MCPX——像 Next.js 简化 Web 开发那样，把定义一个 MCP Tool 压缩成纯正的 TypeScript 链式调用。",
+      "pinned": false,
+      "readingTime": 1,
+      "wordCount": 446,
+      "file": "posts/mcpx.md"
+    },
+    {
+      "slug": "coboard",
+      "title": "从 CoBoard 到 CoBoard 2.0：当协作看板长出「懂权限的 AI 提案 Agent」",
+      "date": "2026-12-13",
+      "category": "作品展示",
+      "tags": [
+        "CoBoard",
+        "Agent",
+        "全栈",
+        "权限模型",
+        "React"
+      ],
+      "summary": "第一代 CoBoard 用纯前端跑通了多部门透明看板和四级权限矩阵；到了 2.0，我重写了 Fastify + SQLite 后端与 Agent 运行时，让「在项目里催一下」变成一条受权限约束、经过人工确认才落库的事务提案。",
+      "pinned": false,
+      "readingTime": 2,
+      "wordCount": 777,
+      "file": "posts/coboard.md"
+    },
+    {
       "slug": "letter-to-2026",
       "title": "写给 2026 年的时空来信",
       "date": "2026-12-12",
@@ -40,6 +113,78 @@
       "readingTime": 3,
       "wordCount": 1159,
       "file": "posts/letter-to-2026.md"
+    },
+    {
+      "slug": "atlas-crm",
+      "title": "Atlas CRM：用 Next.js 15 全栈跑通「从线索到回款」的业务闭环",
+      "date": "2026-12-11",
+      "category": "作品展示",
+      "tags": [
+        "Atlas CRM",
+        "Next.js",
+        "Prisma",
+        "全栈",
+        "业务系统"
+      ],
+      "summary": "一套面向销售与财务团队的独立 Next.js 15 全栈 CRM：覆盖客户、跟进、报价、订单、应收、收款、开票与报销审批，以 13 张 Prisma 表与严格状态机守卫跑通完整业务闭环。",
+      "pinned": false,
+      "readingTime": 2,
+      "wordCount": 659,
+      "file": "posts/atlas-crm.md"
+    },
+    {
+      "slug": "aiwaifu",
+      "title": "AiWaifu：零后端的纯前端二次元 AI 聊天应用（Web + Android 双端）",
+      "date": "2026-12-10",
+      "category": "作品展示",
+      "tags": [
+        "AiWaifu",
+        "AI 聊天",
+        "React",
+        "Capacitor",
+        "纯前端"
+      ],
+      "summary": "无需后端服务器，支持网页与 Android APK 双端运行：自带流式打字机对话、多模态识图、AI 自动生成人设，以及能在聊天过程中自我进化 System Prompt 的「自然语言学习」机制。",
+      "pinned": false,
+      "readingTime": 1,
+      "wordCount": 514,
+      "file": "posts/aiwaifu.md"
+    },
+    {
+      "slug": "crossflow",
+      "title": "CrossFlow：把五家跨境电商平台的订单、库存与采购装进一个离线桌面端",
+      "date": "2026-12-08",
+      "category": "作品展示",
+      "tags": [
+        "CrossFlow",
+        "Electron",
+        "SQLite",
+        "桌面应用",
+        "TypeScript"
+      ],
+      "summary": "面向多平台跨境卖家的离线优先桌面管理工具：基于 Electron 31 + WASM SQLite（25 张表）汇聚 Amazon、Shopee、Lazada、TikTok Shop 与 Temu 数据，覆盖多仓预警、智能补货与本地密钥链加密。",
+      "pinned": false,
+      "readingTime": 2,
+      "wordCount": 619,
+      "file": "posts/crossflow.md"
+    },
+    {
+      "slug": "asynsms",
+      "title": "AsynSMS：一套自带令牌桶限流与死信队列的企业级异步短信调度系统",
+      "date": "2026-12-06",
+      "category": "作品展示",
+      "tags": [
+        "AsynSMS",
+        "Java 21",
+        "Spring Boot",
+        "RabbitMQ",
+        "Redis"
+      ],
+      "summary": "基于 Java 21 + Spring Boot 3 + RabbitMQ + Redis + MySQL 构建的批量短信调度系统，重点解决高并发削峰下的消息零丢失、分布式令牌桶限流、非阻塞重试死信队列与事务双写一致性。",
+      "pinned": false,
+      "readingTime": 1,
+      "wordCount": 513,
+      "file": "posts/asynsms.md"
     }
   ]
 }

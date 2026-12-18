@@ -32,7 +32,7 @@ INDEX_PATH = POSTS_DIR / "index.json"
 RSS_PATH = ROOT / "rss.xml"
 PROFILE_PATH = ROOT / "data" / "profile.js"
 
-CATEGORIES = ["技术折腾", "思考随笔"]
+CATEGORIES = ["作品展示", "技术折腾", "思考随笔"]
 REQUIRED_FIELDS = ["title", "date", "category", "tags", "summary", "pinned"]
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 TZ_CN = timezone(timedelta(hours=8))
